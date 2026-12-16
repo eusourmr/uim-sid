@@ -1,0 +1,16 @@
+{
+  "name": "UIM / SID",
+  "en": "Universal Immunity Module",
+  "pt_BR": "Sistema Imunológico Digital",
+  "symbol": "?",
+  "encoding": "ASCII",
+  "decimal": 63,
+  "hex": "3F",
+  "binary": "00111111",
+  "bytes": 1,
+  "logo": "shield.svg",
+  "slogan": {
+    "en": "Question. Verify. Protect.",
+    "pt_BR": "Questionar. Verificar. Proteger."
+  }
+}
