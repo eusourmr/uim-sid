@@ -1,64 +1,76 @@
-# UIM Core 0.3.0 — Instalação e validação
+# UIM/SID 0.4.0 — Instalação e validação
+
 [English](INSTALL.en.md)
 
-**Experimental; somente observação.** Não altera firewall, não bloqueia, não instala serviço, não inicia automaticamente, não exige acesso à nuvem. O código está público; licença Apache 2.0.
+**Experimental, somente observação.** Licença [Apache 2.0](LICENSE). Não altera configurações, não bloqueia, não instala serviço, não pede elevação automática e não envia telemetria. Python 3.9+ e Git para atualização e comparação de integridade. Windows é a plataforma do novo observador; Linux mantém o adaptador SSH, macOS mantém a entrada JSONL. Não instalar em roteadores/firewalls fechados.
 
-## Requisitos
-Python 3.9+; Git opcional se baixar ZIP. Linux com systemd/journald e OpenSSH para o adaptador de logs real. Windows: sensor experimental de eventos nativos; macOS: somente JSONL. Não instalar diretamente em firmware, roteadores ou firewalls fechados.
+## 1. Atualizar em PowerShell normal
 
-## 1. Obter
-Baixe https://github.com/eusourmr/uim-sid/archive/refs/heads/main.zip e extraia, ou:
-```sh
-git clone https://github.com/eusourmr/uim-sid.git
-cd uim-sid
-```
-No ZIP, abra a pasta extraída uim-sid-main. Execute os comandos dentro dela. O ZIP da branch main muda ao longo do tempo; confira a versão.
-
-## 2. Verificar versão e testar (Linux/macOS)
-```sh
-python3 core/uim.py --version
-python3 -m unittest discover -s core -v
-python3 core/uim.py < core/demo.jsonl
-```
-Resultado esperado: 0.3.0, 15 testes OK, quatro decisões observe e uma alert, todas action=none. Os exemplos são sintéticos, não são ataques reais.
-
-Windows (PowerShell):
+Se já possui o clone:
 ```powershell
-py -3 core/uim.py --version
-py -3 -m unittest discover -s core -v
-Get-Content core/demo.jsonl | py -3 core/uim.py
+cd "$HOME\Desktop\UIM-SID"
+git pull --ff-only origin main
+py -3 -B core/uim.py --version
+py -3 -B -m unittest discover -s core -v
 ```
-
-## 3. Observar SSH em Linux (equipamento autorizado)
-Em um Linux de laboratório com OpenSSH e journald, abra um terminal:
-```sh
-journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 core/uim.py --input journal --alerts-only
+Se ainda não possui, clone em uma pasta nova, sem excluir arquivos existentes:
+```powershell
+cd "$HOME\Desktop"
+git clone https://github.com/eusourmr/uim-sid.git UIM-SID
+cd UIM-SID
 ```
-Se não houver permissão de leitura, e apenas quando autorizado, use sudo somente no journalctl:
-```sh
-sudo journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 core/uim.py --input journal --alerts-only
-```
-Não execute Python como root. A disponibilidade dos campos e padrões depende da versão e configuração do OpenSSH/journald. Nenhuma saída pode significar ausência de eventos reconhecidos ou falta de visibilidade; não significa que o equipamento esteja protegido. Não exponha SSH à internet para testar. Use apenas laboratório e eventos sintéticos. Ctrl+C encerra o observador.
+Resultado esperado: 0.4.0 e 24 testes aprovados. Não confundir o resultado esperado com homologação já realizada.
 
-## 4. Interpretar
-O núcleo conta até cinco falhas SSH explícitas da mesma origem em 60 segundos pelo tempo monotônico de chegada, não pelo timestamp do evento. A quinta e as seguintes dentro da janela emitem alert; o contador satura em cinco. Entrada normalizada: schema=uim.event.v1, type=auth.failure, source=endereço IP. O resultado inclui code, message (en/pt-BR), action=none, source_alias (HMAC com chave efêmera por processo), count e capacity_eviction. O alias não é anonimização absoluta. Não imprime IP nem texto bruto. Mantém até 1.024 origens, descarta estado antigo sob pressão e limita registros de entrada a 16 KiB. A perda de estado e dados pode produzir falsos negativos. Alertas não comprovam invasão, não são autenticados e não autorizam contenção. Não há validação de integridade do sensor.
-
-## 5. Encerrar e remover
-Ctrl+C; apague a pasta extraída se não precisar mais. Não há serviço, configuração de firewall, credencial nem pacote instalado pelo UIM. Não persiste dados por padrão; se redirecionar saída a arquivo, proteja-o e limite retenção.
-
-## 6. Antes de uso permanente
-Verificar testes, medir consumo e falsos positivos, conferir cobertura real e permissões de log. Não usar como substituto de firewall, atualização, MFA ou monitoramento existente. Não há suporte produtivo, gateway, firmware ou imunidade coletiva ainda. Próxima etapa: adaptadores e validação de contenção reversível em laboratório.
-
-## 7. Observação nativa Windows
-Execute na raiz do repositório em PowerShell. Use primeiro um terminal normal. Se Security estiver ilegível, um administrador autorizado poderá conceder acesso apropriado aos logs; não desative auditoria nem a política de execução.
+## 2. Diagnóstico nativo (não elevado)
 
 ```powershell
- git pull origin main
- py -3 core/uim.py --version
- py -3 -m unittest discover -s core -v
- .\windows\diagnose.ps1 -NetworkSnapshot
- .\windows\sensor.ps1 -Once | py -3 core/uim.py --policy policy/default.json --simulate --alerts-only
- .\windows\sensor.ps1 | py -3 core/uim.py --policy policy/default.json --simulate --alerts-only
+py -3 -B core/observer.py --once
 ```
+Ou apresentação legível:
+```powershell
+.\windows\start.cmd --once --human
+```
+O observador usa as APIs de eventos e TCP do Windows sem PowerShell na leitura. A sessão começa sem reprocessar o histórico. O acesso ao canal Security pode ser negado; System pode continuar acessível. Campos de erro numéricos são informados quando disponíveis. ready indica acesso, não cobertura de todos os eventos. Compare a memória do processo Python com a do diagnóstico anterior apenas como referência de processos distintos.
 
-Encerre com Ctrl+C. O cursor inicial ignora registros históricos; o sensor consulta novos registros a cada cinco segundos por padrão. Observa IDs Security 4625, 4946–4948, 1102 e System 7040, 7045 quando disponíveis. Alteração não comprova ataque. Falha de autenticação sem IP utilizável gera incerteza. Os estados ready, unavailable, gap e recovered exigem avaliação; heartbeat não comprova cobertura. Não modifica auditoria. O diagnóstico de rede opcional apenas conta conexões TCP estabelecidas. Hashes não verificam assinatura; árvore Git limpa não comprova confiança. CPU e memória descrevem o PowerShell de diagnóstico, não o agente inteiro. A simulação nunca aplica contenção. O sensor Windows requer validação em equipamento real; não há serviço ou instalador implantado.
+## 3. Observação contínua (não elevado)
+
+```powershell
+.\windows\start.cmd --human
+```
+Ctrl+C encerra. A cada ciclo de aproximadamente cinco segundos há amostra TCP IPv4+IPv6 estabelecida, quando disponível, e dados de CPU/memória do processo observador. Não identifica cada conexão, não inspeciona tráfego, não classifica anomalias como ataques. A linha de base descritiva usa até 30 amostras anteriores, com aquecimento de 12; não persiste e não toma decisões. A latência depende das consultas. Falhas e lacunas são reportadas, mas nem toda perda/reset pode ser detectada. A contenção continua simulada e action=none. O contador de autenticação usa tempo de chegada, até cinco falhas em 60 segundos por padrão, não horário do evento.
+
+## 4. Verificação isolada do sensor Security
+
+Antes de executar código elevado, revise a origem e o código, verifique a referência local e confirme a autorização. Em PowerShell administrativo, apenas para uma consulta isolada do sensor:
+```powershell
+cd "$HOME\Desktop\UIM-SID"
+py -3 -B core/windows_native.py --once
+```
+Esperado: ready para Security e System e heartbeat. Não execute o observador inteiro elevado: ele recusa essa condição. Nenhum serviço, IPC privilegiado ou delegação automática de permissões está implementado; o teste isolado não concede acesso permanente ao observador comum. O sensor isolado em modo contínuo pode emitir IP de origem; não compartilhe dados brutos.
+
+## 5. Integridade e atualizações
+
+O observador compara arquivos de execução com SHA-256 da referência Git local HEAD (normalizando CRLF/LF), ou commit local informado por --reference HASH. Uma divergência bloqueia a inicialização; indisponibilidade é reportada, mas não bloqueia observação. Não é assinatura digital, não atesta a procedência do HEAD nem protege contra comprometimento do próprio verificador. O .gitignore evita falsos alertas do cache Python. Compare hashes com uma referência obtida por canal confiável.
+
+Consulta remota opcional, sem instalar:
+```powershell
+py -3 -B core/observer.py --check-update --human
+```
+A consulta explícita ao GitHub compara os commits; different não significa necessariamente que o remoto seja mais novo. Não baixa nem executa atualizações automaticamente.
+
+## 6. Regressão e Linux
+
+Windows:
+```powershell
+Get-Content core/demo.jsonl | py -3 -B core/uim.py --simulate
+```
+Quatro observe e um alert, nenhuma ação. Linux com systemd e OpenSSH:
+```sh
+python3 -B -m unittest discover -s core -v
+journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 -B core/uim.py --input journal --alerts-only
+```
+Use apenas logs autorizados. O sensor legado PowerShell continua disponível; não é necessário para o novo observador.
+
+## 7. Limites e remoção
+
+IDs observados: Security 4625, 4946–4948 e 1102; System 7040 e 7045. Mudanças não comprovam invasão; falhas sem IP válido são incertas. A disponibilidade depende de auditoria/permissões e do provedor de eventos. Não modifique a auditoria nem exponha serviços para testar. Não há proteção operacional, bloqueio real, assinatura de releases, integração de gateway ou suporte a firmware. Os testes sintéticos não comprovam eficácia. Para remover, encerre o processo; não há serviço instalado. Não compartilhe relatórios sem revisar dados e caminhos.
