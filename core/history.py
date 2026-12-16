@@ -56,10 +56,14 @@ def sanitize(state,working_set=None,cpu_percent=None):
         raise ValueError("enforcement outside scope / intervencao fora do escopo")
     profile=state["network"]
     network=None if profile is None else {k:count(profile[k]) for k in ("established_tcp","process_count","largest_process_connections")}
+    if coverage and (network is None or any(state["channels"][k] not in ("ready","recovered") for k in ("Security","System"))):
+        raise ValueError("inconsistent coverage / cobertura inconsistente")
     if working_set is not None:
         count(working_set,2**50)
     if cpu_percent is not None and (type(cpu_percent) not in (int,float) or not math.isfinite(cpu_percent) or not 0<=cpu_percent<=100000):
         raise ValueError("invalid cpu / CPU invalida")
+    if aegis["level"]=="normal" and (not coverage or state["local_reported_signals"] or state["peer_reported_categories"] or state["peer_state"]=="unavailable"):
+        raise ValueError("inconsistent normal state / estado normal inconsistente")
     return {"level":enum(aegis["level"],("normal","investigate")),
             "coverage":coverage,"channels":{k:enum(state["channels"][k],CHANNELS) for k in ("Security","System")},
             "network":network,"local_signals":signals(state["local_reported_signals"]),
@@ -176,7 +180,14 @@ def decode(raw):
         return None
     if not isinstance(raw,str) or len(raw)>MAX_PAYLOAD:
         raise ValueError("history payload limit / limite de historico")
-    obj=json.loads(raw)
+    def unique(pairs):
+        result={}
+        for k,v in pairs:
+            if k in result:
+                raise ValueError("duplicate history field / campo duplicado")
+            result[k]=v
+        return result
+    obj=json.loads(raw,object_pairs_hook=unique)
     # Reader rebuilds only whitelisted fields; stored database is not trusted evidence.
     if not isinstance(obj,dict):
         raise ValueError("invalid history / historico invalido")

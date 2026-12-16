@@ -1,4 +1,4 @@
-"""UIM/SID 0.6.4 local observer / observador local."""
+"""UIM/SID 0.6.5 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
@@ -13,7 +13,7 @@ import windows_native as native
 import correlation
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py","core/trust.py","requirements-trust.txt","core/transport.py","core/history.py","core/dashboard.py","windows/control.cmd")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py","core/trust.py","requirements-trust.txt","core/transport.py","core/history.py","core/dashboard.py","windows/control.cmd","core/resilience.py")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
@@ -87,7 +87,10 @@ def main():
     p.add_argument("--reference",default="HEAD",help="Local Git commit reference / Referencia Git local")
     p.add_argument("--human",action="store_true",help="Readable bilingual output / Saida bilingue legivel")
     p.add_argument("--history",nargs="?",const="default",help="Opt-in local history / Historico local voluntario")
+    p.add_argument("--managed-stdin",action="store_true",help="Stop on inherited stdin byte or EOF / Encerrar com byte ou EOF da entrada herdada")
     a=p.parse_args()
+    if a.managed_stdin and (not a.duration or a.check_update):
+        p.error("managed mode requires bounded observation / modo gerenciado exige observacao limitada")
     def report(value):
         emit(value,a.human)
     if a.check_update:
@@ -106,6 +109,11 @@ def main():
         sensor=native.Sensor(native.EventLog())
     except (OSError,ValueError,RecursionError):
         p.error("Initialization failed / Falha de inicializacao")
+    stop=None
+    if a.managed_stdin:
+        import sys
+        import resilience
+        stop=resilience.Stop(sys.stdin.buffer)
     baseline=Baseline()
     correlator=correlation.Correlator()
     started=time.monotonic()
@@ -119,6 +127,9 @@ def main():
         recorder=history.Recorder(history.default_path() if a.history=="default" else a.history,"observer",lambda:report(output("history_unavailable","History unavailable; observation continues.","Historico indisponivel; observacao continua.")))
     try:
         while True:
+            if stop is not None and stop.requested():
+                reason="interrupted"
+                break
             for item in sensor.poll():
                 result=uim.simulate(core.evaluate(item))
                 correlator.decision(result)
@@ -152,7 +163,13 @@ def main():
             if a.once or (a.duration and elapsed>=a.duration):
                 reason="ended"
                 break
-            time.sleep(min(a.interval,max(0,a.duration-elapsed)) if a.duration else a.interval)
+            delay=min(a.interval,max(0,a.duration-elapsed)) if a.duration else a.interval
+            if stop is not None:
+                if stop.wait(delay):
+                    reason="interrupted"
+                    break
+            else:
+                time.sleep(delay)
     except KeyboardInterrupt:
         reason="interrupted"
     except BrokenPipeError:

@@ -46,6 +46,8 @@ def main():
     report("correlation_lab","Local and peer overlap is not independent proof.","Coincidencia local e remota nao comprova independencia.",result=correlation.demo())
     import history
     report("history_lab","Bounded history and session closure; synthetic only.","Historico limitado e encerramento; somente sintetico.",result=history.demo())
+    import resilience
+    report("resilience_lab","Managed stop and stale reports; synthetic only.","Parada gerenciada e relatos antigos; somente sintetico.",result=resilience.demo())
     import trust
     if trust.AVAILABLE:
         report("trust_lab","Signed evidence and explicit trust; synthetic only.","Evidencia assinada e confianca explicita; somente sintetico.",result=trust.demo())

@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.5 — Resilient Immunity / Imunidade resiliente
+
+English: bilingual native dashboard, managed observer EOF stop, timeline filters, separate coverage reasons, stale report states, default policy and dashboard memory, inconsistent history rejection, 15 added tests (149 expected). No forced stop, release signing or enforcement.
+
+Português: painel nativo bilíngue, parada gerenciada por EOF, filtros, motivos de cobertura separados, estados de relatos antigos, política padrão e memória do painel, rejeição de histórico contraditório, 15 novos testes (149 esperados). Sem parada forçada, assinatura de release ou intervenção.
+
 ## 0.6.4 — Immunity Control Center / Central de controle da imunidade
 
 English: separate native Tk dashboard, explicit ordinary observer launch, headless JSON, opt-in bounded SQLite session and state-change history, seven-day retention, stale/closed session distinction, integrated observer/Broker recording, 16 new tests (134 expected). No remote dashboard, persistent transport queue, policy editing, external notification or enforcement.

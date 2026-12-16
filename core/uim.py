@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UIM/SID 0.6.4: observation only / somente observação."""
+"""UIM/SID 0.6.5: observation only / somente observação."""
 import argparse
 import collections
 import hashlib
@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "0.6.4"
+VERSION = "0.6.5"
 MAX_LINE = 16384
 MAX_SOURCES = 1024
 WINDOW = 60
