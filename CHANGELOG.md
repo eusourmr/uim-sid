@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.4.0 — Adaptive Observer / Observador adaptativo
+
+**English:** Native Windows read-only event and TCP API adapter; bounded descriptive baseline; CPU and working set for the observer process; local Git reference SHA-256 comparison; explicit remote commit check; bilingual output; launcher; Python cache exclusions; nine additional synthetic tests. No privileged IPC, real blocking or authenticated release signatures. Real Windows API validation and performance measurements pending.
+
+**Português:** Adaptador nativo de APIs Windows de eventos e TCP somente leitura; linha de base descritiva limitada; CPU e memória do processo observador; comparação SHA-256 com referência Git local; consulta explícita de commit remoto; saída bilíngue; inicializador; exclusão de cache Python; nove testes sintéticos adicionais. Sem IPC privilegiado, bloqueio real ou assinaturas autenticadas de releases. Validação real de APIs Windows e desempenho pendente.
+
 ## 0.3.0 — Windows observation / Observação Windows
 
 **English:** Experimental Windows event polling, service and firewall change reporting, audit-log clearing alerts, coverage status and heartbeat, configurable bounded policy, simulated containment and read-only diagnostic fingerprints and TCP counts. Apache 2.0 license. Real-machine coverage and whole-agent resource consumption remain unverified; no enforcement or persistent installation.
