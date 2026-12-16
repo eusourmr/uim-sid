@@ -26,6 +26,9 @@ WORDS={
 "policy":"Current policy (read-only)","resources":"Dashboard memory","no_sample":"No sample","Security_gap":"Security unavailable","System_gap":"System unavailable","network_gap":"Network unavailable","peer_gap":"Cooperative memory unavailable","local_signals":"Local reported signals","peer_reports":"Cooperative reports","coverage_gap":"Incomplete coverage","no_reported_signal":"No reported signal",
 "normal":"Observe","investigate":"Investigate","ready":"Available","recovered":"Recovered","gap":"Gap","unavailable":"Unavailable","unknown":"Unknown","started":"Started","state_change":"Changed","ended":"Ended","interrupted":"Interrupted","failed":"Failed","observer":"Observer","broker":"Broker","yes":"Complete","no":"Partial","stale":"Stale report","clock_uncertain":"Uncertain clock","waiting":"Waiting for sample","closed":"Closed","recent_state":"Recent","history_error":"History unavailable","footer":"No real blocking. Stop affects only the observer launched by this panel.","threshold":"Failure threshold","window":"Window (s)","max_sources":"Max sources","close_wait":"Waiting for observer shutdown…"}}
 
+WORDS["pt-BR"].update(running="Processo iniciado; verifique relatos",elapsed="Desde início",remaining="Restante estimado")
+WORDS["en"].update(running="Process launched; check reports",elapsed="Since launch",remaining="Estimated remaining")
+
 def stamp(value):
     return datetime.datetime.fromtimestamp(value).strftime("%Y-%m-%d %H:%M:%S")
 
@@ -64,7 +67,7 @@ def gui(path):
     canvas.create_polygon(31,4,56,15,56,35,49,49,31,66,13,49,6,35,6,15,outline="#203846",fill="",width=2)
     canvas.create_text(31,31,text="00111111",font=("Consolas",8,"bold"),fill="#203846")
     brand=ttk.Frame(head);brand.pack(side="left",padx=10)
-    ttk.Label(brand,text="UIM / SID  0.6.5",font=("Segoe UI",22,"bold")).pack(anchor="w")
+    ttk.Label(brand,text="UIM / SID  0.6.6",font=("Segoe UI",22,"bold")).pack(anchor="w")
     subtitle=ttk.Label(brand);subtitle.pack(anchor="w")
     language=tk.StringVar(value="pt-BR")
     langs=ttk.Combobox(head,textvariable=language,values=("pt-BR","en"),state="readonly",width=8)
@@ -75,6 +78,8 @@ def gui(path):
     duration_label=ttk.Label(toolbar);duration_label.pack(side="left")
     ttk.Combobox(toolbar,textvariable=duration,values=("120","300","600","1800","3600"),state="readonly",width=7).pack(side="left",padx=5)
     child=None
+    launched_at=None
+    launch_duration=0
     stopping=False
     closing=False
     exit_code=None
@@ -82,7 +87,7 @@ def gui(path):
     def tr(k):
         return WORDS[language.get()].get(k,k)
     def start():
-        nonlocal child,stopping,exit_code,launch_key
+        nonlocal child,stopping,exit_code,launch_key,launched_at,launch_duration
         if child is not None:
             return
         try:
@@ -93,7 +98,7 @@ def gui(path):
             if seconds not in (120,300,600,1800,3600):
                 raise ValueError("duration")
             child=subprocess.Popen([sys.executable,"-B",str(ROOT/"core/observer.py"),"--duration",str(seconds),"--history",str(path),"--managed-stdin"],cwd=str(ROOT),stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            stopping=False;exit_code=None;launch_key="starting"
+            stopping=False;exit_code=None;launch_key="running";launched_at=time.monotonic();launch_duration=seconds
         except (OSError,ValueError):
             launch_key="error"
         update_buttons()
@@ -114,6 +119,7 @@ def gui(path):
         start_button.state(["disabled"] if child is not None or os.name!="nt" or closing else ["!disabled"])
         stop_button.state(["!disabled"] if child is not None and not stopping else ["disabled"])
         launch.configure(text=tr(launch_key)+((": %d"%exit_code) if exit_code is not None else ""))
+    timer=ttk.Label(content);timer.pack(anchor="w",pady=(8,0))
     status=ttk.Label(content,justify="left",wraplength=890,font=("Segoe UI",11));status.pack(anchor="w",pady=12)
     policy=ttk.Label(content,wraplength=890);policy.pack(anchor="w")
     metrics=ttk.Label(content);metrics.pack(anchor="w",pady=(4,10))
@@ -143,6 +149,11 @@ def gui(path):
         duration_label.configure(text=tr("duration")+" (s)");heading.configure(text=tr("history"))
         footer.configure(text=tr("close_wait" if closing else "footer"))
         update_buttons()
+        if child is not None and launched_at is not None:
+            elapsed=int(time.monotonic()-launched_at)
+            timer.configure(text=tr("elapsed")+" %ds · "%elapsed+tr("remaining")+" ~%ds"%max(0,launch_duration-elapsed))
+        else:
+            timer.configure(text="")
         for mode,b in filter_buttons.items():b.configure(text=tr(mode))
         for col in ("time","event","coverage","reason"):tree.heading(col,text=tr(col))
         tree.heading("level",text="Aegis")

@@ -1,4 +1,4 @@
-# UIM/SID 0.6.5 — Consolidação operacional
+# UIM/SID 0.6.6 — Consolidação operacional
 
 [English](INSTALL.en.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.6.5 e 149 testes (25 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.6.6 e 163 testes (25 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -42,7 +42,7 @@ Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementa
 
 ## 5. Cooperação offline
 
-Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.6.5. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
+Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.6.6. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
 
 ## 6. Correlação operacional
 
@@ -61,3 +61,5 @@ Veja [TRANSPORT.md](TRANSPORT.md). O diagnóstico completo inclui TLS mútuo rea
 Execute `.\windows\control.cmd` em terminal comum. Veja [CONTROL.md](CONTROL.md). Histórico opt-in, sem serviço de rede ou intervenção.
 
 [Resiliência e encerramento gerenciado](RESILIENCE.md).
+
+[Fila de continuidade cooperativa](CONTINUITY.md).

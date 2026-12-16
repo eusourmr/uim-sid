@@ -13,7 +13,7 @@ An open architecture initiative for frugal, local and cooperative digital defens
 
 ## Status
 
-v0.6.5 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
+v0.6.6 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
 
 ## Founding documents
 
@@ -73,3 +73,5 @@ Experimental emergency protocol: [UIM Aegis](EMERGENCY.en.md). No real blocking.
 [Control center 0.6.4](CONTROL.en.md) — native interface and opt-in history.
 
 [Resilient Immunity 0.6.5](RESILIENCE.en.md).
+
+[Cooperative continuity 0.6.6](CONTINUITY.en.md).
