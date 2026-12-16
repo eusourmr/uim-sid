@@ -13,7 +13,12 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-Proposta 0.1 — especificação conceitual. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal. Concept stage; not a released security product.
+v0.1.0 — publicação fundadora: manifesto e proposta técnica. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal. Concept stage; not a released security product.
+
+## Documentos fundadores
+
+- [Manifesto v0.1.0](MANIFESTO.md)
+- [Proposta pública e modelo de ameaças v0.1.0](PROPOSAL.md)
 
 ## Princípios
 
@@ -28,7 +33,7 @@ O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de 
 
 ## Roadmap
 
-0.1 — Modelo de ameaças e especificação de eventos e políticas.  
+0.1.0 — Manifesto, proposta pública e modelo preliminar de ameaças.  
 0.2 — Protótipo Linux em modo de observação.  
 0.3 — Contenção reversível, testes de disponibilidade e falsos positivos.  
 0.4+ — OpenWrt, adaptadores adicionais e comunicação autenticada.  
@@ -36,7 +41,7 @@ O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de 
 
 ## Página do projeto
 
-[UIM/SID — GitHub Pages](https://eusourmr.github.io/uim-sid/) (disponível após ativação do Pages).
+[UIM/SID — GitHub Pages](https://eusourmr.github.io/uim-sid/).
 
 Licenciamento definitivo a definir antes da distribuição do agente.
 
