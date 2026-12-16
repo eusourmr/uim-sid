@@ -1,10 +1,10 @@
-# UIM Core 0.2.0 — Installation and validation
+# UIM Core 0.3.0 — Installation and validation
 [Português (Brasil)](INSTALL.md)
 
-**Experimental; observation only.** Does not change firewalls, block connections, install services, start automatically or require cloud access. Source is public; final licensing is pending.
+**Experimental; observation only.** Does not change firewalls, block connections, install services, start automatically or require cloud access. Source is public; Apache 2.0 license.
 
 ## Requirements
-Python 3.9+; Git optional if downloading ZIP. Linux with systemd/journald and OpenSSH for the live log adapter. Windows/macOS: normalized JSONL input only in this release. Do not install directly on firmware, routers or closed firewalls.
+Python 3.9+; Git optional if downloading ZIP. Linux with systemd/journald and OpenSSH for the live log adapter. Windows: experimental native event sensor; macOS: normalized JSONL only. Do not install directly on firmware, routers or closed firewalls.
 
 ## 1. Obtain
 Download https://github.com/eusourmr/uim-sid/archive/refs/heads/main.zip and extract, or:
@@ -20,7 +20,7 @@ python3 core/uim.py --version
 python3 -m unittest discover -s core -v
 python3 core/uim.py < core/demo.jsonl
 ```
-Expected: 0.2.0, eight passing tests, four observe decisions and one alert, all action=none. Examples are synthetic, not real attacks.
+Expected: 0.3.0, 15 passing tests, four observe decisions and one alert, all action=none. Examples are synthetic, not real attacks.
 
 Windows (PowerShell):
 ```powershell
@@ -47,4 +47,18 @@ The core counts up to five explicit SSH failures from one source within 60 secon
 Ctrl+C; delete the extracted directory if no longer needed. UIM installs no services, firewall settings, credentials or packages. It does not persist data by default; if redirecting output to a file, protect it and bound retention.
 
 ## 6. Before permanent deployment
-Check tests, measure resource use and false positives, verify actual coverage and log permissions. Do not use as a replacement for firewalls, updates, MFA or existing monitoring. Production support, native Windows integration, gateway, firmware and collective immunity are not yet available. Next stage: adapters and validation of reversible containment in a lab.
+Check tests, measure resource use and false positives, verify actual coverage and log permissions. Do not use as a replacement for firewalls, updates, MFA or existing monitoring. Production support, gateway, firmware and collective immunity are not yet available. Next stage: adapters and validation of reversible containment in a lab.
+
+## 7. Windows native observation
+Run from the repository root in PowerShell. Use a normal terminal first. If Security is unreadable, an authorized administrator may grant appropriate log access; do not disable auditing or execution policy.
+
+```powershell
+ git pull origin main
+ py -3 core/uim.py --version
+ py -3 -m unittest discover -s core -v
+ .\windows\diagnose.ps1 -NetworkSnapshot
+ .\windows\sensor.ps1 -Once | py -3 core/uim.py --policy policy/default.json --simulate --alerts-only
+ .\windows\sensor.ps1 | py -3 core/uim.py --policy policy/default.json --simulate --alerts-only
+```
+
+Stop with Ctrl+C. The initial cursor skips historical records; the sensor polls new records every five seconds by default. Security IDs 4625, 4946–4948, 1102 and System IDs 7040, 7045 are observed where available. A change is not proof of attack. Authentication failures without a usable IP produce uncertainty. Coverage statuses ready, unavailable, gap and recovered must be reviewed; heartbeat is not proof of coverage. Audit settings are not changed. The optional network diagnostic counts established TCP connections only. Fingerprints are not signature verification; Git cleanliness is not trust. CPU and memory describe the diagnostic PowerShell host, not the whole agent. Simulation never applies containment. The Windows sensor requires real-machine validation; no service or installer is deployed.
