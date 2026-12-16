@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.1 — Native Foundations** | **205 Python and 8 Rust tests passed in original 0.7.1**
+**0.7.2 — Open Defensive Protocol** | **205 Python and 8 Rust tests passed in original 0.7.1**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. Console revision: 9 Rust tests expected; requalification pending. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 24 Rust tests expected and 22 ODP vectors; qualification pending. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
@@ -65,6 +65,8 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [Release provenance](PROVENANCE.en.md)
 - [Selective defense](SELECTIVE.en.md)
 - [Native Rust foundations](NATIVE.en.md)
+- [ODP specification](PROTOCOL.en.md)
+- [Threat model](THREAT-MODEL.en.md)
 - [Strategic roadmap](ROADMAP.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
@@ -81,7 +83,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.6.7:** Release manifest signing tools · local tests passed
 - **0.7.0:** Selective application defense in loopback lab · local tests passed
 - **0.7.1:** Rust native governance foundations · local tests passed
-- **0.7.2:** Open Defensive Protocol
+- **0.7.2:** Open Defensive Protocol · lab profile published, qualification pending
 - **0.7.3:** Native Portability
 - **0.7.4:** Behavior & Trust
 - **0.7.5:** Edge Immunity

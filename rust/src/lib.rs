@@ -3,6 +3,8 @@
 //! Pure defensive governance / Governanca defensiva pura.
 //! Eligibility for local review is not authorization or enforcement.
 
+pub mod protocol;
+
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const MAX_TTL: u16 = 30;
 pub const COVERAGE: u16 = 1;

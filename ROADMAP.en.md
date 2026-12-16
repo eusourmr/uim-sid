@@ -48,3 +48,6 @@ Proposed names, not recognized standards. Language-independent interoperable spe
 
 ## Universal gates
 Contextual evidence, local authority, scope, essential service preservation, proportionality, duration/reversibility, audit and verified recovery. Frugality, local-first, privacy, decentralized cooperation, no retaliation, open source and PT-BR/EN parity. Advancement depends on evidence; versions are neither dates nor guarantees.
+
+## 0.7.2 delivery status
+Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat model](THREAT-MODEL.en.md). Qualification and authenticated transport profile pending; no OS action.

@@ -48,3 +48,6 @@ Nomes propostos, não padrões reconhecidos. Especificações independentes da l
 
 ## Gates universais
 Evidência contextualizada, autoridade local, escopo, preservação de serviços essenciais, proporcionalidade, duração/reversibilidade, auditoria e recuperação verificada. Frugalidade, local-first, privacidade, cooperação descentralizada, sem retaliação, código aberto e paridade PT-BR/EN. Avanço condicionado a resultados; versões não são datas ou garantias.
+
+## Estado da entrega 0.7.2
+Perfil de laboratório e modelo Rust limitado publicados: [ODP](PROTOCOL.md), [modelo de ameaças](THREAT-MODEL.md). Homologação e perfil de transporte autenticado pendentes; sem ação no SO.

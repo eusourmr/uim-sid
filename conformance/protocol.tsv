@@ -1,0 +1,23 @@
+# case	expected
+local	local_lab
+peer	peer_review_only
+wrong_recipient	invalid
+stale	stale
+critical	ineligible
+essential	ineligible
+resource	mismatch
+tamper	mismatch
+unconfirmed	mismatch
+approval_expired	wrong_state
+replay	wrong_state
+coverage_lost	ineligible
+preserve	preserved
+expiry	released
+clock	released
+manual	restored
+unknown	unknown
+failed	failed
+premature	wrong_state
+wrong_receipt	mismatch
+unknown_blocks	busy
+budget	budget

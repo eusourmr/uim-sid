@@ -1,4 +1,4 @@
-# UIM/SID 0.7.1 — Consolidação operacional
+# UIM/SID 0.7.2 — Consolidação operacional
 
 [English](INSTALL.en.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.7.1 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.7.2 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -42,7 +42,7 @@ Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementa
 
 ## 5. Cooperação offline
 
-Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.1. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
+Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.2. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
 
 ## 6. Correlação operacional
 
@@ -71,3 +71,5 @@ Execute `.\windows\control.cmd` em terminal comum. Veja [CONTROL.md](CONTROL.md)
 [Fundamentos nativos Rust e conformidade](NATIVE.md). Homologação Rust é separada do Doctor Python.
 
 Console nativo: recompile com `cargo build --release --locked --offline --manifest-path rust/Cargo.toml`, depois `windows/native.cmd`. Veja [roadmap](ROADMAP.md).
+
+[Especificação de laboratório ODP](PROTOCOL.md): opção 3 do console ou `--protocol-conformance`; recompile o executável primeiro.

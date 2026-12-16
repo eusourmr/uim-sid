@@ -23,3 +23,6 @@ Comparator succeeds only if all 18 rows computed by both programs match referenc
 ## Console and roadmap
 
 Rebuild after updating, then run `./rust/target/release/uim-native.exe` or `windows/native.cmd` on Windows. No arguments opens a local terminal menu when stdin and stdout are terminals; redirected execution prints status and exits. `--status`, `--help`, `--version`, `--conformance` are noninteractive; `--conformance` preserves its machine-readable rows. This is not a graphical interface; the existing Python GUI is still `windows/control.cmd`. See [full roadmap](ROADMAP.en.md).
+
+## 0.7.2 — Open Defensive Protocol
+24 Rust tests expected; 22 ODP vectors plus 18 governance vectors. See [specification](PROTOCOL.en.md). Console option 3 runs the ODP lab. Current build not yet qualified.

@@ -45,8 +45,25 @@ fn conformance() -> Result<Vec<String>, &'static str> {
     if results.is_empty() { return Err("no vectors / sem vetores"); }
     Ok(results)
 }
+fn protocol_vectors()->Result<Vec<String>, &'static str>{
+    let mut rows=Vec::new();let mut names=std::collections::BTreeSet::new();
+    for line in include_str!("../../conformance/protocol.tsv").lines().filter(|s|!s.is_empty()&&!s.starts_with('#')){
+        if rows.len()>=128{return Err("vector limit / limite de vetores");}
+        let (name,expected)=line.split_once('\t').ok_or("invalid vector / vetor invalido")?;
+        if !names.insert(name){return Err("duplicate vector / vetor duplicado");}
+        let result=match uim_core::protocol::scenario(name){Ok(v)=>v,Err(e)=>e.label()};
+        if result!=expected{return Err("protocol mismatch / divergencia de protocolo");}
+        rows.push(format!("{name}\t{result}"));
+    }
+    if rows.len()!=22{return Err("incomplete vectors / vetores incompletos");}Ok(rows)
+}
+fn show_protocol()->Result<(), &'static str>{
+    let rows=protocol_vectors()?;for row in &rows{println!("{row}");}
+    println!("ODP DAL/DEE/DRR: {}/{}; lab only / somente laboratorio",rows.len(),rows.len());Ok(())
+}
+
 fn status() -> String {
-    format!("UIM / SID {VERSION}\nNative Foundations / Fundamentos nativos\nRust governance / Governanca Rust\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
+    format!("UIM / SID {VERSION}\nOpen Defensive Protocol / Protocolo defensivo aberto\nRust governance + DAL/DEE/DRR (lab)\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
 }
 fn show_vectors() -> Result<(), &'static str> {
     let rows = conformance()?;
@@ -62,7 +79,7 @@ fn console() -> Result<(), &'static str> {
     }
     // Fixed local menu; no arbitrary commands or actions.
     loop {
-        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n0 - Exit / Sair");
+        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n0 - Exit / Sair");
         print!("> ");
         io::stdout().flush().map_err(|_| "console output / saida do console")?;
         let mut choice = String::new();
@@ -72,6 +89,7 @@ fn console() -> Result<(), &'static str> {
         match choice.trim() {
             "1" => println!("{}", status()),
             "2" => show_vectors()?,
+            "3" => show_protocol()?,
             "0" | "" => return Ok(()),
             _ => println!("Invalid option / Opcao invalida"),
         }
@@ -84,13 +102,14 @@ fn main() {
         [a] if a == "--version" => { println!("{VERSION}"); Ok(()) },
         [a] if a == "--status" => { println!("{}", status()); Ok(()) },
         [a] if a == "--help" || a == "-h" => {
-            println!("Usage / Uso: uim-native [--version | --status | --conformance | --help]");
+            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --help]");
             Ok(())
         },
+        [a] if a == "--protocol-conformance" => protocol_vectors().map(|rows| { for r in rows { println!("{r}"); } }),
         [a] if a == "--conformance" => conformance().map(|rows| {
             for r in rows { println!("{r}"); }
         }),
-        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --help]"),
+        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --help]"),
     };
     if let Err(e) = result {
         eprintln!("{e}");
@@ -108,6 +127,7 @@ mod tests {
         assert!(s.contains("disabled"));
         assert!(s.contains("GUI: not included"));
     }
+    #[test] fn protocol_shared_vectors() { assert_eq!(protocol_vectors().unwrap().len(),22); }
     #[test] fn strict_parser() {
         assert!(row("bad").is_err());
         assert!(flag("true").is_err());

@@ -23,3 +23,4 @@ jobs:
       - run: python -B conformance/check.py
       - run: cargo build --release --locked --offline --manifest-path rust/Cargo.toml
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --status
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --protocol-conformance

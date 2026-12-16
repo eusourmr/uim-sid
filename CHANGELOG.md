@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.2 — Open Defensive Protocol / Protocolo defensivo aberto
+
+English: DAL/DEE/DRR logical lab profile, bounded no_std Rust lifecycle, field binding, local approval, recovery outcomes, 22 protocol vectors, bilingual public threat model. 24 Rust tests expected; 205 Python preserved. No network format, authenticated production authorization or OS action.
+
+Português: perfil lógico DAL/DEE/DRR de laboratório, ciclo Rust no_std limitado, vinculação de campos, aprovação local, resultados de recuperação, 22 vetores de protocolo, modelo de ameaças público bilíngue. 24 testes Rust previstos; 205 Python preservados. Sem formato de rede, autorização autenticada de produção ou ação no SO.
+
 ## 0.7.1 — Native Foundations / Fundamentos nativos
 
 **Console and roadmap revision / Revisão do console e roadmap:** original local Windows qualification 205 Python, 8 Rust, 18 matching cases; native interactive terminal menu, `--status`, `--help`, Windows launcher, full bilingual roadmap and 9 Rust tests expected for revised code. No GUI or OS enforcement. / Homologação original local Windows: 205 Python, 8 Rust, 18 cenários equivalentes; menu nativo de terminal, `--status`, `--help`, inicializador Windows, roadmap bilíngue completo e 9 testes Rust previstos para código revisado. Sem GUI ou bloqueio do SO.

@@ -23,3 +23,6 @@ O comparador só retorna sucesso se as 18 linhas calculadas pelos dois programas
 ## Console e roadmap
 
 Recompile após atualizar e execute `./rust/target/release/uim-native.exe` ou `windows/native.cmd` no Windows. Sem argumentos abre menu local quando entrada e saída são terminais; execução redirecionada imprime estado e termina. `--status`, `--help`, `--version`, `--conformance` são não interativos; `--conformance` preserva suas linhas legíveis por máquina. Não é interface gráfica; GUI Python existente continua em `windows/control.cmd`. Veja [roadmap completo](ROADMAP.md).
+
+## 0.7.2 — Open Defensive Protocol
+24 testes Rust previstos; 22 vetores ODP e 18 de governança. Veja [especificação](PROTOCOL.md). Opção 3 executa laboratório ODP. Build atual ainda não homologada.
