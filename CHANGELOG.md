@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.5.1 — Operational Hardening / Consolidação operacional
+
+English: DPAPI-protected temporary pairing offer (same Windows account), no displayed key, sensor elevation and Security preflight, combined receiver System/TCP observation, compact heartbeat and bounded session, separate process summaries, one-command doctor and synthetic emergency decision model. Nine new tests. Explicit administrator terminal still required; no actual containment or automated UAC.
+
+Português: Oferta temporária de sessão protegida por DPAPI (mesma conta Windows), sem chave exibida, preflight de elevação e Security, observação System/TCP integrada ao receptor, heartbeat compacto e sessão limitada, resumos por processo, doctor em um comando e modelo sintético emergencial. Nove novos testes. Terminal administrador explícito ainda necessário; sem contenção real ou UAC automatizado.
+
 ## 0.5.0 — Controlled Containment Lab / Laboratório de contenção controlada
 
 **English:** Experimental loopback session broker for isolated Security reader, HMAC challenge/response and ordered bounded frames, in-memory reversible containment model restricted to documentation addresses, descriptive baseline deviations, CPU warmup correction, bounded benchmark and summary. Fourteen additional synthetic tests. No real firewall intervention, permanent service, encrypted payload or signed reference. Native live validation pending.

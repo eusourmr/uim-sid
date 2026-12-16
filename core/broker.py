@@ -3,7 +3,6 @@ No commands, no pickle, no automatic elevation, no persistent service.
 HMAC authenticates possession of a session secret, not OS identity or log authenticity.
 """
 import argparse
-import getpass
 import hashlib
 import hmac
 import ipaddress
@@ -15,6 +14,7 @@ import struct
 import time
 import uim
 import observer
+import session_pair as pairing
 import windows_native as native
 
 HOST="127.0.0.1"
@@ -126,55 +126,108 @@ def recv_batch(sock,key,sequence):
 def report(code,en,pt,**fields):
     observer.emit(observer.output(code,en,pt,**fields),True)
 
-def receive(port):
+def receive(port,duration=120):
     if native.elevated():
         raise ValueError("Use ordinary terminal / Use terminal comum")
     check=observer.integrity()
     if check["status"]!="match":
         raise ValueError("local integrity required / integridade local exigida")
     core=uim.Core(**uim.load_policy(observer.ROOT/"policy/default.json"))
-    secret=secrets.token_bytes(32)
     with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as listener:
         if os.name=="nt":
             listener.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
         listener.bind((HOST,port))
         listener.listen(1)
         listener.settimeout(120)
-        print("Session secret / Segredo da sessao (do not share / nao compartilhe): "+secret.hex(),flush=True)
-        print("Waiting for isolated sensor / Aguardando sensor isolado",flush=True)
-        conn,_=listener.accept()
+        with pairing.offer(port) as secret:
+            report("broker_waiting","Start the authorized sensor in a separate administrator terminal; 120 s.","Inicie o sensor autorizado em outro terminal administrador; 120 s.")
+            conn,_=listener.accept()
+            try:
+                conn.settimeout(TIMEOUT)
+                key=handshake(conn,secret,True)
+            except BaseException:
+                conn.close()
+                raise
         with conn:
-            conn.settimeout(TIMEOUT)
-            key=handshake(conn,secret,True)
             report("broker_connected","Session authenticated; OS identity unverified.","Sessao autenticada; identidade do SO nao verificada.")
             sequence=0
-            while True:
-                for event in recv_batch(conn,key,sequence):
-                    decision=uim.simulate(core.evaluate(event))
-                    decision["transport"]="session_hmac"
-                    observer.emit(decision,True)
-                sequence+=1
+            started=time.monotonic()
+            cpu_start=time.process_time()
+            peak=0
+            coverage="unknown"
+            local=native.Sensor(native.EventLog(),channels=("System",))
+            baseline=observer.Baseline()
+            try:
+                while time.monotonic()-started<duration:
+                    batch=recv_batch(conn,key,sequence)
+                    for event in batch:
+                        kind=event["type"]
+                        if kind=="sensor.status":
+                            coverage=event["status"]
+                        if kind=="sensor.heartbeat":
+                            continue
+                        decision=uim.simulate(core.evaluate(event))
+                        decision["transport"]="session_hmac"
+                        observer.emit(decision,True)
+                    for event in local.poll():
+                        observer.emit(uim.simulate(core.evaluate(event)),True)
+                    sequence+=1
+                    try:
+                        count=native.tcp_count()
+                        if sequence==1 or sequence%6==0:
+                            report("network","Descriptive TCP sample.","Amostra TCP descritiva.",established_tcp=count,baseline=baseline.observe(count))
+                        else:
+                            baseline.observe(count)
+                    except (OSError,ValueError):
+                        report("network_unavailable","TCP unavailable.","TCP indisponivel.")
+                    try:
+                        peak=max(peak,native.working_set())
+                    except OSError:
+                        pass
+                    if sequence==1 or sequence%6==0:
+                        report("broker_health","Authenticated heartbeat; coverage separate.","Heartbeat autenticado; cobertura separada.",batches=sequence,security_status=coverage)
+            finally:
+                elapsed=time.monotonic()-started
+                cpu=time.process_time()-cpu_start
+                report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
+            return 0 if coverage in ("ready","recovered") and sequence else 2
 
 def send(port,interval,once):
     # Elevated code must be reviewed and trusted before execution.
     check=observer.integrity()
     if check["status"]!="match":
         raise ValueError("local integrity required / integridade local exigida")
-    secret=bytes.fromhex(getpass.getpass("Session secret / Segredo da sessao: ").strip())
-    if len(secret)!=32:
-        raise ValueError("invalid secret / segredo invalido")
+    if not native.elevated():
+        report("privilege_required","Sensor needs an authorized administrator terminal.","Sensor exige terminal administrador autorizado.")
+        return 2
+    sensor=native.Sensor(native.EventLog(),channels=("Security",))
+    first=sensor.poll()
+    if not any(x.get("status")=="ready" for x in first):
+        report("security_unavailable","Security preflight failed; no connection attempted.","Preflight Security falhou; nenhuma conexao tentada.")
+        return 2
+    secret=pairing.read(port)
     with socket.create_connection((HOST,port),timeout=5) as conn:
         conn.settimeout(TIMEOUT)
         key=handshake(conn,secret,False)
-        sensor=native.Sensor(native.EventLog(),channels=("Security",))
         sequence=0
-        while True:
-            events=sensor.poll()+[native.event("sensor.heartbeat")]
-            conn.sendall(encode(key,sequence,events))
-            sequence+=1
-            if once:
-                return
-            time.sleep(interval)
+        started=time.monotonic()
+        initial_cpu=time.process_time()
+        peak=0
+        report("sensor_connected","Security preflight passed; read-only sensor.","Preflight Security aprovado; sensor somente leitura.")
+        try:
+            while True:
+                events=(first if sequence==0 else sensor.poll())+[native.event("sensor.heartbeat")]
+                conn.sendall(encode(key,sequence,events))
+                sequence+=1
+                try:
+                    peak=max(peak,native.working_set())
+                except OSError:
+                    pass
+                if once:
+                    return 0
+                time.sleep(interval)
+        finally:
+            report("sensor_summary","Sensor session ended.","Sessao do sensor encerrada.",batches=sequence,elapsed_seconds=round(time.monotonic()-started,3),sensor_peak_working_set_bytes=peak or None,sensor_cpu_seconds=round(time.process_time()-initial_cpu,6))
 
 def main():
     p=argparse.ArgumentParser(description="Local read-only broker / Broker local somente leitura")
@@ -182,18 +235,20 @@ def main():
     p.add_argument("--port",type=int,default=PORT)
     p.add_argument("--interval",type=int,choices=range(2,11),default=5)
     p.add_argument("--once",action="store_true")
+    p.add_argument("--duration",type=int,default=120,choices=range(10,3601),metavar="10..3600")
     a=p.parse_args()
     if os.name!="nt" or not 1024<=a.port<=65535:
         p.error("Windows and valid local port required / Windows e porta local valida exigidos")
     try:
         if a.role=="receive":
-            receive(a.port)
-        else:
-            send(a.port,a.interval,a.once)
-        return 0
+            return receive(a.port,a.duration)
+        return send(a.port,a.interval,a.once)
     except KeyboardInterrupt:
         report("broker_stopped","Session stopped; coverage ended.","Sessao encerrada; cobertura finalizada.")
         return 0
+    except FileExistsError:
+        report("pair_busy","Existing session offer; stop old sessions before removing stale offer.","Oferta existente; encerre sessoes antigas antes de remover oferta residual.")
+        return 2
     except (OSError,EOFError,ValueError,RecursionError):
         report("broker_gap","Session ended or rejected; Security coverage not established.","Sessao encerrada ou rejeitada; cobertura Security nao estabelecida.")
         return 2

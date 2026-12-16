@@ -15,7 +15,7 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.5.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
+v0.5.1 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
 
 ## Documentos fundadores
 
@@ -61,3 +61,5 @@ O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de 
 Licença [Apache 2.0](LICENSE).
 
 Ricardo Rocha · 2026
+
+Protocolo emergencial experimental: [UIM Aegis](EMERGENCY.md). Nenhum bloqueio real.

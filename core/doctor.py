@@ -1,0 +1,49 @@
+"""Single command self-test / Autoteste em um comando."""
+import argparse
+import os
+import sys
+import unittest
+import observer as o
+import windows_native as n
+import session_pair as p
+import emergency
+import shield_lab
+
+def main():
+    cli=argparse.ArgumentParser(description="UIM doctor / Diagnostico UIM")
+    cli.add_argument("--self-test",action="store_true")
+    a=cli.parse_args()
+    def report(code,en,pt,**fields):
+        o.emit(o.output(code,en,pt,**fields),True)
+    if os.name!="nt":
+        cli.error("Windows only / Somente Windows")
+    if n.elevated():
+        cli.error("Use ordinary PowerShell / Use PowerShell comum")
+    check=o.integrity()
+    report("integrity","Local comparison only.","Somente comparacao local.",integrity=check)
+    if check["status"]!="match":
+        return 2
+    try:
+        ready=n.Sensor(n.EventLog()).poll()
+        report("channels","Read-only preflight.","Preflight somente leitura.",channels=ready)
+        key=b"\x01"*32
+        pair_ok=p.dpapi(p.dpapi(key,True),False)==key
+        report("pair_preflight","DPAPI round trip; no session created.","Teste DPAPI; nenhuma sessao criada.",passed=pair_ok,existing_offer=p.path().exists())
+        if not pair_ok:
+            return 2
+        report("tcp","Native TCP sample.","Amostra TCP nativa.",count=n.tcp_count(),working_set_bytes=n.working_set())
+    except (OSError,ValueError):
+        report("doctor_failed","Native preflight failed.","Preflight nativo falhou.")
+        return 2
+    lab=shield_lab.Lab()
+    lab.approve("192.0.2.10",10,"alert",True)
+    report("shield_lab","Synthetic rollback.","Reversao sintetica.",result=lab.rollback("192.0.2.10"))
+    report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
+    if a.self_test:
+        suite=unittest.defaultTestLoader.discover(str(o.ROOT/"core"))
+        result=unittest.TextTestRunner(verbosity=1).run(suite)
+        report("self_test","Synthetic test results.","Resultados de testes sinteticos.",tests=result.testsRun,passed=result.wasSuccessful())
+        return 0 if result.wasSuccessful() else 2
+    return 0
+if __name__=="__main__":
+    sys.exit(main())

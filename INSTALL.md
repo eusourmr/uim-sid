@@ -1,40 +1,41 @@
-# UIM/SID 0.5.0 — instalação e validação
+# UIM/SID 0.5.1 — Consolidação operacional
+
 [English](INSTALL.en.md)
 
-Experimental, somente observação e laboratório em memória. Apache 2.0. Python 3.9+ e Git. Sem bloqueio real, serviço permanente, elevação automática, telemetria ou dependências externas.
+Experimental, somente leitura e simulação. Python 3.9+, Git, Windows para observador/broker. Apache 2.0.
 
-## 1. Atualizar (PowerShell normal)
+## 1. Atualização e diagnóstico (PowerShell comum)
 ```powershell
 cd "$HOME\Desktop\UIM-SID"
 git pull --ff-only origin main
 py -3 -B core/uim.py --version
-py -3 -B -m unittest discover -s core -v
+.\windows\start.cmd
 ```
-Esperado: 0.5.0 e 38 testes. Se não tiver o clone, use git clone https://github.com/eusourmr/uim-sid.git UIM-SID em uma pasta nova.
+Esperado: 0.5.1 e 47 testes sintéticos. Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
-## 2. Observação e benchmark
+## 2. Sessão integrada
+No terminal comum:
 ```powershell
-py -3 -B core/observer.py --once --human
-py -3 -B core/observer.py --duration 120 --human
+py -3 -B core/broker.py receive --duration 120
 ```
-O observador recusa elevação. Usa APIs nativas, contagem TCP, memória do processo, CPU após cinco segundos, resumo final e perfil descritivo de até 30 amostras anteriores (aquecimento de 12). Desvio acima/abaixo do intervalo não é ameaça. Não persiste perfil. Ctrl+C encerra. A opção --check-update consulta explicitamente o GitHub, não instala nada.
-
-## 3. Broker local (duas janelas)
-Revise código e origem antes de executar qualquer sensor elevado. Em uma janela normal, execute:
+Em outro PowerShell explicitamente autorizado como administrador, mesma conta Windows, após revisar código, procedência, intérprete e pasta:
 ```powershell
-py -3 -B core/broker.py receive
-```
-O receptor mostra um segredo aleatório de sessão, não compartilhe nem cole em conversas ou comandos. Em outra janela PowerShell autorizada como administrador, na mesma pasta, execute:
-```powershell
+cd "$HOME\Desktop\UIM-SID"
 py -3 -B core/broker.py send
 ```
-Digite/cole o segredo apenas no prompt oculto do sensor. O sensor lê apenas Security e envia eventos normalizados ao receptor. O receptor roda sem elevação; o observador normal pode continuar em terceira janela para System/TCP. A porta 48157 é ligada exclusivamente a 127.0.0.1; autenticação mútua HMAC, sequência e limites de tamanho, sem comandos remotos, sem criptografia de conteúdo, sem identidade de SO autenticada. Segredo válido para uma sessão; não há reconexão automática. Timeout ou desconexão encerra e sinaliza lacuna; Ctrl+C encerra ambas as janelas. Não compartilhe o segredo nem logs brutos. Não há serviço privilegiado permanente, delegação automática ou painel unificado. O código elevado deve partir de pasta e intérprete confiáveis; a comparação Git local não prova origem. Não altere auditoria nem firewall para testar.
-
-## 4. Laboratório de contenção
+O sensor verifica elevação e acesso Security antes de conectar. Não há chave impressa nem cópia manual. O receptor cria oferta temporária DPAPI em LOCALAPPDATA/UIM-SID-session.dpapi; expira em 120 s, é removida após autenticação ou encerramento normal. Não executar atualização durante sessão. Se houver oferta residual após encerramento forçado, confirme que ambos os processos terminaram e remova somente esse arquivo:
 ```powershell
-py -3 -B core/shield_lab.py --demo
+Remove-Item -LiteralPath "$env:LOCALAPPDATA\UIM-SID-session.dpapi"
 ```
-Demonstra concessão e reversão simuladas, apenas IPs de documentação, até 60 s e 16 concessões. Nenhuma regra real ou conexão é alterada. action=none, applied=false. Modelo ainda não conectado automaticamente às decisões.
+O receptor integra eventos Security, System e amostras TCP, consolida heartbeats e encerra após duração configurada (pode exceder por latência de leitura). O sensor termina após desconexão/erro de envio ou Ctrl+C. Resumos medem processos separadamente; não somam picos não simultâneos. DPAPI e HMAC não protegem contra comprometimento da mesma conta, não autenticam identidade do processo pelo SO nem criptografam o tráfego. Não há elevação automática nem serviço permanente. Não altere firewall, UAC ou auditoria. Em produção, código e intérprete elevados precisam de instalação protegida contra escrita comum e verificação de procedência; este clone é experimental.
 
-## 5. Limites
-Comparação SHA-256 com Git local normaliza CRLF/LF; não verifica assinatura. A indisponibilidade bloqueia o broker; o observador somente reporta. Eventos Security 4625, 4946–4948, 1102 e System 7040/7045 dependem de acesso e auditoria; inicialização ignora histórico. Falhas/lacunas não cobrem todas as perdas possíveis. Os testes sintéticos não demonstram proteção efetiva. Linux: adaptador SSH via journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 -B core/uim.py --input journal --alerts-only. macOS: JSONL. Sem suporte de produção ou firmware. Para remover, encerre processos; não há serviço instalado.
+## 3. Observador independente
+```powershell
+py -3 -B core/observer.py --duration 120 --human
+py -3 -B core/shield_lab.py --demo
+py -3 -B core/emergency.py --demo
+```
+Sem alterações reais; modelos independentes de laboratório. Perfil TCP descritivo em memória; não prova ameaça. Linux mantém entrada journal SSH; macOS JSONL. Sem suporte de firmware. Remoção: encerre processos; nenhum serviço é instalado.
+
+## 4. Protocolo futuro
+Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementada.
