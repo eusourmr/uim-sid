@@ -1,76 +1,40 @@
-# UIM/SID 0.4.0 — Installation and validation
-
+# UIM/SID 0.5.0 — installation and validation
 [Português (Brasil)](INSTALL.md)
 
-**Experimental, observation only.** [Apache 2.0](LICENSE) license. Does not modify settings, block, install services, request automatic elevation or transmit telemetry. Python 3.9+ and Git for updates and integrity comparison. Windows is the platform for the new observer; Linux retains the SSH adapter, macOS retains JSONL input. Do not install on closed routers/firewalls.
+Experimental, observation and in-memory lab only. Apache 2.0. Python 3.9+ and Git. No actual blocking, persistent service, automatic elevation, telemetry or external dependencies.
 
-## 1. Update in a normal PowerShell terminal
-
-If you already cloned:
+## 1. Update (ordinary PowerShell)
 ```powershell
 cd "$HOME\Desktop\UIM-SID"
 git pull --ff-only origin main
 py -3 -B core/uim.py --version
 py -3 -B -m unittest discover -s core -v
 ```
-Otherwise clone into a new directory, without deleting existing files:
+Expected: 0.5.0 and 38 tests. If not cloned, use git clone https://github.com/eusourmr/uim-sid.git UIM-SID in a new directory.
+
+## 2. Observation and benchmark
 ```powershell
-cd "$HOME\Desktop"
-git clone https://github.com/eusourmr/uim-sid.git UIM-SID
-cd UIM-SID
+py -3 -B core/observer.py --once --human
+py -3 -B core/observer.py --duration 120 --human
 ```
-Expected: 0.4.0 and 24 passing tests. Expected results are not completed validation.
+The observer refuses elevation. Uses native APIs, TCP counts, process memory, CPU after five seconds, final summary and descriptive profile of up to 30 previous samples (12 warmup). Above/below range is not a threat. No profile persistence. Ctrl+C stops it. --check-update explicitly queries GitHub and installs nothing.
 
-## 2. Native diagnostics (not elevated)
-
+## 3. Local broker (two windows)
+Review source and provenance before executing any elevated sensor. In an ordinary terminal run:
 ```powershell
-py -3 -B core/observer.py --once
+py -3 -B core/broker.py receive
 ```
-Or readable presentation:
+Receiver displays a random session secret; do not share it or paste it into chats or commands. In a separate authorized administrator PowerShell, in the same directory, run:
 ```powershell
-.\windows\start.cmd --once --human
+py -3 -B core/broker.py send
 ```
-The observer uses Windows event and TCP APIs without PowerShell in the read loop. The session starts without replaying history. Security access may be denied; System may remain readable. Numeric errors are reported when available. ready indicates access, not coverage of every event. Compare Python process memory with the previous diagnostic only as a reference across different processes.
+Enter/paste the secret only at the hidden sensor prompt. Sensor reads Security only and sends normalized events to the receiver. Receiver runs without elevation; the ordinary observer can continue in a third window for System/TCP. Port 48157 binds exclusively to 127.0.0.1; mutual HMAC authentication, sequence and size bounds, no remote commands, no payload encryption, no authenticated OS identity. Secret valid for one session; no automatic reconnection. Timeout or disconnect terminates and reports a gap; Ctrl+C stops both windows. Do not share the secret or raw logs. No persistent privileged service, automatic delegation or unified dashboard. Elevated code must come from a trusted directory and interpreter; local Git comparison does not prove provenance. Do not change audit or firewall settings to test.
 
-## 3. Continuous observation (not elevated)
-
+## 4. Containment lab
 ```powershell
-.\windows\start.cmd --human
+py -3 -B core/shield_lab.py --demo
 ```
-Ctrl+C stops it. Each approximately five-second cycle includes an established IPv4+IPv6 TCP count when available and CPU/memory data for the observer process. It does not identify each connection, inspect traffic or classify anomalies as attacks. The descriptive baseline uses up to 30 previous samples, with 12 for warmup; it is not persistent and makes no decisions. Latency depends on queries. Failures and gaps are reported, but not all loss/resets can be detected. Containment remains simulated and action=none. Authentication counting uses arrival time, up to five failures in 60 seconds by default, not event timestamps.
+Demonstrates simulated lease and reversal, documentation IPs only, up to 60 s and 16 leases. No real rule or connection changes. action=none, applied=false. Model not automatically connected to decisions.
 
-## 4. Isolated Security sensor probe
-
-Before running elevated code, review its origin and source, verify the local reference and confirm authorization. In an administrator PowerShell, only for an isolated sensor probe:
-```powershell
-cd "$HOME\Desktop\UIM-SID"
-py -3 -B core/windows_native.py --once
-```
-Expected: ready for Security and System, and heartbeat. Do not elevate the whole observer: it refuses this condition. No privileged service, IPC or automatic permission delegation is implemented; the isolated probe does not grant persistent access to the ordinary observer. The standalone sensor in continuous mode may emit source IPs; do not share raw data.
-
-## 5. Integrity and updates
-
-The observer compares runtime files to SHA-256 of local Git HEAD (normalizing CRLF/LF), or a local commit supplied via --reference HASH. A mismatch prevents startup; unavailable verification is reported but does not prevent observation. This is not a digital signature, does not attest HEAD provenance or protect against compromise of the verifier itself. .gitignore prevents Python cache false alarms. Compare hashes with a reference obtained through a trusted channel.
-
-Optional remote check, without installing:
-```powershell
-py -3 -B core/observer.py --check-update --human
-```
-The explicit GitHub query compares commits; different does not necessarily mean remote is newer. It does not download or execute updates automatically.
-
-## 6. Regression and Linux
-
-Windows:
-```powershell
-Get-Content core/demo.jsonl | py -3 -B core/uim.py --simulate
-```
-Four observe and one alert, no action. Linux with systemd and OpenSSH:
-```sh
-python3 -B -m unittest discover -s core -v
-journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 -B core/uim.py --input journal --alerts-only
-```
-Use authorized logs only. The legacy PowerShell sensor remains available; it is not required for the new observer.
-
-## 7. Limits and removal
-
-Observed IDs: Security 4625, 4946–4948 and 1102; System 7040 and 7045. Changes do not prove intrusion; failures without valid IPs are uncertain. Availability depends on auditing, permissions and event providers. Do not modify auditing or expose services for testing. There is no operational protection, actual blocking, signed releases, gateway integration or firmware support. Synthetic tests do not prove effectiveness. To remove, stop the process; no service is installed. Review data and paths before sharing reports.
+## 5. Limits
+SHA-256 comparison to local Git normalizes CRLF/LF; does not verify signatures. Unavailable comparison blocks broker; observer only reports. Security events 4625, 4946–4948, 1102 and System 7040/7045 depend on access and auditing; initialization skips history. Failure/gap reporting cannot cover every possible loss. Synthetic tests do not demonstrate actual protection. Linux: SSH adapter via journalctl -n 0 -f -o json _COMM=sshd + _COMM=sshd-session | python3 -B core/uim.py --input journal --alerts-only. macOS: JSONL. No production or firmware support. To remove, stop processes; no installed service.

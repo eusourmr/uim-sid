@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.5.0 — Controlled Containment Lab / Laboratório de contenção controlada
+
+**English:** Experimental loopback session broker for isolated Security reader, HMAC challenge/response and ordered bounded frames, in-memory reversible containment model restricted to documentation addresses, descriptive baseline deviations, CPU warmup correction, bounded benchmark and summary. Fourteen additional synthetic tests. No real firewall intervention, permanent service, encrypted payload or signed reference. Native live validation pending.
+
+**Português:** Broker experimental de sessão loopback para leitor Security isolado, desafio/resposta HMAC e quadros ordenados limitados, modelo de contenção reversível em memória restrito a endereços de documentação, desvios descritivos da linha de base, correção do aquecimento de CPU, benchmark limitado e resumo. Quatorze testes sintéticos adicionais. Sem intervenção real no firewall, serviço permanente, conteúdo criptografado ou referência assinada. Validação nativa real pendente.
+
 ## 0.4.0 — Adaptive Observer / Observador adaptativo
 
 **English:** Native Windows read-only event and TCP API adapter; bounded descriptive baseline; CPU and working set for the observer process; local Git reference SHA-256 comparison; explicit remote commit check; bilingual output; launcher; Python cache exclusions; nine additional synthetic tests. No privileged IPC, real blocking or authenticated release signatures. Real Windows API validation and performance measurements pending.

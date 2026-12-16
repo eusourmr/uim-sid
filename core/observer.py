@@ -1,4 +1,4 @@
-"""UIM/SID 0.4.0 local observer / observador local."""
+"""UIM/SID 0.5.0 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
@@ -12,7 +12,7 @@ import uim
 import windows_native as native
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
@@ -48,6 +48,7 @@ class Baseline:
         result = {"samples":len(prior),"warmup":len(prior)<12,
                   "mean":round(sum(prior)/len(prior),2) if prior else None,
                   "minimum":min(prior) if prior else None,"maximum":max(prior) if prior else None}
+        result["deviation"] = ("above_range" if count > max(prior) else "below_range" if count < min(prior) else "within_range") if len(prior)>=12 else "warming_up"
         self.samples.append(count)
         return result
 
@@ -77,6 +78,7 @@ def emit(value, human=False):
 
 def main():
     p=argparse.ArgumentParser(description="Local observer / Observador local")
+    p.add_argument("--duration",type=int,choices=range(10,3601),metavar="10..3600",help="Bounded benchmark seconds / Segundos de benchmark limitado")
     p.add_argument("--once",action="store_true",help="One sample / Uma amostra")
     p.add_argument("--interval",type=int,choices=range(2,61),default=5)
     p.add_argument("--policy",default=str(ROOT/"policy/default.json"))
@@ -105,6 +107,8 @@ def main():
     baseline=Baseline()
     started=time.monotonic()
     initial_cpu=time.process_time()
+    samples=0
+    peak_ws=0
     try:
         while True:
             for item in sensor.poll():
@@ -120,16 +124,24 @@ def main():
                 ws=native.working_set()
             except OSError:
                 ws=None
+            samples+=1
+            if ws is not None:
+                peak_ws=max(peak_ws,ws)
             elapsed=max(time.monotonic()-started,0.000001)
             cpu=time.process_time()-initial_cpu
             report(output("health","Observer process only; not proof of coverage.","Somente processo observador; nao comprova cobertura.",
                         working_set_bytes=ws,cpu_seconds=round(cpu,6),elapsed_seconds=round(elapsed,3),
-                        average_one_core_cpu_percent=round(100*cpu/elapsed,2),scope="python_observer_process"))
-            if a.once:
+                        average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None,scope="python_observer_process"))
+            if a.once or (a.duration and elapsed>=a.duration):
                 break
-            time.sleep(a.interval)
-    except (KeyboardInterrupt,BrokenPipeError):
+            time.sleep(min(a.interval,max(0,a.duration-elapsed)) if a.duration else a.interval)
+    except KeyboardInterrupt:
         pass
+    except BrokenPipeError:
+        return 0
+    elapsed=time.monotonic()-started
+    cpu=time.process_time()-initial_cpu
+    report(output("summary","Session summary; no protection claim.","Resumo da sessao; sem alegacao de protecao.",samples=samples,elapsed_seconds=round(elapsed,3),peak_sampled_working_set_bytes=peak_ws or None,cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None))
     return 0
 
 if __name__=="__main__":

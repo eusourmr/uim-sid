@@ -13,7 +13,7 @@ An open architecture initiative for frugal, local and cooperative digital defens
 
 ## Status
 
-v0.4.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
+v0.5.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
 
 ## Founding documents
 
@@ -29,6 +29,8 @@ v0.4.0 — experimental observation-only core. No automatic blocking, production
 Windows sensor: [diagnostics](windows/diagnose.ps1), [observation](windows/sensor.ps1) and [policy](policy/default.json). No real blocking.
 
 Native observer: [source](core/observer.py), [Windows APIs](core/windows_native.py), [tests](core/test_v4.py). No privileged IPC or automatic blocking.
+
+Experimental broker: [source](core/broker.py); [containment lab](core/shield_lab.py). No actual blocking, privileged service or authenticated signature.
 
 ## Principles
 

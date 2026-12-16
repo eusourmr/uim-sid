@@ -15,7 +15,7 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.4.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
+v0.5.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
 
 ## Documentos fundadores
 
@@ -31,6 +31,8 @@ v0.4.0 — núcleo experimental somente de observação. Sem bloqueio automátic
 Sensor Windows: [diagnóstico](windows/diagnose.ps1), [observação](windows/sensor.ps1) e [política](policy/default.json). Sem bloqueio real.
 
 Observador nativo: [código](core/observer.py), [APIs Windows](core/windows_native.py), [testes](core/test_v4.py). Sem IPC privilegiado ou bloqueio automático.
+
+Broker experimental: [código](core/broker.py); [laboratório de contenção](core/shield_lab.py). Sem bloqueio real, serviço privilegiado ou assinatura autenticada.
 
 ## Princípios
 

@@ -93,14 +93,18 @@ class EventLog:
         return rows
 
 class Sensor:
-    def __init__(self, backend):
+    def __init__(self, backend, channels=None):
         self.backend = backend
+        self.channels = tuple(IDS if channels is None else channels)
+        if not self.channels or any(c not in IDS for c in self.channels):
+            raise ValueError('invalid channels / canais invalidos')
         self.cursor = {}
         self.failed = set()
 
     def poll(self):
         output = []
-        for channel, ids in IDS.items():
+        for channel in self.channels:
+            ids = IDS[channel]
             def status(value, **fields):
                 output.append(event("sensor.status", channel=channel, status=value, **fields))
             try:
