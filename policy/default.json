@@ -1,0 +1,6 @@
+{
+  "schema": "uim.policy.v1",
+  "threshold": 5,
+  "window": 60,
+  "max_sources": 1024
+}
