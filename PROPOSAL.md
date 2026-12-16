@@ -1,6 +1,8 @@
 # UIM/SID — Proposta pública v0.1.0
 **16 de dezembro de 2026 · Especificação inicial para discussão**
 
+[English](PROPOSAL.en.md) | Português (Brasil)
+
 ## 1. Problema
 Equipamentos heterogêneos têm recursos, permissões e mecanismos de segurança distintos. Um agente único não pode ser instalado universalmente. Uma especificação comum de eventos, políticas e respostas pode facilitar defesa complementar e interoperável.
 
