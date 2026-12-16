@@ -9,7 +9,6 @@ import session_pair as p
 import emergency
 import cooperative
 import correlation
-import trust
 import shield_lab
 
 def main():
@@ -45,8 +44,14 @@ def main():
     report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
     report("cooperative_lab","Offline authenticated evidence demo; no enforcement.","Demonstracao de evidencia autenticada offline; sem intervencao.",result=cooperative.demo())
     report("correlation_lab","Local and peer overlap is not independent proof.","Coincidencia local e remota nao comprova independencia.",result=correlation.demo())
+    import trust
     if trust.AVAILABLE:
         report("trust_lab","Signed evidence and explicit trust; synthetic only.","Evidencia assinada e confianca explicita; somente sintetico.",result=trust.demo())
+        report("trust_resources","Diagnostic after crypto load; not continuous core.","Diagnostico apos carga criptografica; nao e nucleo continuo.",working_set_bytes=n.working_set())
+        if a.require_trust:
+            import transport
+            report("transport_lab","Real mutual TLS on loopback; synthetic report.","TLS mutuo real em loopback; relato sintetico.",result=transport.demo())
+            report("transport_resources","Diagnostic after TLS lab.","Diagnostico apos laboratorio TLS.",working_set_bytes=n.working_set())
     else:
         report("trust_unavailable","Optional crypto absent; signed tests skipped.","Criptografia opcional ausente; testes assinados ignorados.")
         if a.require_trust:

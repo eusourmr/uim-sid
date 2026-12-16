@@ -78,12 +78,17 @@ class Correlator:
             raise ValueError("invalid asset policy / politica invalida")
         peer_state="not_configured" if peer_status is None else "available"
         peer_kinds=set()
+        peer_trust_model="none"
         if peer_status is not None:
             if not isinstance(peer_status,dict):
                 raise ValueError("invalid peer status / estado invalido")
             if peer_status.get("schema")=="uim.cooperative.unavailable.v1":
                 peer_state="unavailable"
             else:
+                model=peer_status.get("trust_model","hmac_legacy_or_unspecified")
+                if model not in ("ed25519_explicit_pinning","hmac_legacy_or_unspecified"):
+                    raise ValueError("unknown trust model / modelo de confianca desconhecido")
+                peer_trust_model=model
                 categories=peer_status.get("categories")
                 if peer_status.get("schema")!="uim.cooperative.status.v1" or not isinstance(categories,list) or len(categories)>len(PEER_KINDS):
                     raise ValueError("invalid peer status / estado invalido")
@@ -98,14 +103,14 @@ class Correlator:
         if "coverage.gap" in peer_kinds:
             signals.append({"kind":"integrity","verified":False,"severe":False})
         aegis=emergency.evaluate(signals,critical=critical,coverage=coverage and peer_state!="unavailable")
-        signature=(aegis["level"],tuple(local),tuple(sorted(peer_kinds)),tuple(sorted(self.channels.items())),self.network_available,peer_state)
+        signature=(aegis["level"],tuple(local),tuple(sorted(peer_kinds)),tuple(sorted(self.channels.items())),self.network_available,peer_state,peer_trust_model)
         changed=signature!=self.last_signature
         if changed:
             self.changes+=1
             self.last_signature=signature
         return {"schema":"uim.correlation.v1","window_seconds":self.window,"channels":dict(self.channels),
                 "coverage":coverage,"network_available":self.network_available,"network":self.network_profile,
-                "local_reported_signals":local,"peer_reported_categories":sorted(peer_kinds),"peer_state":peer_state,
+                "local_reported_signals":local,"peer_reported_categories":sorted(peer_kinds),"peer_state":peer_state,"peer_trust_model":peer_trust_model,
                 "category_overlap":overlap,"independent_corroboration_verified":False,
                 "critical_asset_assumed":critical,"aegis":aegis,"state_changed":changed,"state_changes":self.changes,
                 "action":"none","applied":False,"notification":"local_report_only"}

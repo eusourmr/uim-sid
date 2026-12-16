@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.3 — Secure Cooperation / Cooperação segura
+
+English: explicit one-shot mutual TLS 1.3 with exact Ed25519 certificate pins and existing trust enrollment, bounded batches and receipts, signed memory integration with Aegis, trust model distinction, pre/post crypto diagnostic memory samples, 14 new tests (118 expected). No automatic reconnect, persistent queue, public listener, release signature or enforcement.
+
+Português: TLS 1.3 mútuo pontual explícito com certificados Ed25519 fixados e confiança prévia, lotes e recibos limitados, integração de memória assinada ao Aegis, distinção do modelo de confiança, amostras de memória antes/depois da criptografia, 14 novos testes (118 esperados). Sem reconexão automática, fila persistente, porta pública, assinatura de release ou intervenção.
+
 ## 0.6.2 — Trusted Immunity / Imunidade confiável
 
 English: optional Ed25519 via cryptography, encrypted private keys, independently pinned public fingerprints, signed v2 reports, separate bounded trust store, persistent revocation, 19 new tests (104 expected; skipped explicitly without dependency). No automatic transport, signed release, live signed correlation or enforcement.

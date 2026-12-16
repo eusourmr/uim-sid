@@ -1,4 +1,4 @@
-# UIM/SID 0.6.2 — Operational Hardening
+# UIM/SID 0.6.3 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.6.2 and 104 tests (19 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.6.3 and 118 tests (25 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -42,7 +42,7 @@ See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is impleme
 
 ## 5. Offline cooperation
 
-Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.2. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.3. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
 
 ## 6. Operational correlation
 
@@ -51,3 +51,7 @@ Doctor includes `[correlation_lab]`. Broker and observer emit `[correlation]` on
 ## 7. Optional asymmetric identity
 
 See [TRUST.en.md](TRUST.en.md). For full qualification explicitly install `requirements-trust.txt` and run `py -3 -B core/doctor.py --self-test --require-trust`. Without dependency, core remains operational and signed tests are skipped, never counted as passed.
+
+## 8. Secure transport
+
+See [TRANSPORT.en.md](TRANSPORT.en.md). Full doctor includes real loopback mutual TLS with synthetic reports. No second device or administrator required. Explicitly authorized LAN transport, no persistent service.

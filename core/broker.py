@@ -145,13 +145,18 @@ def read_control(sock,key,sequence,allowed):
 def report(code,en,pt,**fields):
     observer.emit(observer.output(code,en,pt,**fields),True)
 
-def peer_context(path,local_id):
+def peer_context(path,local_id,signed=False):
     if path is None:
         return None
     try:
         if not Path(path).is_file():
             raise ValueError("memory missing / memoria ausente")
-        memory=cooperative.Memory(path,local_id)
+        if signed:
+            import trust
+            local=trust.parse_public(cooperative.bounded_read(local_id))["fingerprint"]
+            memory=trust.Store(path,local)
+        else:
+            memory=cooperative.Memory(path,local_id)
         try:
             return memory.status()
         finally:
@@ -159,7 +164,7 @@ def peer_context(path,local_id):
     except (ValueError,OSError,sqlite3.Error):
         return {"schema":"uim.cooperative.unavailable.v1"}
 
-def receive(port,duration=120,peer_db=None,local_id=None):
+def receive(port,duration=120,peer_db=None,local_id=None,signed=False):
     if native.elevated():
         raise ValueError("Use ordinary terminal / Use terminal comum")
     check=observer.integrity()
@@ -225,7 +230,7 @@ def receive(port,duration=120,peer_db=None,local_id=None):
                     except (OSError,ValueError):
                         correlator.network(None,{})
                         report("network_unavailable","TCP unavailable.","TCP indisponivel.")
-                    last_state=correlator.snapshot(peer_context(peer_db,local_id))
+                    last_state=correlator.snapshot(peer_context(peer_db,local_id,signed))
                     if last_state["state_changed"] or sequence%6==0:
                         report("correlation","Local review only; no intervention.","Somente revisao local; sem intervencao.",state=last_state)
                     try:
@@ -302,14 +307,18 @@ def main():
     p.add_argument("--duration",type=int,default=120,choices=range(10,3601),metavar="10..3600")
     p.add_argument("--peer-db",help="Existing private cooperative memory / Memoria cooperativa privada existente")
     p.add_argument("--local-id",help="Local peer label / Rotulo local do par")
+    p.add_argument("--signed-db",help="Existing signed trust database / Banco assinado existente")
+    p.add_argument("--identity-public",help="Local public identity / Identidade publica local")
     a=p.parse_args()
+    if (a.signed_db is None)!=(a.identity_public is None) or (a.signed_db is not None and (a.role!="receive" or a.peer_db is not None or a.local_id is not None)):
+        p.error("signed-db and identity-public require receive and exclude legacy / banco assinado exige receive e exclui legado")
     if (a.peer_db is None)!=(a.local_id is None) or (a.peer_db is not None and (a.role!="receive" or not cooperative.valid_id(a.local_id))):
         p.error("peer-db and local-id require receive / peer-db e local-id exigem receive")
     if os.name!="nt" or not 1024<=a.port<=65535:
         p.error("Windows and valid local port required / Windows e porta local valida exigidos")
     try:
         if a.role=="receive":
-            return receive(a.port,a.duration,a.peer_db,a.local_id)
+            return receive(a.port,a.duration,a.signed_db or a.peer_db,a.identity_public or a.local_id,a.signed_db is not None)
         return send(a.port,a.interval,a.once)
     except KeyboardInterrupt:
         report("broker_stopped","Session stopped; coverage ended.","Sessao encerrada; cobertura finalizada.")
