@@ -13,7 +13,7 @@ An open architecture initiative for frugal, local and cooperative digital defens
 
 ## Status
 
-v0.3.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
+v0.4.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
 
 ## Founding documents
 
@@ -27,6 +27,8 @@ v0.3.0 — experimental observation-only core. No automatic blocking, production
 - [Core source](core/uim.py) · [Synthetic tests](core/test_uim.py) · [Changelog](CHANGELOG.md)
 
 Windows sensor: [diagnostics](windows/diagnose.ps1), [observation](windows/sensor.ps1) and [policy](policy/default.json). No real blocking.
+
+Native observer: [source](core/observer.py), [Windows APIs](core/windows_native.py), [tests](core/test_v4.py). No privileged IPC or automatic blocking.
 
 ## Principles
 
@@ -44,7 +46,8 @@ The ASCII question mark `?`: decimal 63, hexadecimal 3F, eight-bit binary `00111
 0.1.0 — Manifesto, public proposal and preliminary threat model.  
 0.2 — Linux prototype in observation mode.  
 0.3 — Experimental Windows sensor, policies and simulated containment.  
-0.4+ — OpenWrt, additional adapters and authenticated communication.  
+0.4 — Windows adaptive observer, local integrity and diagnostics.
+0.5+ — Controlled containment, OpenWrt and authenticated communication, after validation.  
 1.0 — Stable specification and SDK, subject to validation.
 
 ## Project website
