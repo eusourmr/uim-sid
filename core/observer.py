@@ -1,0 +1,126 @@
+"""UIM/SID 0.4.0 local observer / observador local."""
+import argparse
+from collections import deque
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+import uim
+import windows_native as native
+
+ROOT = Path(__file__).resolve().parent.parent
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1")
+
+def git(*args):
+    env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
+    return subprocess.run(["git","-C",str(ROOT),*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                          timeout=15,check=True,env=env).stdout
+
+def integrity(reference="HEAD"):
+    # Local reference is not an authenticated signature / Referencia local nao e assinatura.
+    if reference != "HEAD" and not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}",reference):
+        raise ValueError("reference must be commit hash / referencia deve ser hash de commit")
+    try:
+        commit = git("rev-parse","--verify",reference+"^{commit}").decode("ascii").strip()
+        files = []
+        for name in FILES:
+            expected = git("show",commit+":"+name)
+            actual = (ROOT/name).read_bytes()
+            normalized = actual.replace(b"\r\n",b"\n")
+            expected = expected.replace(b"\r\n",b"\n")
+            files.append({"file":name,"match":normalized==expected,"sha256":hashlib.sha256(normalized).hexdigest(),
+                          "reference_sha256":hashlib.sha256(expected).hexdigest()})
+        return {"status":"match" if all(f["match"] for f in files) else "mismatch",
+                "reference":commit,"signature_verified":False,"files":files}
+    except (OSError,subprocess.SubprocessError,ValueError):
+        return {"status":"unavailable","signature_verified":False}
+
+class Baseline:
+    def __init__(self):
+        self.samples = deque(maxlen=30)
+    def observe(self,count):
+        if type(count) is not int or not 0 <= count <= 1000000:
+            raise ValueError("invalid sample / amostra invalida")
+        prior = list(self.samples)
+        result = {"samples":len(prior),"warmup":len(prior)<12,
+                  "mean":round(sum(prior)/len(prior),2) if prior else None,
+                  "minimum":min(prior) if prior else None,"maximum":max(prior) if prior else None}
+        self.samples.append(count)
+        return result
+
+def update_status():
+    try:
+        local = git("rev-parse","HEAD").decode("ascii").strip()
+        remote = git("ls-remote","--exit-code","https://github.com/eusourmr/uim-sid.git","refs/heads/main").decode("ascii").split()
+        if len(remote)!=2 or remote[1]!="refs/heads/main" or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}",remote[0]):
+            raise ValueError("invalid remote / remoto invalido")
+        return {"status":"same" if local==remote[0] else "different","local":local,"remote":remote[0],"installed":False}
+    except (OSError,subprocess.SubprocessError,ValueError):
+        return {"status":"unavailable","installed":False}
+
+def output(kind,en,pt,**fields):
+    return dict(schema="uim.observer.v1",version=uim.VERSION,mode="observe",action="none",
+                code=kind,message={"en":en,"pt-BR":pt},**fields)
+
+def emit(value):
+    print(json.dumps(value,ensure_ascii=True),flush=True)
+
+def main():
+    p=argparse.ArgumentParser(description="Local observer / Observador local")
+    p.add_argument("--once",action="store_true",help="One sample / Uma amostra")
+    p.add_argument("--interval",type=int,choices=range(2,61),default=5)
+    p.add_argument("--policy",default=str(ROOT/"policy/default.json"))
+    p.add_argument("--check-update",action="store_true",help="Explicit remote check / Consulta remota explicita")
+    p.add_argument("--reference",default="HEAD",help="Local Git commit reference / Referencia Git local")
+    a=p.parse_args()
+    if a.check_update:
+        emit(output("update","Compare commits; no installation.","Comparar commits; sem instalacao.",update=update_status()))
+        return 0
+    if os.name!="nt":
+        p.error("Windows only / Somente Windows")
+    if native.elevated():
+        p.error("Run observer without elevation; probe sensor separately / Execute observador sem elevacao; teste sensor separadamente")
+    try:
+        core=uim.Core(**uim.load_policy(a.policy))
+        check=integrity(a.reference)
+        emit(output("integrity","Local reference comparison; not signature verification.","Comparacao local; nao verifica assinatura.",integrity=check))
+        if check["status"]=="mismatch":
+            return 2
+        sensor=native.Sensor(native.EventLog())
+    except (OSError,ValueError,RecursionError):
+        p.error("Initialization failed / Falha de inicializacao")
+    baseline=Baseline()
+    started=time.monotonic()
+    initial_cpu=time.process_time()
+    try:
+        while True:
+            for item in sensor.poll():
+                result=uim.simulate(core.evaluate(item))
+                if result["code"]!="observe":
+                    emit(result)
+            try:
+                count=native.tcp_count()
+                emit(output("network","TCP snapshot; not proof of intrusion.","Amostra TCP; nao comprova invasao.",established_tcp=count,baseline=baseline.observe(count)))
+            except (OSError,ValueError):
+                emit(output("network_unavailable","Network snapshot unavailable.","Amostra de rede indisponivel."))
+            try:
+                ws=native.working_set()
+            except OSError:
+                ws=None
+            elapsed=max(time.monotonic()-started,0.000001)
+            cpu=time.process_time()-initial_cpu
+            emit(output("health","Observer process only; not proof of coverage.","Somente processo observador; nao comprova cobertura.",
+                        working_set_bytes=ws,cpu_seconds=round(cpu,6),elapsed_seconds=round(elapsed,3),
+                        average_one_core_cpu_percent=round(100*cpu/elapsed,2),scope="python_observer_process"))
+            if a.once:
+                break
+            time.sleep(a.interval)
+    except (KeyboardInterrupt,BrokenPipeError):
+        pass
+    return 0
+
+if __name__=="__main__":
+    raise SystemExit(main())
