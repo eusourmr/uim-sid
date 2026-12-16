@@ -1,2 +1,43 @@
-# uim-sid
-Universal Immunity Module in PT-BR Sistema Imunológico Digital. An open-source initiative for universal, lightweight, autonomous and collaborative cybersecurity, designed to detect, contain and mitigate threats across diverse devices, networks and systems.
+# UIM / SID
+
+**Universal Immunity Module — Sistema Imunológico Digital**
+
+<img src="shield.svg" width="160" alt="UIM/SID shield 00111111">
+
+**00111111 — Question. Verify. Protect.**  
+Questionar. Verificar. Proteger.
+
+An open-source initiative for universal, lightweight, autonomous and collaborative cybersecurity, designed to detect, contain and mitigate threats across diverse devices, networks and systems.
+
+Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa. Um núcleo lógico portátil, com adaptadores nativos, gateway e firmware, complementa os controles de segurança existentes.
+
+## Estado / Status
+
+Proposta 0.1 — especificação conceitual. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal. Concept stage; not a released security product.
+
+## Princípios
+
+- Processamento local e privilégio mínimo.
+- Políticas auditáveis, limites de recursos e contenção reversível.
+- Atualizações assinadas, recuperação e validação local de evidências autenticadas.
+- Proteção exclusivamente em ambientes autorizados, sem retaliação.
+
+## Identidade
+
+O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de oito bits `00111111`. O escudo representa proteção; o byte representa a verificação antes da confiança.
+
+## Roadmap
+
+0.1 — Modelo de ameaças e especificação de eventos e políticas.  
+0.2 — Protótipo Linux em modo de observação.  
+0.3 — Contenção reversível, testes de disponibilidade e falsos positivos.  
+0.4+ — OpenWrt, adaptadores adicionais e comunicação autenticada.  
+1.0 — Especificação e SDK estáveis, condicionados à validação.
+
+## Página do projeto
+
+[UIM/SID — GitHub Pages](https://eusourmr.github.io/uim-sid/) (disponível após ativação do Pages).
+
+Licenciamento definitivo a definir antes da distribuição do agente.
+
+Ricardo Rocha · 2026
