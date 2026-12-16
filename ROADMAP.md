@@ -51,3 +51,6 @@ Evidência contextualizada, autoridade local, escopo, preservação de serviços
 
 ## Estado da entrega 0.7.2
 Perfil de laboratório e modelo Rust limitado publicados: [ODP](PROTOCOL.md), [modelo de ameaças](THREAT-MODEL.md). Homologação e perfil de transporte autenticado pendentes; sem ação no SO.
+
+## Estado da entrega 0.7.3
+0.7.2 homologada localmente Windows: 205 Python, 24 Rust, 40 vetores, console operacional. Métricas nativas somente leitura publicadas; WSL 2 primeiro ambiente de homologação Linux, qualificação física e multiplataforma pendentes. [Portabilidade](PORTABILITY.md).

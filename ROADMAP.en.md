@@ -51,3 +51,6 @@ Contextual evidence, local authority, scope, essential service preservation, pro
 
 ## 0.7.2 delivery status
 Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat model](THREAT-MODEL.en.md). Qualification and authenticated transport profile pending; no OS action.
+
+## 0.7.3 delivery status
+0.7.2 locally qualified on Windows: 205 Python, 24 Rust, 40 vectors, console operational. Read-only native metrics published; WSL 2 first Linux qualification environment, physical and cross-platform qualification still pending. [Portability](PORTABILITY.en.md).

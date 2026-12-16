@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.3 — Native Portability / Portabilidade nativa
+
+English: read-only native process metrics on Windows, bounded Linux procfs metrics, WSL hint, JSONL sample and observation, native doctor, cross-target CI checks. 38 Rust tests expected, 205 Python preserved. 0.7.2 passed locally. No event-log detection or OS enforcement.
+
+Português: métricas nativas somente leitura de processo Windows, métricas procfs Linux limitadas, indício WSL, amostragem JSONL, doctor nativo e verificações de alvos cruzados no CI. 38 testes Rust previstos, 205 Python preservados. 0.7.2 aprovada localmente. Sem detecção por logs ou intervenção no SO.
+
 ## 0.7.2 — Open Defensive Protocol / Protocolo defensivo aberto
 
 English: DAL/DEE/DRR logical lab profile, bounded no_std Rust lifecycle, field binding, local approval, recovery outcomes, 22 protocol vectors, bilingual public threat model. 24 Rust tests expected; 205 Python preserved. No network format, authenticated production authorization or OS action.

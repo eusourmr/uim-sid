@@ -26,3 +26,6 @@ Rebuild after updating, then run `./rust/target/release/uim-native.exe` or `wind
 
 ## 0.7.2 — Open Defensive Protocol
 24 Rust tests expected; 22 ODP vectors plus 18 governance vectors. See [specification](PROTOCOL.en.md). Console option 3 runs the ODP lab. Current build not yet qualified.
+
+## 0.7.3 — Native Portability
+38 Rust tests expected; 0.7.2 passed 24 Rust, 205 Python and all 40 vectors locally on Windows. Native metrics and WSL 2: [portability guide](PORTABILITY.en.md). New build unqualified.

@@ -24,3 +24,15 @@ jobs:
       - run: cargo build --release --locked --offline --manifest-path rust/Cargo.toml
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --status
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --protocol-conformance
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --doctor
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --observe 2
+  cross-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup override set stable
+      - run: rustup target add aarch64-unknown-linux-gnu thumbv7em-none-eabi
+      - run: cargo check --locked --offline --manifest-path rust/Cargo.toml --target aarch64-unknown-linux-gnu
+      - run: cargo check --locked --offline --manifest-path rust/Cargo.toml --lib --target thumbv7em-none-eabi

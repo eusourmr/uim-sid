@@ -1,4 +1,5 @@
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
+mod sensor;
 use uim_core::{evaluate, Origin, Request, Target, VERSION};
 
 const VECTORS: &str = include_str!("../../conformance/governance.tsv");
@@ -63,7 +64,7 @@ fn show_protocol()->Result<(), &'static str>{
 }
 
 fn status() -> String {
-    format!("UIM / SID {VERSION}\nOpen Defensive Protocol / Protocolo defensivo aberto\nRust governance + DAL/DEE/DRR (lab)\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
+    format!("UIM / SID {VERSION}\nNative Portability / Portabilidade nativa\nRust governance + DAL/DEE/DRR (lab) + read-only metrics\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
 }
 fn show_vectors() -> Result<(), &'static str> {
     let rows = conformance()?;
@@ -79,7 +80,7 @@ fn console() -> Result<(), &'static str> {
     }
     // Fixed local menu; no arbitrary commands or actions.
     loop {
-        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n0 - Exit / Sair");
+        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n4 - Native doctor / Diagnostico nativo\n5 - Observe 10 samples / Observar 10 amostras\n0 - Exit / Sair");
         print!("> ");
         io::stdout().flush().map_err(|_| "console output / saida do console")?;
         let mut choice = String::new();
@@ -90,10 +91,16 @@ fn console() -> Result<(), &'static str> {
             "1" => println!("{}", status()),
             "2" => show_vectors()?,
             "3" => show_protocol()?,
+            "4" => native_doctor()?,
+            "5" => sensor::observe(10)?,
             "0" | "" => return Ok(()),
             _ => println!("Invalid option / Opcao invalida"),
         }
     }
+}
+fn native_doctor()->Result<(), &'static str>{
+    let g=conformance()?.len();let p=protocol_vectors()?.len();
+    println!("{{\"schema\":\"uim.native.doctor.v1\",\"governance_vectors\":{g},\"protocol_vectors\":{p},\"sample\":{}}}",sensor::sample().json(0));Ok(())
 }
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -102,14 +109,17 @@ fn main() {
         [a] if a == "--version" => { println!("{VERSION}"); Ok(()) },
         [a] if a == "--status" => { println!("{}", status()); Ok(()) },
         [a] if a == "--help" || a == "-h" => {
-            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --help]");
+            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --help]");
             Ok(())
         },
+        [a] if a == "--doctor" => native_doctor(),
+        [a] if a == "--sample" => { println!("{}",sensor::sample().json(0)); Ok(()) },
+        [a,n] if a == "--observe" => sensor::count_arg(n).and_then(sensor::observe),
         [a] if a == "--protocol-conformance" => protocol_vectors().map(|rows| { for r in rows { println!("{r}"); } }),
         [a] if a == "--conformance" => conformance().map(|rows| {
             for r in rows { println!("{r}"); }
         }),
-        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --help]"),
+        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --help]"),
     };
     if let Err(e) = result {
         eprintln!("{e}");

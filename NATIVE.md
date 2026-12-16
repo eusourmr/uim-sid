@@ -26,3 +26,6 @@ Recompile após atualizar e execute `./rust/target/release/uim-native.exe` ou `w
 
 ## 0.7.2 — Open Defensive Protocol
 24 testes Rust previstos; 22 vetores ODP e 18 de governança. Veja [especificação](PROTOCOL.md). Opção 3 executa laboratório ODP. Build atual ainda não homologada.
+
+## 0.7.3 — Native Portability
+38 testes Rust previstos; 0.7.2 aprovada em 24 Rust, 205 Python e 40 vetores no Windows local. Métricas nativas e WSL 2: [guia de portabilidade](PORTABILITY.md). Nova build a homologar.
