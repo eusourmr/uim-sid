@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --only-binary=:all: -r requirements-trust.txt
+      - run: 'python -m pip install --only-binary=:all: -r requirements-trust.txt'
       - run: python -B core/trust.py demo
       - run: python -B -m unittest discover -s core -v
       - name: Native Windows API smoke test / Teste inicial API Windows
