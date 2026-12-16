@@ -13,13 +13,18 @@ An open architecture initiative for frugal, local and cooperative digital defens
 
 ## Status
 
-v0.1.0 — founding publication: manifesto and technical proposal. There is no operational agent, demonstrated effectiveness or guarantee of universal protection.
+v0.2.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
 
 ## Founding documents
 
 - [Manifesto v0.1.0](MANIFESTO.en.md)
 - [Public proposal and threat model v0.1.0](PROPOSAL.en.md)
 - [Bilingual publication policy](LANGUAGES.md)
+
+## Installation
+
+- [Installation and validation guide](INSTALL.en.md)
+- [Core source](core/uim.py) · [Synthetic tests](core/test_uim.py) · [Changelog](CHANGELOG.md)
 
 ## Principles
 
