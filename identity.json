@@ -12,5 +12,7 @@
   "slogan": {
     "en": "Question. Verify. Protect.",
     "pt_BR": "Questionar. Verificar. Proteger."
-  }
+  },
+  "version": "0.1.0",
+  "logo_origin": "Vectorized from founder-supplied shield artwork"
 }
