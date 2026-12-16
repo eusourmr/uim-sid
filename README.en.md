@@ -1,0 +1,49 @@
+# UIM / SID
+
+English | [Português (Brasil)](README.md)
+
+**Universal Immunity Module — Sistema Imunológico Digital**
+
+<img src="shield.svg" width="160" alt="UIM/SID shield 00111111">
+
+**00111111 — Question. Verify. Protect.**  
+Questionar. Verificar. Proteger.
+
+An open architecture initiative for frugal, local and cooperative digital defense. A portable logical core with native, gateway and firmware adapters complements existing security controls.
+
+## Status
+
+v0.1.0 — founding publication: manifesto and technical proposal. There is no operational agent, demonstrated effectiveness or guarantee of universal protection.
+
+## Founding documents
+
+- [Manifesto v0.1.0](MANIFESTO.en.md)
+- [Public proposal and threat model v0.1.0](PROPOSAL.en.md)
+- [Bilingual publication policy](LANGUAGES.md)
+
+## Principles
+
+- Local processing and least privilege.
+- Auditable policies, resource limits and reversible containment.
+- Signed updates, recovery and local validation of authenticated evidence.
+- Protection exclusively in authorized environments, without retaliation.
+
+## Identity
+
+The ASCII question mark `?`: decimal 63, hexadecimal 3F, eight-bit binary `00111111`. The shield represents protection; the byte represents verification before trust.
+
+## Roadmap
+
+0.1.0 — Manifesto, public proposal and preliminary threat model.  
+0.2 — Linux prototype in observation mode.  
+0.3 — Reversible containment, availability and false-positive tests.  
+0.4+ — OpenWrt, additional adapters and authenticated communication.  
+1.0 — Stable specification and SDK, subject to validation.
+
+## Project website
+
+[UIM/SID — GitHub Pages (English)](https://eusourmr.github.io/uim-sid/en.html).
+
+Final licensing must be determined before distribution of the agent.
+
+Ricardo Rocha · 2026
