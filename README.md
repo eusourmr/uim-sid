@@ -15,13 +15,18 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.1.0 — publicação fundadora: manifesto e proposta técnica. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal.
+v0.2.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
 
 ## Documentos fundadores
 
 - [Manifesto v0.1.0](MANIFESTO.md)
 - [Proposta pública e modelo de ameaças v0.1.0](PROPOSAL.md)
 - [Política de publicação bilíngue](LANGUAGES.md)
+
+## Implantação
+
+- [Guia de instalação e validação](INSTALL.md)
+- [Código do núcleo](core/uim.py) · [Testes sintéticos](core/test_uim.py) · [Histórico de versões](CHANGELOG.md)
 
 ## Princípios
 
