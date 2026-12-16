@@ -1,4 +1,4 @@
-# UIM/SID 0.5.1 — Operational Hardening
+# UIM/SID 0.6.0 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.5.1 and 47 synthetic tests. Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.6.0 and 67 synthetic tests. Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -39,3 +39,7 @@ No real changes; independent lab models. In-memory descriptive TCP profile; not 
 
 ## 4. Future protocol
 See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is implemented.
+
+## 5. Offline cooperation
+
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.0. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.

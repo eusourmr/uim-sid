@@ -13,7 +13,7 @@ An open architecture initiative for frugal, local and cooperative digital defens
 
 ## Status
 
-v0.5.1 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
+v0.6.0 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
 
 ## Founding documents
 
@@ -61,3 +61,5 @@ The ASCII question mark `?`: decimal 63, hexadecimal 3F, eight-bit binary `00111
 Ricardo Rocha · 2026
 
 Experimental emergency protocol: [UIM Aegis](EMERGENCY.en.md). No real blocking.
+
+[Offline authenticated cooperation 0.6.0](COOPERATIVE.en.md) — experimental, no blocking.

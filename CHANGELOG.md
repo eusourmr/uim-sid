@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.0 — Cooperative Immunity / Imunidade cooperativa
+
+English: pairwise HMAC evidence envelopes, manual operator-reported offline exchange, bounded persistent SQLite memory, expiry/replay/capacity handling, conservative local summary, authenticated batch acknowledgements and coordinated broker stop, doctor cooperation demo. Twenty added tests (67 total expected). No live inter-device transport, asymmetric identity, automatic incident correlation, external notification or enforcement.
+
+Português: envelopes de evidência HMAC por par, troca offline de relatos manuais, memória SQLite persistente limitada, expiração/repetição/capacidade, resumo local conservador, confirmações autenticadas de lotes e parada coordenada do broker, demonstração cooperativa no doctor. Vinte novos testes (67 esperados). Sem transporte interdispositivos ativo, identidade assimétrica, correlação automática, notificação externa ou intervenção.
+
 ## 0.5.1 — Operational Hardening / Consolidação operacional
 
 English: DPAPI-protected temporary pairing offer (same Windows account), no displayed key, sensor elevation and Security preflight, combined receiver System/TCP observation, compact heartbeat and bounded session, separate process summaries, one-command doctor and synthetic emergency decision model. Nine new tests. Explicit administrator terminal still required; no actual containment or automated UAC.

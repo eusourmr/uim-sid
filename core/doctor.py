@@ -7,6 +7,7 @@ import observer as o
 import windows_native as n
 import session_pair as p
 import emergency
+import cooperative
 import shield_lab
 
 def main():
@@ -39,6 +40,7 @@ def main():
     lab.approve("192.0.2.10",10,"alert",True)
     report("shield_lab","Synthetic rollback.","Reversao sintetica.",result=lab.rollback("192.0.2.10"))
     report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
+    report("cooperative_lab","Offline authenticated evidence demo; no enforcement.","Demonstracao de evidencia autenticada offline; sem intervencao.",result=cooperative.demo())
     if a.self_test:
         suite=unittest.defaultTestLoader.discover(str(o.ROOT/"core"))
         result=unittest.TextTestRunner(verbosity=1).run(suite)

@@ -52,16 +52,16 @@ def handshake(sock,key,server):
     if server:
         client=exact(sock,32)
         nonce=secrets.token_bytes(32)
-        sock.sendall(nonce+mac(key,b"UIM5-server"+client+nonce))
-        verify(mac(key,b"UIM5-client"+client+nonce),exact(sock,32))
+        sock.sendall(nonce+mac(key,b"UIM6-server"+client+nonce))
+        verify(mac(key,b"UIM6-client"+client+nonce),exact(sock,32))
     else:
         client=secrets.token_bytes(32)
         sock.sendall(client)
         reply=exact(sock,64)
         nonce=reply[:32]
-        verify(mac(key,b"UIM5-server"+client+nonce),reply[32:])
-        sock.sendall(mac(key,b"UIM5-client"+client+nonce))
-    return mac(key,b"UIM5-session"+client+nonce)
+        verify(mac(key,b"UIM6-server"+client+nonce),reply[32:])
+        sock.sendall(mac(key,b"UIM6-client"+client+nonce))
+    return mac(key,b"UIM6-session"+client+nonce)
 
 def validate_batch(events):
     if not isinstance(events,list) or not 1<=len(events)<=MAX_EVENTS:
@@ -107,14 +107,14 @@ def encode(key,sequence,events):
     if len(payload)>MAX_FRAME-40:
         raise ValueError("batch too large / lote grande")
     seq=struct.pack("!Q",sequence)
-    body=seq+payload+mac(key,b"UIM5-frame"+seq+payload)
+    body=seq+payload+mac(key,b"UIM6-frame"+seq+payload)
     return struct.pack("!I",len(body))+body
 
 def decode(key,sequence,body):
     if not 40<len(body)<=MAX_FRAME:
         raise ValueError("invalid frame / quadro invalido")
     seq,payload,tag=body[:8],body[8:-32],body[-32:]
-    verify(mac(key,b"UIM5-frame"+seq+payload),tag)
+    verify(mac(key,b"UIM6-frame"+seq+payload),tag)
     if struct.unpack("!Q",seq)[0]!=sequence:
         raise ValueError("unexpected sequence / sequencia inesperada")
     return validate_batch(json.loads(payload.decode("ascii")))
@@ -122,6 +122,21 @@ def decode(key,sequence,body):
 def recv_batch(sock,key,sequence):
     length=struct.unpack("!I",exact(sock,4))[0]
     return decode(key,sequence,exact(sock,length))
+
+def control(key,sequence,kind):
+    """Authenticated, direction-specific control frame / quadro de controle autenticado."""
+    if kind not in (b"C",b"F",b"A",b"S",b"D"):
+        raise ValueError("invalid control / controle invalido")
+    data=kind+struct.pack("!Q",sequence)
+    return data+mac(key,b"UIM6-control"+data)
+
+def read_control(sock,key,sequence,allowed):
+    raw=exact(sock,41)
+    kind=raw[:1]
+    if kind not in allowed:
+        raise ValueError("unexpected control / controle inesperado")
+    verify(control(key,sequence,kind),raw)
+    return kind
 
 def report(code,en,pt,**fields):
     observer.emit(observer.output(code,en,pt,**fields),True)
@@ -155,11 +170,15 @@ def receive(port,duration=120):
             cpu_start=time.process_time()
             peak=0
             coverage="unknown"
+            system_status="unknown"
+            close_confirmed=False
+            close_reason="interrupted"
             local=native.Sensor(native.EventLog(),channels=("System",))
             baseline=observer.Baseline()
             try:
-                while time.monotonic()-started<duration:
+                while True:
                     batch=recv_batch(conn,key,sequence)
+                    intent=read_control(conn,key,sequence,(b"C",b"F"))
                     for event in batch:
                         kind=event["type"]
                         if kind=="sensor.status":
@@ -170,6 +189,8 @@ def receive(port,duration=120):
                         decision["transport"]="session_hmac"
                         observer.emit(decision,True)
                     for event in local.poll():
+                        if event.get("type")=="sensor.status":
+                            system_status=event["status"]
                         observer.emit(uim.simulate(core.evaluate(event)),True)
                     sequence+=1
                     try:
@@ -186,11 +207,18 @@ def receive(port,duration=120):
                         pass
                     if sequence==1 or sequence%6==0:
                         report("broker_health","Authenticated heartbeat; coverage separate.","Heartbeat autenticado; cobertura separada.",batches=sequence,security_status=coverage)
+                    stop=intent==b"F" or time.monotonic()-started>=duration
+                    conn.sendall(control(key,sequence-1,b"S" if stop else b"A"))
+                    if stop:
+                        close_reason="sensor_requested" if intent==b"F" else "scheduled"
+                        read_control(conn,key,sequence-1,(b"D",))
+                        close_confirmed=True
+                        break
             finally:
                 elapsed=time.monotonic()-started
                 cpu=time.process_time()-cpu_start
-                report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
-            return 0 if coverage in ("ready","recovered") and sequence else 2
+                report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,last_system_status=system_status,close_confirmed=close_confirmed,close_reason=close_reason,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
+            return 0 if coverage in ("ready","recovered") and system_status in ("ready","recovered") and sequence and close_confirmed else 2
 
 def send(port,interval,once):
     # Elevated code must be reviewed and trusted before execution.
@@ -210,6 +238,8 @@ def send(port,interval,once):
         conn.settimeout(TIMEOUT)
         key=handshake(conn,secret,False)
         sequence=0
+        acknowledged=0
+        close_confirmed=False
         started=time.monotonic()
         initial_cpu=time.process_time()
         peak=0
@@ -218,16 +248,23 @@ def send(port,interval,once):
             while True:
                 events=(first if sequence==0 else sensor.poll())+[native.event("sensor.heartbeat")]
                 conn.sendall(encode(key,sequence,events))
+                conn.sendall(control(key,sequence,b"F" if once else b"C"))
                 sequence+=1
+                reply=read_control(conn,key,sequence-1,(b"A",b"S"))
+                acknowledged+=1
                 try:
                     peak=max(peak,native.working_set())
                 except OSError:
                     pass
-                if once:
+                if reply==b"S":
+                    conn.sendall(control(key,sequence-1,b"D"))
+                    close_confirmed=True
                     return 0
+                if once:
+                    raise ValueError("final batch not accepted / lote final nao aceito")
                 time.sleep(interval)
         finally:
-            report("sensor_summary","Sensor session ended.","Sessao do sensor encerrada.",batches=sequence,elapsed_seconds=round(time.monotonic()-started,3),sensor_peak_working_set_bytes=peak or None,sensor_cpu_seconds=round(time.process_time()-initial_cpu,6))
+            report("sensor_summary","Sensor session ended.","Sessao do sensor encerrada.",batches=sequence,acknowledged=acknowledged,stop_acknowledged=close_confirmed,elapsed_seconds=round(time.monotonic()-started,3),sensor_peak_working_set_bytes=peak or None,sensor_cpu_seconds=round(time.process_time()-initial_cpu,6))
 
 def main():
     p=argparse.ArgumentParser(description="Local read-only broker / Broker local somente leitura")
