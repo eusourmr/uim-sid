@@ -8,11 +8,18 @@
   "hex": "3F",
   "binary": "00111111",
   "bytes": 1,
-  "logo": "shield.svg",
+  "logo": "assets/logo.webp",
   "slogan": {
     "en": "Question. Verify. Protect.",
     "pt_BR": "Questionar. Verificar. Proteger."
   },
   "version": "0.1.0",
-  "logo_origin": "Vectorized from founder-supplied shield artwork"
+  "logo_origin": "Founder-supplied original logotype",
+  "legacy_shield": "shield.svg",
+  "palette": {
+    "navy": "#10162a",
+    "cyan": "#00b2cc",
+    "white": "#ffffff",
+    "accessible_cyan_text": "#00758a"
+  }
 }

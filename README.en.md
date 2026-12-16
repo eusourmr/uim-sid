@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="shield.svg" width="150" alt="UIM/SID 00111111">
+<img src="assets/logo.webp" width="400" alt="UIM/SID 00111111">
 
 # UIM / SID
 
