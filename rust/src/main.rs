@@ -45,24 +45,69 @@ fn conformance() -> Result<Vec<String>, &'static str> {
     if results.is_empty() { return Err("no vectors / sem vetores"); }
     Ok(results)
 }
+fn status() -> String {
+    format!("UIM / SID {VERSION}\nNative Foundations / Fundamentos nativos\nRust governance / Governanca Rust\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
+}
+fn show_vectors() -> Result<(), &'static str> {
+    let rows = conformance()?;
+    for r in &rows { println!("{r}"); }
+    println!("Conformance / Conformidade: {}/{}", rows.len(), rows.len());
+    Ok(())
+}
+fn console() -> Result<(), &'static str> {
+    use std::io::{self, IsTerminal, Write};
+    println!("{}", status());
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        return Ok(());
+    }
+    // Fixed local menu; no arbitrary commands or actions.
+    loop {
+        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n0 - Exit / Sair");
+        print!("> ");
+        io::stdout().flush().map_err(|_| "console output / saida do console")?;
+        let mut choice = String::new();
+        if io::stdin().read_line(&mut choice).map_err(|_| "console input / entrada do console")? == 0 {
+            return Ok(());
+        }
+        match choice.trim() {
+            "1" => println!("{}", status()),
+            "2" => show_vectors()?,
+            "0" | "" => return Ok(()),
+            _ => println!("Invalid option / Opcao invalida"),
+        }
+    }
+}
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    match args.as_slice() {
-        [a] if a == "--version" => println!("{VERSION}"),
-        [a] if a == "--conformance" => match conformance() {
-            Ok(rows) => for r in rows { println!("{r}"); },
-            Err(e) => { eprintln!("{e}"); std::process::exit(2); }
+    let result = match args.as_slice() {
+        [] => console(),
+        [a] if a == "--version" => { println!("{VERSION}"); Ok(()) },
+        [a] if a == "--status" => { println!("{}", status()); Ok(()) },
+        [a] if a == "--help" || a == "-h" => {
+            println!("Usage / Uso: uim-native [--version | --status | --conformance | --help]");
+            Ok(())
         },
-        _ => {
-            eprintln!("Usage / Uso: uim-native --version | --conformance");
-            std::process::exit(2);
-        }
+        [a] if a == "--conformance" => conformance().map(|rows| {
+            for r in rows { println!("{r}"); }
+        }),
+        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --help]"),
+    };
+    if let Err(e) = result {
+        eprintln!("{e}");
+        std::process::exit(2);
     }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test] fn shared_vectors() { assert_eq!(conformance().unwrap().len(), 18); }
+    #[test] fn status_is_explicit() {
+        let s = status();
+        assert!(s.contains(VERSION));
+        assert!(s.contains("review-only"));
+        assert!(s.contains("disabled"));
+        assert!(s.contains("GUI: not included"));
+    }
     #[test] fn strict_parser() {
         assert!(row("bad").is_err());
         assert!(flag("true").is_err());

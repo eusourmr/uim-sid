@@ -69,3 +69,5 @@ Execute `.\windows\control.cmd` em terminal comum. Veja [CONTROL.md](CONTROL.md)
 [Laboratório de defesa seletiva](SELECTIVE.md). Recusa real em aplicação loopback, sem bloqueio do SO.
 
 [Fundamentos nativos Rust e conformidade](NATIVE.md). Homologação Rust é separada do Doctor Python.
+
+Console nativo: recompile com `cargo build --release --locked --offline --manifest-path rust/Cargo.toml`, depois `windows/native.cmd`. Veja [roadmap](ROADMAP.md).

@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.1 — Native Foundations** | **197 local Python tests passed in 0.7.0**
+**0.7.1 — Native Foundations** | **205 Python and 8 Rust tests passed in original 0.7.1**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. 205 Python and 8 Rust tests expected for 0.7.1; qualification pending. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. Console revision: 9 Rust tests expected; requalification pending. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
@@ -65,6 +65,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [Release provenance](PROVENANCE.en.md)
 - [Selective defense](SELECTIVE.en.md)
 - [Native Rust foundations](NATIVE.en.md)
+- [Strategic roadmap](ROADMAP.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
 - [Apache 2.0 license](LICENSE)
@@ -79,10 +80,21 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.6.6:** Cooperative continuity · local tests passed
 - **0.6.7:** Release manifest signing tools · local tests passed
 - **0.7.0:** Selective application defense in loopback lab · local tests passed
-- **0.7.1:** Rust native governance foundations · pending qualification
-- **0.8:** Digital emergency
-- **0.9:** Governed autonomy
-- **1.0:** Validated universal specification
+- **0.7.1:** Rust native governance foundations · local tests passed
+- **0.7.2:** Open Defensive Protocol
+- **0.7.3:** Native Portability
+- **0.7.4:** Behavior & Trust
+- **0.7.5:** Edge Immunity
+- **0.7.6:** Interoperability
+- **0.7.7:** Cooperative Pilot
+- **0.7.8:** Adversarial Qualification
+- **0.8.0:** Native Aegis
+- **0.8.5:** Independent Review
+- **0.9.0:** Governed Autonomy
+- **0.9.5:** Embedded Profiles
+- **1.0.0:** Universal Immunity
+
+[Detailed strategic roadmap and release gates](ROADMAP.en.md).
 
 Future stages depend on technical qualification. No certification or universal immunity promise.
 

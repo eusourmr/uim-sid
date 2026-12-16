@@ -69,3 +69,5 @@ Run `.\windows\control.cmd` in ordinary terminal. See [CONTROL.en.md](CONTROL.en
 [Selective defense lab](SELECTIVE.en.md). Real loopback application refusal, no OS enforcement.
 
 [Rust native foundations and conformance](NATIVE.en.md). Rust qualification is separate from the Python doctor.
+
+Native console: rebuild with `cargo build --release --locked --offline --manifest-path rust/Cargo.toml`, then `windows/native.cmd`. See [roadmap](ROADMAP.en.md).

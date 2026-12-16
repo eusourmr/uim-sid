@@ -2,6 +2,8 @@
 
 ## 0.7.1 — Native Foundations / Fundamentos nativos
 
+**Console and roadmap revision / Revisão do console e roadmap:** original local Windows qualification 205 Python, 8 Rust, 18 matching cases; native interactive terminal menu, `--status`, `--help`, Windows launcher, full bilingual roadmap and 9 Rust tests expected for revised code. No GUI or OS enforcement. / Homologação original local Windows: 205 Python, 8 Rust, 18 cenários equivalentes; menu nativo de terminal, `--status`, `--help`, inicializador Windows, roadmap bilíngue completo e 9 testes Rust previstos para código revisado. Sem GUI ou bloqueio do SO.
+
 English: dependency-free no_std Rust governance library, native conformance CLI, Python reference, 18 shared cases, 8 new Python tests (205 expected), 8 Rust tests expected, separate Rust CI. Review only; no OS enforcement. Previous 197 Python tests passed locally.
 
 Português: biblioteca Rust no_std sem dependências para governança, CLI nativa de conformidade, referência Python, 18 cenários compartilhados, 8 novos testes Python (205 esperados), 8 testes Rust esperados, CI Rust separado. Somente revisão; sem bloqueio do SO. 197 testes Python anteriores aprovados localmente.

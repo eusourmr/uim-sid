@@ -10,13 +10,13 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.7.1 — Native Foundations** | **197 testes Python locais aprovados na 0.7.0**
+**0.7.1 — Native Foundations** | **205 testes Python e 8 Rust aprovados na 0.7.1 original**
 
 </div>
 
 Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
 
-> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 205 testes Python e 8 Rust previstos para 0.7.1; homologação pendente. Rust inicia a migração do núcleo, não substitui o agente Python.
+> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. Revisão do console: 9 testes Rust previstos; requalificação pendente. Rust inicia a migração do núcleo, não substitui o agente Python.
 
 ## Arquitetura
 
@@ -65,6 +65,7 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - [Procedência de publicações](PROVENANCE.md)
 - [Defesa seletiva](SELECTIVE.md)
 - [Fundamentos nativos Rust](NATIVE.md)
+- [Roadmap estratégico](ROADMAP.md)
 - [Histórico de versões](CHANGELOG.md)
 - [Política de idiomas](LANGUAGES.md)
 - [Licença Apache 2.0](LICENSE)
@@ -79,10 +80,21 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - **0.6.6:** Continuidade cooperativa · testes locais aprovados
 - **0.6.7:** Ferramentas de assinatura de manifesto · testes locais aprovados
 - **0.7.0:** Defesa seletiva de aplicação em laboratório loopback · testes locais aprovados
-- **0.7.1:** Fundamentos de governança nativa Rust · a validar
-- **0.8:** Emergência digital
-- **0.9:** Autonomia governada
-- **1.0:** Especificação universal validada
+- **0.7.1:** Fundamentos de governança nativa Rust · testes locais aprovados
+- **0.7.2:** Open Defensive Protocol
+- **0.7.3:** Native Portability
+- **0.7.4:** Behavior & Trust
+- **0.7.5:** Edge Immunity
+- **0.7.6:** Interoperability
+- **0.7.7:** Cooperative Pilot
+- **0.7.8:** Adversarial Qualification
+- **0.8.0:** Native Aegis
+- **0.8.5:** Independent Review
+- **0.9.0:** Governed Autonomy
+- **0.9.5:** Embedded Profiles
+- **1.0.0:** Universal Immunity
+
+[Roadmap estratégico detalhado e critérios de avanço](ROADMAP.md).
 
 As etapas futuras dependem de qualificação técnica. Não há certificação ou promessa de imunidade universal.
 
