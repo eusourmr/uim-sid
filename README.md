@@ -1,5 +1,7 @@
 # UIM / SID
 
+[English](README.en.md) | Português (Brasil)
+
 **Universal Immunity Module — Sistema Imunológico Digital**
 
 <img src="shield.svg" width="160" alt="UIM/SID shield 00111111">
@@ -13,12 +15,13 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.1.0 — publicação fundadora: manifesto e proposta técnica. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal. Concept stage; not a released security product.
+v0.1.0 — publicação fundadora: manifesto e proposta técnica. Ainda não existe agente operacional, eficácia comprovada ou garantia de proteção universal.
 
 ## Documentos fundadores
 
 - [Manifesto v0.1.0](MANIFESTO.md)
 - [Proposta pública e modelo de ameaças v0.1.0](PROPOSAL.md)
+- [Política de publicação bilíngue](LANGUAGES.md)
 
 ## Princípios
 
