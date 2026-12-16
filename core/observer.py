@@ -12,7 +12,7 @@ import uim
 import windows_native as native
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
@@ -65,8 +65,15 @@ def output(kind,en,pt,**fields):
     return dict(schema="uim.observer.v1",version=uim.VERSION,mode="observe",action="none",
                 code=kind,message={"en":en,"pt-BR":pt},**fields)
 
-def emit(value):
-    print(json.dumps(value,ensure_ascii=True),flush=True)
+def emit(value, human=False):
+    if not human:
+        print(json.dumps(value,ensure_ascii=True),flush=True)
+        return
+    message=value["message"]
+    details={k:v for k,v in value.items() if k not in ("schema","version","mode","action","message","code")}
+    print("[%s] %s / %s" % (value["code"],message["en"],message["pt-BR"]),flush=True)
+    if details:
+        print(json.dumps(details,ensure_ascii=True,indent=2),flush=True)
 
 def main():
     p=argparse.ArgumentParser(description="Local observer / Observador local")
@@ -75,9 +82,12 @@ def main():
     p.add_argument("--policy",default=str(ROOT/"policy/default.json"))
     p.add_argument("--check-update",action="store_true",help="Explicit remote check / Consulta remota explicita")
     p.add_argument("--reference",default="HEAD",help="Local Git commit reference / Referencia Git local")
+    p.add_argument("--human",action="store_true",help="Readable bilingual output / Saida bilingue legivel")
     a=p.parse_args()
+    def report(value):
+        emit(value,a.human)
     if a.check_update:
-        emit(output("update","Compare commits; no installation.","Comparar commits; sem instalacao.",update=update_status()))
+        report(output("update","Compare commits; no installation.","Comparar commits; sem instalacao.",update=update_status()))
         return 0
     if os.name!="nt":
         p.error("Windows only / Somente Windows")
@@ -86,7 +96,7 @@ def main():
     try:
         core=uim.Core(**uim.load_policy(a.policy))
         check=integrity(a.reference)
-        emit(output("integrity","Local reference comparison; not signature verification.","Comparacao local; nao verifica assinatura.",integrity=check))
+        report(output("integrity","Local reference comparison; not signature verification.","Comparacao local; nao verifica assinatura.",integrity=check))
         if check["status"]=="mismatch":
             return 2
         sensor=native.Sensor(native.EventLog())
@@ -99,20 +109,20 @@ def main():
         while True:
             for item in sensor.poll():
                 result=uim.simulate(core.evaluate(item))
-                if result["code"]!="observe":
-                    emit(result)
+                if result["code"]!="observe" or result.get("capacity_eviction"):
+                    report(result)
             try:
                 count=native.tcp_count()
-                emit(output("network","TCP snapshot; not proof of intrusion.","Amostra TCP; nao comprova invasao.",established_tcp=count,baseline=baseline.observe(count)))
+                report(output("network","TCP snapshot; not proof of intrusion.","Amostra TCP; nao comprova invasao.",established_tcp=count,baseline=baseline.observe(count)))
             except (OSError,ValueError):
-                emit(output("network_unavailable","Network snapshot unavailable.","Amostra de rede indisponivel."))
+                report(output("network_unavailable","Network snapshot unavailable.","Amostra de rede indisponivel."))
             try:
                 ws=native.working_set()
             except OSError:
                 ws=None
             elapsed=max(time.monotonic()-started,0.000001)
             cpu=time.process_time()-initial_cpu
-            emit(output("health","Observer process only; not proof of coverage.","Somente processo observador; nao comprova cobertura.",
+            report(output("health","Observer process only; not proof of coverage.","Somente processo observador; nao comprova cobertura.",
                         working_set_bytes=ws,cpu_seconds=round(cpu,6),elapsed_seconds=round(elapsed,3),
                         average_one_core_cpu_percent=round(100*cpu/elapsed,2),scope="python_observer_process"))
             if a.once:
