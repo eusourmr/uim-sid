@@ -15,7 +15,7 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.2.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
+v0.3.0 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
 
 ## Documentos fundadores
 
@@ -27,6 +27,8 @@ v0.2.0 — núcleo experimental somente de observação. Sem bloqueio automátic
 
 - [Guia de instalação e validação](INSTALL.md)
 - [Código do núcleo](core/uim.py) · [Testes sintéticos](core/test_uim.py) · [Histórico de versões](CHANGELOG.md)
+
+Sensor Windows: [diagnóstico](windows/diagnose.ps1), [observação](windows/sensor.ps1) e [política](policy/default.json). Sem bloqueio real.
 
 ## Princípios
 
@@ -43,7 +45,7 @@ O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de 
 
 0.1.0 — Manifesto, proposta pública e modelo preliminar de ameaças.  
 0.2 — Protótipo Linux em modo de observação.  
-0.3 — Contenção reversível, testes de disponibilidade e falsos positivos.  
+0.3 — Sensor Windows experimental, políticas e contenção simulada.  
 0.4+ — OpenWrt, adaptadores adicionais e comunicação autenticada.  
 1.0 — Especificação e SDK estáveis, condicionados à validação.
 
@@ -51,6 +53,6 @@ O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de 
 
 [UIM/SID — GitHub Pages](https://eusourmr.github.io/uim-sid/).
 
-Licenciamento definitivo a definir antes da distribuição do agente.
+Licença [Apache 2.0](LICENSE).
 
 Ricardo Rocha · 2026
