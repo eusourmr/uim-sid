@@ -16,4 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s core -v
+      - run: python -B -m unittest discover -s core -v
+      - name: Native Windows API smoke test / Teste inicial API Windows
+        if: runner.os == 'Windows'
+        run: python -B core/windows_native.py --once
