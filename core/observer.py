@@ -1,4 +1,4 @@
-"""UIM/SID 0.6.3 local observer / observador local."""
+"""UIM/SID 0.6.4 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
@@ -13,7 +13,7 @@ import windows_native as native
 import correlation
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py","core/trust.py","requirements-trust.txt","core/transport.py")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py","core/trust.py","requirements-trust.txt","core/transport.py","core/history.py","core/dashboard.py","windows/control.cmd")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
@@ -86,6 +86,7 @@ def main():
     p.add_argument("--check-update",action="store_true",help="Explicit remote check / Consulta remota explicita")
     p.add_argument("--reference",default="HEAD",help="Local Git commit reference / Referencia Git local")
     p.add_argument("--human",action="store_true",help="Readable bilingual output / Saida bilingue legivel")
+    p.add_argument("--history",nargs="?",const="default",help="Opt-in local history / Historico local voluntario")
     a=p.parse_args()
     def report(value):
         emit(value,a.human)
@@ -111,6 +112,11 @@ def main():
     initial_cpu=time.process_time()
     samples=0
     peak_ws=0
+    recorder=None
+    reason="failed"
+    if a.history is not None:
+        import history
+        recorder=history.Recorder(history.default_path() if a.history=="default" else a.history,"observer",lambda:report(output("history_unavailable","History unavailable; observation continues.","Historico indisponivel; observacao continua.")))
     try:
         while True:
             for item in sensor.poll():
@@ -141,13 +147,20 @@ def main():
             report(output("health","Observer process only; not proof of coverage.","Somente processo observador; nao comprova cobertura.",
                         working_set_bytes=ws,cpu_seconds=round(cpu,6),elapsed_seconds=round(elapsed,3),
                         average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None,scope="python_observer_process"))
+            if recorder is not None:
+                recorder.record(state,ws,round(100*cpu/elapsed,2) if elapsed>=5 else None)
             if a.once or (a.duration and elapsed>=a.duration):
+                reason="ended"
                 break
             time.sleep(min(a.interval,max(0,a.duration-elapsed)) if a.duration else a.interval)
     except KeyboardInterrupt:
-        pass
+        reason="interrupted"
     except BrokenPipeError:
+        reason="interrupted"
         return 0
+    finally:
+        if recorder is not None:
+            recorder.finish(reason)
     elapsed=time.monotonic()-started
     cpu=time.process_time()-initial_cpu
     report(output("summary","Session summary; no protection claim.","Resumo da sessao; sem alegacao de protecao.",samples=samples,elapsed_seconds=round(elapsed,3),peak_sampled_working_set_bytes=peak_ws or None,cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None))

@@ -164,7 +164,7 @@ def peer_context(path,local_id,signed=False):
     except (ValueError,OSError,sqlite3.Error):
         return {"schema":"uim.cooperative.unavailable.v1"}
 
-def receive(port,duration=120,peer_db=None,local_id=None,signed=False):
+def receive(port,duration=120,peer_db=None,local_id=None,signed=False,history_path=None):
     if native.elevated():
         raise ValueError("Use ordinary terminal / Use terminal comum")
     check=observer.integrity()
@@ -200,6 +200,10 @@ def receive(port,duration=120,peer_db=None,local_id=None,signed=False):
             baseline=observer.Baseline()
             correlator=correlation.Correlator()
             last_state=None
+            recorder=None
+            if history_path is not None:
+                import history
+                recorder=history.Recorder(history.default_path() if history_path=="default" else history_path,"broker",lambda:report("history_unavailable","History unavailable; observation continues.","Historico indisponivel; observacao continua."))
             try:
                 while True:
                     batch=recv_batch(conn,key,sequence)
@@ -233,10 +237,15 @@ def receive(port,duration=120,peer_db=None,local_id=None,signed=False):
                     last_state=correlator.snapshot(peer_context(peer_db,local_id,signed))
                     if last_state["state_changed"] or sequence%6==0:
                         report("correlation","Local review only; no intervention.","Somente revisao local; sem intervencao.",state=last_state)
+                    ws=None
                     try:
-                        peak=max(peak,native.working_set())
+                        ws=native.working_set()
+                        peak=max(peak,ws)
                     except OSError:
                         pass
+                    if recorder is not None:
+                        age=time.monotonic()-started
+                        recorder.record(last_state,ws,round(100*(time.process_time()-cpu_start)/age,2) if age>=5 else None)
                     if sequence==1 or sequence%6==0:
                         report("broker_health","Authenticated heartbeat; coverage separate.","Heartbeat autenticado; cobertura separada.",batches=sequence,security_status=coverage)
                     stop=intent==b"F" or time.monotonic()-started>=duration
@@ -247,6 +256,8 @@ def receive(port,duration=120,peer_db=None,local_id=None,signed=False):
                         close_confirmed=True
                         break
             finally:
+                if recorder is not None:
+                    recorder.finish("ended" if close_confirmed else "interrupted")
                 elapsed=time.monotonic()-started
                 cpu=time.process_time()-cpu_start
                 report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,last_system_status=system_status,close_confirmed=close_confirmed,close_reason=close_reason,last_correlation=last_state,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
@@ -309,7 +320,10 @@ def main():
     p.add_argument("--local-id",help="Local peer label / Rotulo local do par")
     p.add_argument("--signed-db",help="Existing signed trust database / Banco assinado existente")
     p.add_argument("--identity-public",help="Local public identity / Identidade publica local")
+    p.add_argument("--history",nargs="?",const="default",help="Opt-in local history / Historico local voluntario")
     a=p.parse_args()
+    if a.history is not None and a.role!="receive":
+        p.error("history only in receiver / historico apenas no receptor")
     if (a.signed_db is None)!=(a.identity_public is None) or (a.signed_db is not None and (a.role!="receive" or a.peer_db is not None or a.local_id is not None)):
         p.error("signed-db and identity-public require receive and exclude legacy / banco assinado exige receive e exclui legado")
     if (a.peer_db is None)!=(a.local_id is None) or (a.peer_db is not None and (a.role!="receive" or not cooperative.valid_id(a.local_id))):
@@ -318,7 +332,7 @@ def main():
         p.error("Windows and valid local port required / Windows e porta local valida exigidos")
     try:
         if a.role=="receive":
-            return receive(a.port,a.duration,a.signed_db or a.peer_db,a.identity_public or a.local_id,a.signed_db is not None)
+            return receive(a.port,a.duration,a.signed_db or a.peer_db,a.identity_public or a.local_id,a.signed_db is not None,a.history)
         return send(a.port,a.interval,a.once)
     except KeyboardInterrupt:
         report("broker_stopped","Session stopped; coverage ended.","Sessao encerrada; cobertura finalizada.")

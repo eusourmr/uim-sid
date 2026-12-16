@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.4 — Immunity Control Center / Central de controle da imunidade
+
+English: separate native Tk dashboard, explicit ordinary observer launch, headless JSON, opt-in bounded SQLite session and state-change history, seven-day retention, stale/closed session distinction, integrated observer/Broker recording, 16 new tests (134 expected). No remote dashboard, persistent transport queue, policy editing, external notification or enforcement.
+
+Português: painel Tk nativo separado, início explícito de observador comum, JSON sem interface, histórico SQLite voluntário limitado de sessões e mudanças de estado, retenção de sete dias, distinção de sessões antigas/encerradas, gravação integrada ao observador/Broker, 16 novos testes (134 esperados). Sem painel remoto, fila persistente de transporte, edição de políticas, notificação externa ou intervenção.
+
 ## 0.6.3 — Secure Cooperation / Cooperação segura
 
 English: explicit one-shot mutual TLS 1.3 with exact Ed25519 certificate pins and existing trust enrollment, bounded batches and receipts, signed memory integration with Aegis, trust model distinction, pre/post crypto diagnostic memory samples, 14 new tests (118 expected). No automatic reconnect, persistent queue, public listener, release signature or enforcement.

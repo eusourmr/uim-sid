@@ -15,7 +15,7 @@ Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa
 
 ## Estado / Status
 
-v0.6.3 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
+v0.6.4 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
 
 ## Documentos fundadores
 
@@ -71,3 +71,5 @@ Protocolo emergencial experimental: [UIM Aegis](EMERGENCY.md). Nenhum bloqueio r
 [Identidade e confiança Ed25519 0.6.2](TRUST.md) — módulo opcional offline.
 
 [Transporte seguro 0.6.3](TRANSPORT.md) — TLS mútuo experimental, sem intervenção.
+
+[Central de controle 0.6.4](CONTROL.md) — interface nativa e histórico voluntário.

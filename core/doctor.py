@@ -44,6 +44,8 @@ def main():
     report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
     report("cooperative_lab","Offline authenticated evidence demo; no enforcement.","Demonstracao de evidencia autenticada offline; sem intervencao.",result=cooperative.demo())
     report("correlation_lab","Local and peer overlap is not independent proof.","Coincidencia local e remota nao comprova independencia.",result=correlation.demo())
+    import history
+    report("history_lab","Bounded history and session closure; synthetic only.","Historico limitado e encerramento; somente sintetico.",result=history.demo())
     import trust
     if trust.AVAILABLE:
         report("trust_lab","Signed evidence and explicit trust; synthetic only.","Evidencia assinada e confianca explicita; somente sintetico.",result=trust.demo())
