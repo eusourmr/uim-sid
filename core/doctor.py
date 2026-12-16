@@ -53,6 +53,8 @@ def main():
         report("trust_lab","Signed evidence and explicit trust; synthetic only.","Evidencia assinada e confianca explicita; somente sintetico.",result=trust.demo())
         report("trust_resources","Diagnostic after crypto load; not continuous core.","Diagnostico apos carga criptografica; nao e nucleo continuo.",working_set_bytes=n.working_set())
         if a.require_trust:
+            import provenance
+            report("provenance_lab","Temporary release signature; not official provenance.","Assinatura temporaria; nao comprova procedencia oficial.",result=provenance.demo())
             import outbox
             report("outbox_lab","Persistent queue and retry reservation; synthetic only.","Fila persistente e reserva de tentativa; somente sintetico.",result=outbox.demo())
             import transport

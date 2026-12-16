@@ -67,7 +67,7 @@ def gui(path):
     canvas.create_polygon(31,4,56,15,56,35,49,49,31,66,13,49,6,35,6,15,outline="#203846",fill="",width=2)
     canvas.create_text(31,31,text="00111111",font=("Consolas",8,"bold"),fill="#203846")
     brand=ttk.Frame(head);brand.pack(side="left",padx=10)
-    ttk.Label(brand,text="UIM / SID  0.6.6",font=("Segoe UI",22,"bold")).pack(anchor="w")
+    ttk.Label(brand,text="UIM / SID  0.6.7",font=("Segoe UI",22,"bold")).pack(anchor="w")
     subtitle=ttk.Label(brand);subtitle.pack(anchor="w")
     language=tk.StringVar(value="pt-BR")
     langs=ttk.Combobox(head,textvariable=language,values=("pt-BR","en"),state="readonly",width=8)

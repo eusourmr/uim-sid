@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.7 — Trusted Distribution / Distribuição confiável
+
+English: offline Ed25519 release manifest, fixed inventory, SHA-256, explicit fingerprint and minimum version, tamper detection, 14 new tests (177 expected), CI fail-fast disabled. No official signature or trusted installer yet.
+
+Português: manifesto offline Ed25519, inventário fixo, SHA-256, impressão digital e versão mínima explícitas, detecção de adulteração, 14 novos testes (177 esperados), cancelamento em cascata do CI desativado. Sem assinatura oficial ou instalador confiável ainda.
+
 ## 0.6.6 — Cooperative Continuity / Continuidade cooperativa
 
 English: persistent signed outbox, explicit retry, transactional reservation, receipt handling, expiry, dashboard launch timer, 14 added tests (163 expected). Responsive bilingual GitHub Pages and README, using original shield. No automatic reconnect or enforcement.

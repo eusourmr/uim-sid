@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.6.6 — Cooperative Continuity** | **149 local tests passed in 0.6.5**
+**0.6.7 — Trusted Distribution** | **149 local tests passed in 0.6.5**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Observation and review, no real blocking. 163 expected tests for 0.6.6; qualification pending.
+> Experimental project. Observation and review, no real blocking. 177 expected tests for 0.6.7; qualification pending.
 
 ## Architecture
 
@@ -57,6 +57,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [Control center](CONTROL.en.md)
 - [Resilience](RESILIENCE.en.md)
 - [Continuity](CONTINUITY.en.md)
+- [Release provenance](PROVENANCE.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
 - [Apache 2.0 license](LICENSE)
@@ -69,7 +70,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.6.3:** Mutual TLS on loopback
 - **0.6.5:** Resilient dashboard · 149 local tests
 - **0.6.6:** Cooperative continuity · pending qualification
-- **0.6.7:** Provenance and secure distribution
+- **0.6.7:** Release manifest signing tools · qualification pending
 - **0.7:** Selective reversible defense
 - **0.8:** Digital emergency
 - **0.9:** Governed autonomy
