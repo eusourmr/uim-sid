@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.0 — Selective Defense / Defesa seletiva
+
+English: real application-level refusal in self-owned loopback lab, explicit one-time approval, bounded lease, essential-channel preservation, rollback, expiry and clock-fault release, bounded audit, 20 added tests (197 expected). 79-file manifest inventory. No OS enforcement or automatic intervention. Previous 177 tests passed locally on Windows.
+
+Português: recusa real na camada de aplicação em laboratório loopback próprio, autorização descartável explícita, concessão limitada, preservação do canal essencial, reversão, expiração e liberação por falha de relógio, auditoria limitada, 20 novos testes (197 esperados). Inventário de 79 arquivos. Sem bloqueio do SO ou intervenção automática. 177 testes anteriores aprovados localmente no Windows.
+
 ## 0.6.7 — Trusted Distribution / Distribuição confiável
 
 English: offline Ed25519 release manifest, fixed inventory, SHA-256, explicit fingerprint and minimum version, tamper detection, 14 new tests (177 expected), CI fail-fast disabled. No official signature or trusted installer yet.

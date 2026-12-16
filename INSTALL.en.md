@@ -1,8 +1,8 @@
-# UIM/SID 0.6.7 — Operational Hardening
+# UIM/SID 0.7.0 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
-Experimental, read-only and simulation. Python 3.9+, Git, Windows for observer/broker. Apache 2.0.
+Experimental: read-only system observation and isolated application-layer defense lab. Python 3.9+, Git, Windows for observer/broker. Apache 2.0.
 
 ## 1. Update and diagnostics (ordinary PowerShell)
 ```powershell
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.6.7 and 177 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.7.0 and 197 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -42,7 +42,7 @@ See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is impleme
 
 ## 5. Offline cooperation
 
-Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.7. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.7.0. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
 
 ## 6. Operational correlation
 
@@ -65,3 +65,5 @@ Run `.\windows\control.cmd` in ordinary terminal. See [CONTROL.en.md](CONTROL.en
 [Cooperative continuity outbox](CONTINUITY.en.md).
 
 [Release provenance and signed manifest](PROVENANCE.en.md). Lab does not establish official release signing.
+
+[Selective defense lab](SELECTIVE.en.md). Real loopback application refusal, no OS enforcement.

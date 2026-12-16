@@ -10,13 +10,13 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.6.7 — Trusted Distribution** | **149 testes locais aprovados na 0.6.5**
+**0.7.0 — Selective Defense** | **177 testes locais aprovados na 0.6.7**
 
 </div>
 
 Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
 
-> Projeto experimental. Observação e revisão, sem bloqueios reais. 177 testes previstos para 0.6.7; homologação pendente.
+> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 197 testes previstos para 0.7.0; homologação pendente.
 
 ## Arquitetura
 
@@ -30,6 +30,7 @@ Um sistema imunológico digital concebido para perceber, verificar e cooperar �
 - **Confiança:** Ed25519 opcional, revogação local e TLS 1.3 mútuo.
 - **Continuidade:** Fila assinada persistente, expiração e tentativa explícita.
 - **Aegis:** Correlação conservadora, investigação e contenção simulada.
+- **Defesa seletiva:** Recusa temporária de aplicação, autorização explícita e reversão em laboratório isolado.
 - **Controle:** Painel nativo bilíngue, histórico limitado e parada cooperativa.
 - **Frugalidade:** Núcleo independente de interface, criptografia opcional e limites de recursos.
 
@@ -58,6 +59,7 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - [Resiliência](RESILIENCE.md)
 - [Continuidade](CONTINUITY.md)
 - [Procedência de publicações](PROVENANCE.md)
+- [Defesa seletiva](SELECTIVE.md)
 - [Histórico de versões](CHANGELOG.md)
 - [Política de idiomas](LANGUAGES.md)
 - [Licença Apache 2.0](LICENSE)
@@ -69,9 +71,9 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - **0.6.2:** Identidade Ed25519
 - **0.6.3:** TLS mútuo em loopback
 - **0.6.5:** Painel resiliente · 149 testes locais
-- **0.6.6:** Continuidade cooperativa · a validar
-- **0.6.7:** Ferramentas de assinatura de manifesto · a validar
-- **0.7:** Defesa seletiva e reversível
+- **0.6.6:** Continuidade cooperativa · testes locais aprovados
+- **0.6.7:** Ferramentas de assinatura de manifesto · testes locais aprovados
+- **0.7.0:** Defesa seletiva de aplicação em laboratório loopback · a validar
 - **0.8:** Emergência digital
 - **0.9:** Autonomia governada
 - **1.0:** Especificação universal validada

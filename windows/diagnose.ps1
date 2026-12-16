@@ -1,4 +1,4 @@
-# UIM/SID 0.6.7 - read-only diagnostics / diagnostico somente leitura
+# UIM/SID 0.7.0 - read-only diagnostics / diagnostico somente leitura
 param([switch]$NetworkSnapshot)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -34,7 +34,7 @@ if ($NetworkSnapshot) {
 }
 $p = Get-Process -Id $PID
 [ordered]@{
-    schema='uim.diagnostic.v1';version='0.6.7';mode='observe';action='none'
+    schema='uim.diagnostic.v1';version='0.7.0';mode='observe';action='none'
     channels=$checks;sha256_fingerprints=$hashes;git_worktree=$gitState
     diagnostic_process=@{working_set_bytes=$p.WorkingSet64;cpu_seconds=$p.CPU;scope='powershell_host_only'}
     network_snapshot=$network
