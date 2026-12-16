@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.1 — Native Foundations / Fundamentos nativos
+
+English: dependency-free no_std Rust governance library, native conformance CLI, Python reference, 18 shared cases, 8 new Python tests (205 expected), 8 Rust tests expected, separate Rust CI. Review only; no OS enforcement. Previous 197 Python tests passed locally.
+
+Português: biblioteca Rust no_std sem dependências para governança, CLI nativa de conformidade, referência Python, 18 cenários compartilhados, 8 novos testes Python (205 esperados), 8 testes Rust esperados, CI Rust separado. Somente revisão; sem bloqueio do SO. 197 testes Python anteriores aprovados localmente.
+
 ## 0.7.0 — Selective Defense / Defesa seletiva
 
 English: real application-level refusal in self-owned loopback lab, explicit one-time approval, bounded lease, essential-channel preservation, rollback, expiry and clock-fault release, bounded audit, 20 added tests (197 expected). 79-file manifest inventory. No OS enforcement or automatic intervention. Previous 177 tests passed locally on Windows.

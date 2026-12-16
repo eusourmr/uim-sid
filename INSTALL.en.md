@@ -1,4 +1,4 @@
-# UIM/SID 0.7.0 — Operational Hardening
+# UIM/SID 0.7.1 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.7.0 and 197 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.7.1 and 205 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -42,7 +42,7 @@ See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is impleme
 
 ## 5. Offline cooperation
 
-Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.7.0. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.7.1. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
 
 ## 6. Operational correlation
 
@@ -67,3 +67,5 @@ Run `.\windows\control.cmd` in ordinary terminal. See [CONTROL.en.md](CONTROL.en
 [Release provenance and signed manifest](PROVENANCE.en.md). Lab does not establish official release signing.
 
 [Selective defense lab](SELECTIVE.en.md). Real loopback application refusal, no OS enforcement.
+
+[Rust native foundations and conformance](NATIVE.en.md). Rust qualification is separate from the Python doctor.

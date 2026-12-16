@@ -1,0 +1,19 @@
+# case	target	origin	coverage	evidence	authorization	recovery	proportional	critical	budget	ttl	mask
+eligible	lab.workload	local	1	1	1	1	1	0	1	5	0
+coverage_gap	lab.workload	local	0	1	1	1	1	0	1	5	1
+unverified	lab.workload	local	1	0	1	1	1	0	1	5	2
+no_authority	lab.workload	local	1	1	0	1	1	0	1	5	4
+no_recovery	lab.workload	local	1	1	1	0	1	0	1	5	8
+disproportionate	lab.workload	local	1	1	1	1	0	0	1	5	16
+essential	lab.essential	local	1	1	1	1	1	0	1	5	32
+external	external	local	1	1	1	1	1	0	1	5	32
+peer	lab.workload	peer	1	1	1	1	1	0	1	5	64
+zero_ttl	lab.workload	local	1	1	1	1	1	0	1	0	128
+long_ttl	lab.workload	local	1	1	1	1	1	0	1	31	128
+critical	lab.workload	local	1	1	1	1	1	1	1	5	256
+budget_empty	lab.workload	local	1	1	1	1	1	0	0	5	512
+all_failed	external	peer	0	0	0	0	0	1	0	0	1023
+peer_gap	lab.workload	peer	0	0	1	1	1	0	1	5	67
+max_lease	lab.workload	local	1	1	1	1	1	0	1	30	0
+min_lease	lab.workload	local	1	1	1	1	1	0	1	1	0
+essential_critical	lab.essential	local	1	1	1	1	1	1	1	5	288

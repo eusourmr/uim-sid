@@ -1,0 +1,24 @@
+name: Rust conformance / Conformidade Rust
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup override set stable
+      - run: cargo test --locked --offline --manifest-path rust/Cargo.toml
+      - run: python -B conformance/check.py
+      - run: cargo build --release --locked --offline --manifest-path rust/Cargo.toml

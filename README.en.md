@@ -10,19 +10,23 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.0 — Selective Defense** | **177 local tests passed in 0.6.7**
+**0.7.1 — Native Foundations** | **197 local Python tests passed in 0.7.0**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. 197 expected tests for 0.7.0; qualification pending.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. 205 Python and 8 Rust tests expected for 0.7.1; qualification pending. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
 - **Native:** Experimental Windows observer and Broker; portable core.
 - **Gateway:** Planned network adapters for closed devices.
 - **Embedded:** Future manufacturer integration on constrained platforms.
+
+## Native transition
+
+Rust is the operational core target; Python remains the reference and current agent. See [native conformance](NATIVE.en.md).
 
 ## Current capabilities
 
@@ -60,6 +64,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [Continuity](CONTINUITY.en.md)
 - [Release provenance](PROVENANCE.en.md)
 - [Selective defense](SELECTIVE.en.md)
+- [Native Rust foundations](NATIVE.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
 - [Apache 2.0 license](LICENSE)
@@ -73,7 +78,8 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.6.5:** Resilient dashboard · 149 local tests
 - **0.6.6:** Cooperative continuity · local tests passed
 - **0.6.7:** Release manifest signing tools · local tests passed
-- **0.7.0:** Selective application defense in loopback lab · pending qualification
+- **0.7.0:** Selective application defense in loopback lab · local tests passed
+- **0.7.1:** Rust native governance foundations · pending qualification
 - **0.8:** Digital emergency
 - **0.9:** Governed autonomy
 - **1.0:** Validated universal specification

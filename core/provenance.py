@@ -18,9 +18,9 @@ MAX_MANIFEST=65536
 MAX_FILE=8*1024*1024
 VERSION=re.compile(r"(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})",re.ASCII)
 DIGEST=re.compile(r"[0-9a-f]{64}",re.ASCII)
-FILES=[".github/workflows/core-tests.yml",".gitignore",".nojekyll","CHANGELOG.md","CONTINUITY.en.md","CONTINUITY.md","CONTROL.en.md","CONTROL.md","COOPERATIVE.en.md","COOPERATIVE.md","CORRELATION.en.md","CORRELATION.md","EMERGENCY.en.md","EMERGENCY.md","INSTALL.en.md","INSTALL.md","LANGUAGES.md","LICENSE","MANIFESTO.en.md","MANIFESTO.md","PROPOSAL.en.md","PROPOSAL.md","PROVENANCE.en.md","PROVENANCE.md","README.en.md","README.md","RESILIENCE.en.md","RESILIENCE.md","SELECTIVE.en.md","SELECTIVE.md","TRANSPORT.en.md","TRANSPORT.md","TRUST.en.md","TRUST.md","assets/logo.webp","assets/site.css","core/broker.py","core/cooperative.py","core/correlation.py","core/dashboard.py","core/demo.jsonl","core/doctor.py","core/emergency.py","core/history.py","core/observer.py","core/outbox.py","core/provenance.py","core/resilience.py","core/selective.py","core/session_pair.py","core/shield_lab.py","core/test_uim.py","core/test_v3.py","core/test_v4.py","core/test_v5.py","core/test_v51.py","core/test_v6.py","core/test_v61.py","core/test_v62.py","core/test_v63.py","core/test_v64.py","core/test_v65.py","core/test_v66.py","core/test_v67.py","core/test_v70.py","core/transport.py","core/trust.py","core/uim.py","core/windows_native.py","en.html","identity.json","index.html","policy/default.json","requirements-trust.txt","shield.svg","windows/control.cmd","windows/diagnose.ps1","windows/sensor.ps1","windows/start.cmd"]
-TEXT_EXT={".py",".md",".json",".txt",".html",".css",".svg",".ps1",".cmd",".yml",".yaml"}
-TEXT_NAMES={"LICENSE",".gitignore",".nojekyll"}
+FILES=[".github/workflows/core-tests.yml",".github/workflows/rust-tests.yml",".gitignore",".nojekyll","CHANGELOG.md","CONTINUITY.en.md","CONTINUITY.md","CONTROL.en.md","CONTROL.md","COOPERATIVE.en.md","COOPERATIVE.md","CORRELATION.en.md","CORRELATION.md","EMERGENCY.en.md","EMERGENCY.md","INSTALL.en.md","INSTALL.md","LANGUAGES.md","LICENSE","MANIFESTO.en.md","MANIFESTO.md","NATIVE.en.md","NATIVE.md","PROPOSAL.en.md","PROPOSAL.md","PROVENANCE.en.md","PROVENANCE.md","README.en.md","README.md","RESILIENCE.en.md","RESILIENCE.md","SELECTIVE.en.md","SELECTIVE.md","TRANSPORT.en.md","TRANSPORT.md","TRUST.en.md","TRUST.md","assets/logo.webp","assets/site.css","conformance/check.py","conformance/governance.tsv","core/broker.py","core/cooperative.py","core/correlation.py","core/dashboard.py","core/demo.jsonl","core/doctor.py","core/emergency.py","core/governance.py","core/history.py","core/observer.py","core/outbox.py","core/provenance.py","core/resilience.py","core/selective.py","core/session_pair.py","core/shield_lab.py","core/test_uim.py","core/test_v3.py","core/test_v4.py","core/test_v5.py","core/test_v51.py","core/test_v6.py","core/test_v61.py","core/test_v62.py","core/test_v63.py","core/test_v64.py","core/test_v65.py","core/test_v66.py","core/test_v67.py","core/test_v70.py","core/test_v71.py","core/transport.py","core/trust.py","core/uim.py","core/windows_native.py","en.html","identity.json","index.html","policy/default.json","requirements-trust.txt","rust/Cargo.lock","rust/Cargo.toml","rust/src/lib.rs","rust/src/main.rs","shield.svg","windows/control.cmd","windows/diagnose.ps1","windows/sensor.ps1","windows/start.cmd"]
+TEXT_EXT={".rs",".toml",".tsv",".py",".md",".json",".txt",".html",".css",".svg",".ps1",".cmd",".yml",".yaml"}
+TEXT_NAMES={"Cargo.lock","LICENSE",".gitignore",".nojekyll"}
 
 def version(value):
     if not isinstance(value,str) or not VERSION.fullmatch(value):
@@ -130,10 +130,10 @@ def demo():
     pub=t.public_record(key.public_key())
     with tempfile.TemporaryDirectory() as tmp:
         fixture(tmp)
-        raw=sign(tmp,"0.7.0",key)
-        good=verify(tmp,raw,pub,pub["fingerprint"],"0.7.0")
+        raw=sign(tmp,"0.7.1",key)
+        good=verify(tmp,raw,pub,pub["fingerprint"],"0.7.1")
         (Path(tmp)/FILES[0]).write_bytes(b"changed")
-        bad=verify(tmp,raw,pub,pub["fingerprint"],"0.7.0")
+        bad=verify(tmp,raw,pub,pub["fingerprint"],"0.7.1")
         return {"signature_verified":good["signature_verified"],"inventory_match":good["inventory_match"],
                 "tampering_detected":not bad["inventory_match"],"files_checked":good["files_checked"],
                 "synthetic":True,"official_release_signed":False,"action":"none"}

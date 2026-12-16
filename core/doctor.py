@@ -41,6 +41,8 @@ def main():
     lab=shield_lab.Lab()
     lab.approve("192.0.2.10",10,"alert",True)
     report("shield_lab","Synthetic rollback.","Reversao sintetica.",result=lab.rollback("192.0.2.10"))
+    import governance
+    report("governance_lab","Python reference policy; Rust qualification separate.","Politica de referencia Python; homologacao Rust separada.",result=governance.demo())
     import selective
     report("selective_lab","Actual application refusal on owned loopback; no OS enforcement.","Recusa real em aplicacao loopback propria; sem bloqueio do SO.",result=selective.demo())
     report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
