@@ -1,79 +1,84 @@
+<div align="center">
+
+<img src="shield.svg" width="150" alt="UIM/SID 00111111">
+
 # UIM / SID
 
-[English](README.en.md) | Português (Brasil)
+**Universal Immunity Module · Sistema Imunológico Digital**
 
-**Universal Immunity Module — Sistema Imunológico Digital**
+*Questionar. Verificar. Proteger.*
 
-<img src="shield.svg" width="160" alt="UIM/SID shield 00111111">
+[Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**00111111 — Question. Verify. Protect.**  
-Questionar. Verificar. Proteger.
+**0.6.6 — Cooperative Continuity** | **149 testes locais aprovados na 0.6.5**
 
-An open-source initiative for universal, lightweight, autonomous and collaborative cybersecurity, designed to detect, contain and mitigate threats across diverse devices, networks and systems.
+</div>
 
-Iniciativa de arquitetura aberta para defesa digital frugal, local e cooperativa. Um núcleo lógico portátil, com adaptadores nativos, gateway e firmware, complementa os controles de segurança existentes.
+Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
 
-## Estado / Status
+> Projeto experimental. Observação e revisão, sem bloqueios reais. 163 testes previstos para 0.6.6; homologação pendente.
 
-v0.6.6 — núcleo experimental somente de observação. Sem bloqueio automático, validação produtiva ou garantia de proteção universal.
+## Arquitetura
 
-## Documentos fundadores
+- **Native:** Observador Windows e Broker experimentais; núcleo portátil.
+- **Gateway:** Adaptadores de rede planejados para equipamentos fechados.
+- **Embedded:** Integração futura com fabricantes e plataformas limitadas.
 
-- [Manifesto v0.1.0](MANIFESTO.md)
-- [Proposta pública e modelo de ameaças v0.1.0](PROPOSAL.md)
-- [Política de publicação bilíngue](LANGUAGES.md)
+## Capacidades atuais
 
-## Implantação
+- **Observação:** Sensores Windows, cobertura explícita e perfil TCP agregado.
+- **Confiança:** Ed25519 opcional, revogação local e TLS 1.3 mútuo.
+- **Continuidade:** Fila assinada persistente, expiração e tentativa explícita.
+- **Aegis:** Correlação conservadora, investigação e contenção simulada.
+- **Controle:** Painel nativo bilíngue, histórico limitado e parada cooperativa.
+- **Frugalidade:** Núcleo independente de interface, criptografia opcional e limites de recursos.
 
-- [Guia de instalação e validação](INSTALL.md)
-- [Código do núcleo](core/uim.py) · [Testes sintéticos](core/test_uim.py) · [Histórico de versões](CHANGELOG.md)
+## Experimente localmente.
 
-Sensor Windows: [diagnóstico](windows/diagnose.ps1), [observação](windows/sensor.ps1) e [política](policy/default.json). Sem bloqueio real.
+```powershell
+cd "$HOME\Desktop\UIM-SID"
+git pull --ff-only origin main
+py -3 -B core/doctor.py --self-test --require-trust
+.\windows\control.cmd
+```
 
-Observador nativo: [código](core/observer.py), [APIs Windows](core/windows_native.py), [testes](core/test_v4.py). Sem IPC privilegiado ou bloqueio automático.
+Python, Git e PowerShell comum. Para homologação completa, instale a dependência opcional conforme o guia. Não eleve código sem verificar sua procedência. * 27,17 MiB em uma amostra do observador 0.6.5; não é garantia de consumo máximo.
 
-Broker experimental: [código](core/broker.py); [laboratório de contenção](core/shield_lab.py). Sem bloqueio real, serviço privilegiado ou assinatura autenticada.
+## Documentação
 
-## Princípios
-
-- Processamento local e privilégio mínimo.
-- Políticas auditáveis, limites de recursos e contenção reversível.
-- Atualizações assinadas, recuperação e validação local de evidências autenticadas.
-- Proteção exclusivamente em ambientes autorizados, sem retaliação.
-
-## Identidade
-
-O ponto de interrogação `?` em ASCII: decimal 63, hexadecimal 3F, binário de oito bits `00111111`. O escudo representa proteção; o byte representa a verificação antes da confiança.
+- [Manifesto](MANIFESTO.md)
+- [Proposta e ameaças](PROPOSAL.md)
+- [Instalação](INSTALL.md)
+- [Aegis / Emergência](EMERGENCY.md)
+- [Cooperação](COOPERATIVE.md)
+- [Correlação](CORRELATION.md)
+- [Identidade e confiança](TRUST.md)
+- [Transporte TLS](TRANSPORT.md)
+- [Central de controle](CONTROL.md)
+- [Resiliência](RESILIENCE.md)
+- [Continuidade](CONTINUITY.md)
+- [Histórico de versões](CHANGELOG.md)
+- [Política de idiomas](LANGUAGES.md)
+- [Licença Apache 2.0](LICENSE)
 
 ## Roadmap
 
-0.1.0 — Manifesto, proposta pública e modelo preliminar de ameaças.  
-0.2 — Protótipo Linux em modo de observação.  
-0.3 — Sensor Windows experimental, políticas e contenção simulada.  
-0.4 — Observador adaptativo Windows, integridade local e diagnóstico.
-0.5+ — Contenção controlada, OpenWrt e comunicação autenticada, após validação.  
-1.0 — Especificação e SDK estáveis, condicionados à validação.
+- **0.5.1:** Broker operacional experimental
+- **0.6.1:** Correlação e memória
+- **0.6.2:** Identidade Ed25519
+- **0.6.3:** TLS mútuo em loopback
+- **0.6.5:** Painel resiliente · 149 testes locais
+- **0.6.6:** Continuidade cooperativa · a validar
+- **0.6.7:** Procedência e distribuição segura
+- **0.7:** Defesa seletiva e reversível
+- **0.8:** Emergência digital
+- **0.9:** Autonomia governada
+- **1.0:** Especificação universal validada
 
-## Página do projeto
+As etapas futuras dependem de qualificação técnica. Não há certificação ou promessa de imunidade universal.
 
-[UIM/SID — GitHub Pages](https://eusourmr.github.io/uim-sid/).
+## 00111111
 
-Licença [Apache 2.0](LICENSE).
+00111111 representa o ponto de interrogação em ASCII: decimal 63, hexadecimal 3F. Questionar antes de confiar é a essência do projeto. A imunidade é coletiva. A decisão é local. Autenticidade não é veracidade. Evidências remotas nunca autorizam intervenção automática.
 
-Ricardo Rocha · 2026
-
-Protocolo emergencial experimental: [UIM Aegis](EMERGENCY.md). Nenhum bloqueio real.
-
-[Cooperação autenticada offline 0.6.0](COOPERATIVE.md) — experimental, sem bloqueios.
-
-[Correlação operacional 0.6.1](CORRELATION.md) — observação e revisão, sem intervenção.
-
-[Identidade e confiança Ed25519 0.6.2](TRUST.md) — módulo opcional offline.
-
-[Transporte seguro 0.6.3](TRANSPORT.md) — TLS mútuo experimental, sem intervenção.
-
-[Central de controle 0.6.4](CONTROL.md) — interface nativa e histórico voluntário.
-
-[Imunidade resiliente 0.6.5](RESILIENCE.md).
-
-[Continuidade cooperativa 0.6.6](CONTINUITY.md).
+Ricardo Rocha · 2026 · Apache 2.0

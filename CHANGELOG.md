@@ -2,9 +2,9 @@
 
 ## 0.6.6 — Cooperative Continuity / Continuidade cooperativa
 
-English: persistent signed outbox, explicit retry, transactional reservation, receipt handling, expiry, dashboard launch timer, 14 added tests (163 expected). No automatic reconnect or enforcement.
+English: persistent signed outbox, explicit retry, transactional reservation, receipt handling, expiry, dashboard launch timer, 14 added tests (163 expected). Responsive bilingual GitHub Pages and README, using original shield. No automatic reconnect or enforcement.
 
-Português: fila assinada persistente, retransmissão explícita, reserva transacional, tratamento de recibos, expiração, temporizador do painel, 14 novos testes (163 esperados). Sem reconexão automática ou intervenção.
+Português: fila assinada persistente, retransmissão explícita, reserva transacional, tratamento de recibos, expiração, temporizador do painel, 14 novos testes (163 esperados). GitHub Pages e README bilíngues responsivos, com escudo original. Sem reconexão automática ou intervenção.
 
 ## 0.6.5 — Resilient Immunity / Imunidade resiliente
 

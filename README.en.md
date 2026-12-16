@@ -1,77 +1,84 @@
+<div align="center">
+
+<img src="shield.svg" width="150" alt="UIM/SID 00111111">
+
 # UIM / SID
 
-English | [Português (Brasil)](README.md)
+**Universal Immunity Module · Sistema Imunológico Digital**
 
-**Universal Immunity Module — Sistema Imunológico Digital**
+*Question. Verify. Protect.*
 
-<img src="shield.svg" width="160" alt="UIM/SID shield 00111111">
+[Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**00111111 — Question. Verify. Protect.**  
-Questionar. Verificar. Proteger.
+**0.6.6 — Cooperative Continuity** | **149 local tests passed in 0.6.5**
 
-An open architecture initiative for frugal, local and cooperative digital defense. A portable logical core with native, gateway and firmware adapters complements existing security controls.
+</div>
 
-## Status
+A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-v0.6.6 — experimental observation-only core. No automatic blocking, production validation or guarantee of universal protection.
+> Experimental project. Observation and review, no real blocking. 163 expected tests for 0.6.6; qualification pending.
 
-## Founding documents
+## Architecture
 
-- [Manifesto v0.1.0](MANIFESTO.en.md)
-- [Public proposal and threat model v0.1.0](PROPOSAL.en.md)
-- [Bilingual publication policy](LANGUAGES.md)
+- **Native:** Experimental Windows observer and Broker; portable core.
+- **Gateway:** Planned network adapters for closed devices.
+- **Embedded:** Future manufacturer integration on constrained platforms.
 
-## Installation
+## Current capabilities
 
-- [Installation and validation guide](INSTALL.en.md)
-- [Core source](core/uim.py) · [Synthetic tests](core/test_uim.py) · [Changelog](CHANGELOG.md)
+- **Observation:** Windows sensors, explicit coverage and aggregate TCP profile.
+- **Trust:** Optional Ed25519, local revocation and mutual TLS 1.3.
+- **Continuity:** Persistent signed outbox, expiration and explicit retries.
+- **Aegis:** Conservative correlation, investigation and simulated containment.
+- **Control:** Native bilingual dashboard, bounded history and cooperative stop.
+- **Frugality:** Core independent of UI, optional crypto and resource bounds.
 
-Windows sensor: [diagnostics](windows/diagnose.ps1), [observation](windows/sensor.ps1) and [policy](policy/default.json). No real blocking.
+## Try it locally.
 
-Native observer: [source](core/observer.py), [Windows APIs](core/windows_native.py), [tests](core/test_v4.py). No privileged IPC or automatic blocking.
+```powershell
+cd "$HOME\Desktop\UIM-SID"
+git pull --ff-only origin main
+py -3 -B core/doctor.py --self-test --require-trust
+.\windows\control.cmd
+```
 
-Experimental broker: [source](core/broker.py); [containment lab](core/shield_lab.py). No actual blocking, privileged service or authenticated signature.
+Python, Git and ordinary PowerShell. For full qualification install the optional dependency per the guide. Do not elevate code without verifying provenance. * 27.17 MiB in one observer 0.6.5 sample; not a guaranteed maximum.
 
-## Principles
+## Documentation
 
-- Local processing and least privilege.
-- Auditable policies, resource limits and reversible containment.
-- Signed updates, recovery and local validation of authenticated evidence.
-- Protection exclusively in authorized environments, without retaliation.
-
-## Identity
-
-The ASCII question mark `?`: decimal 63, hexadecimal 3F, eight-bit binary `00111111`. The shield represents protection; the byte represents verification before trust.
+- [Manifesto](MANIFESTO.en.md)
+- [Proposal and threats](PROPOSAL.en.md)
+- [Installation](INSTALL.en.md)
+- [Aegis / Emergency](EMERGENCY.en.md)
+- [Cooperation](COOPERATIVE.en.md)
+- [Correlation](CORRELATION.en.md)
+- [Identity and trust](TRUST.en.md)
+- [TLS transport](TRANSPORT.en.md)
+- [Control center](CONTROL.en.md)
+- [Resilience](RESILIENCE.en.md)
+- [Continuity](CONTINUITY.en.md)
+- [Changelog](CHANGELOG.md)
+- [Language policy](LANGUAGES.md)
+- [Apache 2.0 license](LICENSE)
 
 ## Roadmap
 
-0.1.0 — Manifesto, public proposal and preliminary threat model.  
-0.2 — Linux prototype in observation mode.  
-0.3 — Experimental Windows sensor, policies and simulated containment.  
-0.4 — Windows adaptive observer, local integrity and diagnostics.
-0.5+ — Controlled containment, OpenWrt and authenticated communication, after validation.  
-1.0 — Stable specification and SDK, subject to validation.
+- **0.5.1:** Experimental operational Broker
+- **0.6.1:** Correlation and memory
+- **0.6.2:** Ed25519 identity
+- **0.6.3:** Mutual TLS on loopback
+- **0.6.5:** Resilient dashboard · 149 local tests
+- **0.6.6:** Cooperative continuity · pending qualification
+- **0.6.7:** Provenance and secure distribution
+- **0.7:** Selective reversible defense
+- **0.8:** Digital emergency
+- **0.9:** Governed autonomy
+- **1.0:** Validated universal specification
 
-## Project website
+Future stages depend on technical qualification. No certification or universal immunity promise.
 
-[UIM/SID — GitHub Pages (English)](https://eusourmr.github.io/uim-sid/en.html).
+## 00111111
 
-[Apache 2.0](LICENSE) license.
+00111111 is the ASCII question mark: decimal 63, hexadecimal 3F. Questioning before trusting is the essence of the project. Immunity is collective. Decisions are local. Authenticity is not truth. Remote evidence never authorizes automatic enforcement.
 
-Ricardo Rocha · 2026
-
-Experimental emergency protocol: [UIM Aegis](EMERGENCY.en.md). No real blocking.
-
-[Offline authenticated cooperation 0.6.0](COOPERATIVE.en.md) — experimental, no blocking.
-
-[Operational correlation 0.6.1](CORRELATION.en.md) — observation and review, no enforcement.
-
-[Ed25519 identity and trust 0.6.2](TRUST.en.md) — optional offline module.
-
-[Secure transport 0.6.3](TRANSPORT.en.md) — experimental mutual TLS, no enforcement.
-
-[Control center 0.6.4](CONTROL.en.md) — native interface and opt-in history.
-
-[Resilient Immunity 0.6.5](RESILIENCE.en.md).
-
-[Cooperative continuity 0.6.6](CONTINUITY.en.md).
+Ricardo Rocha · 2026 · Apache 2.0
