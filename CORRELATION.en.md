@@ -1,0 +1,10 @@
+# UIM/SID 0.6.1 — Cooperative Intelligence
+[Português (Brasil)](CORRELATION.md)
+
+Read-only operational correlation. Monotonic 120 s window, at most five local signal categories, last occurrence per category. Established TCP counts aggregated by PID without printing PID, IP or process names. PIDs may be reused and IPv4/IPv6 snapshots are not atomic; authentication events are not attributed to processes. Two consecutive out-of-range samples after warmup create temporary context, not attack classification. Coverage gaps remain explicit. Asset assumed critical, no enforcement.
+
+Standalone observer and Broker receiver feed the same correlator. Receiver can consult existing cooperative memory using explicit `--peer-db` and `--local-id` arguments. Local and cooperative reports remain unverified. Category overlap does not establish causal identity, independence or proof. All signals enter Aegis as unverified; observe or investigate only. Notifications are local reports consolidated on state changes and periodic Broker samples. No graphical dashboard, external delivery, automatic transport, network discovery or real isolation.
+
+Persistent local revocation: `py -3 -B core/cooperative.py revoke --local device-b --peer device-a --db PRIVATE_PATH`. Deletes active records for that label, rejects later authenticated imports under that label, at most 256 revocations. Does not cryptographically revoke keys outside this database or prevent alternatively provisioned identities. Protect database and pairing files; no automatic reinstatement. Deleted records may remain in free pages. Operational memory expires; no permanent incident history in this version.
+
+Qualification: 85 expected tests, integrated doctor; prior 0.6.0 log confirmed receiver shutdown, but final sensor summary was not supplied. Executable provenance, asymmetric signature, secure inter-device transport, protected least-privilege service, process identity, essential service inventory and combined benchmark remain pending.

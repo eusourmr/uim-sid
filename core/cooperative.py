@@ -97,6 +97,7 @@ class Memory:
             self.db.execute("PRAGMA max_page_count=512")
             self.db.execute("CREATE TABLE IF NOT EXISTS metadata (slot INTEGER PRIMARY KEY CHECK(slot=1), local TEXT NOT NULL, last_now INTEGER NOT NULL)")
             self.db.execute("CREATE TABLE IF NOT EXISTS evidence (sender TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, expires INTEGER NOT NULL, PRIMARY KEY(sender,id))")
+            self.db.execute("CREATE TABLE IF NOT EXISTS revoked (peer TEXT PRIMARY KEY NOT NULL)")
             self.db.execute("INSERT OR IGNORE INTO metadata VALUES(1,?,0)",(local,))
             if self.db.execute("SELECT local FROM metadata WHERE slot=1").fetchone()!=(local,):
                 raise ValueError("memory identity mismatch / identidade divergente")
@@ -123,6 +124,8 @@ class Memory:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             self._advance(now)
+            if self.db.execute("SELECT 1 FROM revoked WHERE peer=?",(p["sender"],)).fetchone():
+                return "revoked"
             if self.db.execute("SELECT 1 FROM evidence WHERE sender=? AND id=?",(p["sender"],p["id"])).fetchone():
                 return "duplicate"
             if self.db.execute("SELECT count(*) FROM evidence").fetchone()[0]>=self.limit:
@@ -130,13 +133,26 @@ class Memory:
             self.db.execute("INSERT INTO evidence VALUES(?,?,?,?)",(p["sender"],p["id"],p["kind"],p["expires"]))
         return "accepted"
 
+    def revoke(self,peer):
+        """Local persistent deny list; no remote command / Lista local persistente."""
+        if not valid_id(peer) or peer==self.local:
+            raise ValueError("invalid peer / par invalido")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if not self.db.execute("SELECT 1 FROM revoked WHERE peer=?",(peer,)).fetchone():
+                if self.db.execute("SELECT count(*) FROM revoked").fetchone()[0]>=MAX_RECORDS:
+                    raise ValueError("revocation capacity / capacidade de revogacao")
+                self.db.execute("INSERT INTO revoked VALUES(?)",(peer,))
+            self.db.execute("DELETE FROM evidence WHERE sender=?",(peer,))
+
     def status(self,now=None):
         now=int(time.time()) if now is None else now
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             self._advance(now)
             rows=self.db.execute("SELECT kind,count(*),count(DISTINCT sender) FROM evidence GROUP BY kind ORDER BY kind").fetchall()
-        return {"schema":"uim.cooperative.status.v1","active_reports":sum(row[1] for row in rows),"categories":[{"kind":k,"reports":n,"distinct_peer_labels":s} for k,n,s in rows],"proposal":"review_locally" if rows else "observe","independent_corroboration_verified":False,"action":"none","applied":False,"notification":"local_report_only"}
+            revoked=self.db.execute("SELECT count(*) FROM revoked").fetchone()[0]
+        return {"schema":"uim.cooperative.status.v1","active_reports":sum(row[1] for row in rows),"revoked_peers":revoked,"categories":[{"kind":k,"reports":n,"distinct_peer_labels":s} for k,n,s in rows],"proposal":"review_locally" if rows else "observe","independent_corroboration_verified":False,"action":"none","applied":False,"notification":"local_report_only"}
 
 def bounded_read(path):
     with Path(path).open("rb") as file:
@@ -181,6 +197,10 @@ def main():
     status=sub.add_parser("status")
     status.add_argument("--local",required=True)
     status.add_argument("--db",required=True)
+    revoke=sub.add_parser("revoke")
+    revoke.add_argument("--local",required=True)
+    revoke.add_argument("--peer",required=True)
+    revoke.add_argument("--db",required=True)
     args=p.parse_args()
     try:
         if args.role=="demo":
@@ -201,9 +221,11 @@ def main():
             cfg=config(bounded_read(args.pair)) if args.role=="import" else None
             store=Memory(args.db,cfg["local"] if cfg else args.local)
             try:
+                if args.role=="revoke":
+                    store.revoke(args.peer)
                 result=store.admit(cfg,bounded_read(args.input)) if cfg else None
                 print(json.dumps({"admission":result,"status":store.status()}))
-                if result=="capacity_rejected":
+                if result in ("capacity_rejected","revoked"):
                     return 2
             finally:
                 store.close()

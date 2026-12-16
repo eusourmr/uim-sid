@@ -16,6 +16,10 @@ import uim
 import observer
 import session_pair as pairing
 import windows_native as native
+import correlation
+import cooperative
+import sqlite3
+from pathlib import Path
 
 HOST="127.0.0.1"
 PORT=48157
@@ -141,7 +145,21 @@ def read_control(sock,key,sequence,allowed):
 def report(code,en,pt,**fields):
     observer.emit(observer.output(code,en,pt,**fields),True)
 
-def receive(port,duration=120):
+def peer_context(path,local_id):
+    if path is None:
+        return None
+    try:
+        if not Path(path).is_file():
+            raise ValueError("memory missing / memoria ausente")
+        memory=cooperative.Memory(path,local_id)
+        try:
+            return memory.status()
+        finally:
+            memory.close()
+    except (ValueError,OSError,sqlite3.Error):
+        return {"schema":"uim.cooperative.unavailable.v1"}
+
+def receive(port,duration=120,peer_db=None,local_id=None):
     if native.elevated():
         raise ValueError("Use ordinary terminal / Use terminal comum")
     check=observer.integrity()
@@ -175,6 +193,8 @@ def receive(port,duration=120):
             close_reason="interrupted"
             local=native.Sensor(native.EventLog(),channels=("System",))
             baseline=observer.Baseline()
+            correlator=correlation.Correlator()
+            last_state=None
             try:
                 while True:
                     batch=recv_batch(conn,key,sequence)
@@ -186,21 +206,28 @@ def receive(port,duration=120):
                         if kind=="sensor.heartbeat":
                             continue
                         decision=uim.simulate(core.evaluate(event))
+                        correlator.decision(decision)
                         decision["transport"]="session_hmac"
                         observer.emit(decision,True)
                     for event in local.poll():
                         if event.get("type")=="sensor.status":
                             system_status=event["status"]
-                        observer.emit(uim.simulate(core.evaluate(event)),True)
+                        decision=uim.simulate(core.evaluate(event))
+                        correlator.decision(decision)
+                        observer.emit(decision,True)
                     sequence+=1
                     try:
-                        count=native.tcp_count()
+                        profile=native.tcp_profile()
+                        sample=baseline.observe(profile["established_tcp"])
+                        correlator.network(profile,sample)
                         if sequence==1 or sequence%6==0:
-                            report("network","Descriptive TCP sample.","Amostra TCP descritiva.",established_tcp=count,baseline=baseline.observe(count))
-                        else:
-                            baseline.observe(count)
+                            report("network","Descriptive TCP sample.","Amostra TCP descritiva.",**profile,baseline=sample)
                     except (OSError,ValueError):
+                        correlator.network(None,{})
                         report("network_unavailable","TCP unavailable.","TCP indisponivel.")
+                    last_state=correlator.snapshot(peer_context(peer_db,local_id))
+                    if last_state["state_changed"] or sequence%6==0:
+                        report("correlation","Local review only; no intervention.","Somente revisao local; sem intervencao.",state=last_state)
                     try:
                         peak=max(peak,native.working_set())
                     except OSError:
@@ -217,7 +244,7 @@ def receive(port,duration=120):
             finally:
                 elapsed=time.monotonic()-started
                 cpu=time.process_time()-cpu_start
-                report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,last_system_status=system_status,close_confirmed=close_confirmed,close_reason=close_reason,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
+                report("broker_summary","Session ended; no ongoing coverage.","Sessao encerrada; sem cobertura continua.",batches=sequence,last_security_status=coverage,last_system_status=system_status,close_confirmed=close_confirmed,close_reason=close_reason,last_correlation=last_state,elapsed_seconds=round(elapsed,3),receiver_peak_working_set_bytes=peak or None,receiver_cpu_seconds=round(cpu,6),average_one_core_cpu_percent=round(100*cpu/elapsed,2) if elapsed>=5 else None)
             return 0 if coverage in ("ready","recovered") and system_status in ("ready","recovered") and sequence and close_confirmed else 2
 
 def send(port,interval,once):
@@ -273,12 +300,16 @@ def main():
     p.add_argument("--interval",type=int,choices=range(2,11),default=5)
     p.add_argument("--once",action="store_true")
     p.add_argument("--duration",type=int,default=120,choices=range(10,3601),metavar="10..3600")
+    p.add_argument("--peer-db",help="Existing private cooperative memory / Memoria cooperativa privada existente")
+    p.add_argument("--local-id",help="Local peer label / Rotulo local do par")
     a=p.parse_args()
+    if (a.peer_db is None)!=(a.local_id is None) or (a.peer_db is not None and (a.role!="receive" or not cooperative.valid_id(a.local_id))):
+        p.error("peer-db and local-id require receive / peer-db e local-id exigem receive")
     if os.name!="nt" or not 1024<=a.port<=65535:
         p.error("Windows and valid local port required / Windows e porta local valida exigidos")
     try:
         if a.role=="receive":
-            return receive(a.port,a.duration)
+            return receive(a.port,a.duration,a.peer_db,a.local_id)
         return send(a.port,a.interval,a.once)
     except KeyboardInterrupt:
         report("broker_stopped","Session stopped; coverage ended.","Sessao encerrada; cobertura finalizada.")

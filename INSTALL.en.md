@@ -1,4 +1,4 @@
-# UIM/SID 0.6.0 — Operational Hardening
+# UIM/SID 0.6.1 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.6.0 and 67 synthetic tests. Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.6.1 and 85 synthetic tests. Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -42,4 +42,8 @@ See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is impleme
 
 ## 5. Offline cooperation
 
-Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.0. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.6.1. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+
+## 6. Operational correlation
+
+Doctor includes `[correlation_lab]`. Broker and observer emit `[correlation]` on state changes; Broker also every six batches. PID network data are aggregated and discarded, without executable identity. To include existing cooperative memory, receiver only, use `--peer-db PRIVATE_PATH --local-id LABEL`. File must exist. Category overlap does not establish common origin or causality. Aegis remains review-only, no enforcement. See [CORRELATION.en.md](CORRELATION.en.md).

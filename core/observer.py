@@ -1,4 +1,4 @@
-"""UIM/SID 0.6.0 local observer / observador local."""
+"""UIM/SID 0.6.1 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
@@ -10,9 +10,10 @@ import subprocess
 import time
 import uim
 import windows_native as native
+import correlation
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")
@@ -105,6 +106,7 @@ def main():
     except (OSError,ValueError,RecursionError):
         p.error("Initialization failed / Falha de inicializacao")
     baseline=Baseline()
+    correlator=correlation.Correlator()
     started=time.monotonic()
     initial_cpu=time.process_time()
     samples=0
@@ -113,13 +115,20 @@ def main():
         while True:
             for item in sensor.poll():
                 result=uim.simulate(core.evaluate(item))
+                correlator.decision(result)
                 if result["code"]!="observe" or result.get("capacity_eviction"):
                     report(result)
             try:
-                count=native.tcp_count()
-                report(output("network","TCP snapshot; not proof of intrusion.","Amostra TCP; nao comprova invasao.",established_tcp=count,baseline=baseline.observe(count)))
+                profile=native.tcp_profile()
+                sample=baseline.observe(profile["established_tcp"])
+                correlator.network(profile,sample)
+                report(output("network","TCP snapshot; not proof of intrusion.","Amostra TCP; nao comprova invasao.",**profile,baseline=sample))
             except (OSError,ValueError):
+                correlator.network(None,{})
                 report(output("network_unavailable","Network snapshot unavailable.","Amostra de rede indisponivel."))
+            state=correlator.snapshot()
+            if state["state_changed"]:
+                report(output("correlation","Local review only; no intervention.","Somente revisao local; sem intervencao.",state=state))
             try:
                 ws=native.working_set()
             except OSError:

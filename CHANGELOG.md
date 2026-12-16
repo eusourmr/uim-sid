@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.1 — Cooperative Intelligence / Inteligência cooperativa
+
+English: shared local correlation engine, transient aggregate TCP owner profile, optional cooperative memory input, review-only Aegis integration, state-change reports, persistent local peer-label revocation, 18 new tests (85 expected). No real blocking, automatic transport, asymmetric identity, graphical dashboard or permanent incident history.
+
+Português: correlacionador local compartilhado, perfil TCP agregado por processo transitório, entrada opcional da memória cooperativa, Aegis somente revisão, relatórios de mudança de estado, revogação local persistente de rótulos de pares, 18 novos testes (85 esperados). Sem bloqueios reais, transporte automático, identidade assimétrica, painel gráfico ou histórico permanente de incidentes.
+
 ## 0.6.0 — Cooperative Immunity / Imunidade cooperativa
 
 English: pairwise HMAC evidence envelopes, manual operator-reported offline exchange, bounded persistent SQLite memory, expiry/replay/capacity handling, conservative local summary, authenticated batch acknowledgements and coordinated broker stop, doctor cooperation demo. Twenty added tests (67 total expected). No live inter-device transport, asymmetric identity, automatic incident correlation, external notification or enforcement.

@@ -155,12 +155,12 @@ def elevated():
     fn.argtypes, fn.restype = [], W.BOOL
     return bool(fn())
 
-def tcp_count():
-    """Counts only established IPv4/IPv6 sockets / Conta somente TCP estabelecido."""
+def tcp_profile():
+    """Aggregate established sockets by PID, discard identifiers / Agrega TCP por PID, descarta identificadores."""
     fn = C.WinDLL("iphlpapi").GetExtendedTcpTable
     fn.argtypes = [C.c_void_p, C.POINTER(W.DWORD), W.BOOL, W.ULONG, C.c_int, W.ULONG]
     fn.restype = W.DWORD
-    result = {}
+    owners = {}
     for family, stride, offset in ((2,24,0),(23,56,48)):
         size = W.DWORD()
         rc = fn(None,C.byref(size),False,family,5,0)
@@ -179,11 +179,18 @@ def tcp_count():
             count = int.from_bytes(raw[:4],"little")
             if 4+count*stride > min(len(raw),size.value):
                 raise ValueError("invalid TCP table / tabela TCP invalida")
-            result[str(family)] = sum(int.from_bytes(raw[4+i*stride+offset:8+i*stride+offset],"little")==5 for i in range(count))
+            for i in range(count):
+                row=4+i*stride
+                if int.from_bytes(raw[row+offset:row+offset+4],"little")==5:
+                    pid=int.from_bytes(raw[row+stride-4:row+stride],"little")
+                    owners[pid]=owners.get(pid,0)+1
             break
         else:
             raise OSError("TCP table changed / tabela TCP alterada")
-    return result["2"]+result["23"]
+    return {"established_tcp":sum(owners.values()),"process_count":len(owners),"largest_process_connections":max(owners.values(),default=0)}
+
+def tcp_count():
+    return tcp_profile()["established_tcp"]
 
 def working_set():
     class Counters(C.Structure):
