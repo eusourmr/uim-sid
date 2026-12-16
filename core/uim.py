@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UIM/SID 0.3.0: observation only / somente observação."""
+"""UIM/SID 0.4.0: observation only / somente observação."""
 import argparse
 import collections
 import hashlib
@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MAX_LINE = 16384
 MAX_SOURCES = 1024
 WINDOW = 60
@@ -91,7 +91,9 @@ class Core:
                 status = event.get("status")
                 if channel not in ("Security", "System") or status not in ("ready", "unavailable", "gap", "recovered"):
                     return self.result("uncertain")
-                return self.result("coverage", channel=channel, status=status, evidence="input_reported")
+                error = event.get("error_code")
+                return self.result("coverage", channel=channel, status=status, evidence="input_reported",
+                                   error_code=error if type(error) is int and 0 <= error <= 4294967295 else None)
             if kind == "sensor.heartbeat":
                 return self.result("health", evidence="input_reported")
             if kind == "auth.failure" and event.get("source") in (None, "", "-"):
