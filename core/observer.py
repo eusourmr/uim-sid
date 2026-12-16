@@ -1,4 +1,4 @@
-"""UIM/SID 0.6.1 local observer / observador local."""
+"""UIM/SID 0.6.2 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
@@ -13,7 +13,7 @@ import windows_native as native
 import correlation
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py")
+FILES = ("core/uim.py","core/windows_native.py","core/observer.py","policy/default.json","windows/sensor.ps1","windows/diagnose.ps1","windows/start.cmd","core/broker.py","core/shield_lab.py","core/session_pair.py","core/emergency.py","core/doctor.py","core/cooperative.py","core/correlation.py","core/trust.py","requirements-trust.txt")
 
 def git(*args):
     env = dict(os.environ,GIT_TERMINAL_PROMPT="0")

@@ -9,11 +9,13 @@ import session_pair as p
 import emergency
 import cooperative
 import correlation
+import trust
 import shield_lab
 
 def main():
     cli=argparse.ArgumentParser(description="UIM doctor / Diagnostico UIM")
     cli.add_argument("--self-test",action="store_true")
+    cli.add_argument("--require-trust",action="store_true",help="Require optional crypto / Exigir criptografia opcional")
     a=cli.parse_args()
     def report(code,en,pt,**fields):
         o.emit(o.output(code,en,pt,**fields),True)
@@ -43,11 +45,17 @@ def main():
     report("emergency_lab","Coverage gap is not proof of attack.","Lacuna nao comprova ataque.",result=emergency.evaluate([],coverage=False))
     report("cooperative_lab","Offline authenticated evidence demo; no enforcement.","Demonstracao de evidencia autenticada offline; sem intervencao.",result=cooperative.demo())
     report("correlation_lab","Local and peer overlap is not independent proof.","Coincidencia local e remota nao comprova independencia.",result=correlation.demo())
+    if trust.AVAILABLE:
+        report("trust_lab","Signed evidence and explicit trust; synthetic only.","Evidencia assinada e confianca explicita; somente sintetico.",result=trust.demo())
+    else:
+        report("trust_unavailable","Optional crypto absent; signed tests skipped.","Criptografia opcional ausente; testes assinados ignorados.")
+        if a.require_trust:
+            return 2
     if a.self_test:
         suite=unittest.defaultTestLoader.discover(str(o.ROOT/"core"))
         result=unittest.TextTestRunner(verbosity=1).run(suite)
-        report("self_test","Synthetic test results.","Resultados de testes sinteticos.",tests=result.testsRun,passed=result.wasSuccessful())
-        return 0 if result.wasSuccessful() else 2
+        report("self_test","Synthetic test results.","Resultados de testes sinteticos.",tests=result.testsRun,skipped=len(result.skipped),passed_without_skips=result.wasSuccessful() and not result.skipped,passed=result.wasSuccessful())
+        return 0 if result.wasSuccessful() and (not a.require_trust or not result.skipped) else 2
     return 0
 if __name__=="__main__":
     sys.exit(main())

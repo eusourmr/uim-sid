@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.6.2 — Trusted Immunity / Imunidade confiável
+
+English: optional Ed25519 via cryptography, encrypted private keys, independently pinned public fingerprints, signed v2 reports, separate bounded trust store, persistent revocation, 19 new tests (104 expected; skipped explicitly without dependency). No automatic transport, signed release, live signed correlation or enforcement.
+
+Português: Ed25519 opcional via cryptography, chaves privadas criptografadas, impressões digitais públicas confirmadas independentemente, relatos v2 assinados, registro de confiança separado e limitado, revogação persistente, 19 novos testes (104 esperados; ignorados explicitamente sem dependência). Sem transporte automático, release assinada, correlação assinada ao vivo ou intervenção.
+
 ## 0.6.1 — Cooperative Intelligence / Inteligência cooperativa
 
 English: shared local correlation engine, transient aggregate TCP owner profile, optional cooperative memory input, review-only Aegis integration, state-change reports, persistent local peer-label revocation, 18 new tests (85 expected). No real blocking, automatic transport, asymmetric identity, graphical dashboard or permanent incident history.

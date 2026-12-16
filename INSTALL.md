@@ -1,4 +1,4 @@
-# UIM/SID 0.6.1 — Consolidação operacional
+# UIM/SID 0.6.2 — Consolidação operacional
 
 [English](INSTALL.en.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.6.1 e 85 testes sintéticos. Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.6.2 e 104 testes (19 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -42,8 +42,12 @@ Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementa
 
 ## 5. Cooperação offline
 
-Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.6.1. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
+Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.6.2. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
 
 ## 6. Correlação operacional
 
 Doctor inclui `[correlation_lab]`. Broker e observador exibem `[correlation]` ao mudar o estado; Broker também a cada seis lotes. Dados de rede por PID são agregados e descartados, sem identidade de executável. Para incorporar memória cooperativa já existente, exclusivamente no receptor, use `--peer-db CAMINHO_PRIVADO --local-id ROTULO`. O arquivo deve existir. A sobreposição de categorias não prova a mesma origem ou causalidade. Aegis sempre permanece em revisão, sem intervenção. Veja [CORRELATION.md](CORRELATION.md).
+
+## 7. Identidade assimétrica opcional
+
+Veja [TRUST.md](TRUST.md). Para homologação completa instale explicitamente `requirements-trust.txt` e execute `py -3 -B core/doctor.py --self-test --require-trust`. Sem dependência, o núcleo continua operacional e os testes assinados são ignorados, nunca considerados aprovados.
