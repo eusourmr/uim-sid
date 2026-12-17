@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 2026-12-17 — Strategic direction / Reposicionamento estratégico (documentation only / somente documentação)
+
+Universal immunity: preventive control points, governed adaptation, twelve planned responsibilities and eight integration profiles. Expanded bilingual roadmap, website, manifesto, proposal and threat model. No runtime version bump or new qualified capability. / Imunidade universal: pontos de controle preventivos, adaptação governada, doze responsabilidades e oito perfis planejados. Roadmap, site, manifesto, proposta e modelo de ameaças bilíngues ampliados. Sem incremento da versão executável ou nova capacidade homologada.
+
+0.7.7 candidate / candidata (commit 4eec8df7266d0cdc9e723fed05b7d895e8e5623b7e823fe6aaa4116514485c5c): 228 Python Windows, 98 Rust Windows, 94 Rust WSL 2 passed locally; physical pilot and human usability pending / aprovados localmente; piloto físico e usabilidade humana pendentes. 0.7.6 remains main runtime / permanece versão executável na main.
+
 ## 0.7.6 — Interoperability / Interoperabilidade
 
 English: bounded aggregate evidence with independent change counter, Python Event Log/journal bridge to Rust, restricted offline Wazuh/CrowdSec alert imports, unsigned canonical ODP serialization. 98/94 Rust tests and 219 Python expected; 60 existing vectors retained. 0.7.5 locally qualified Windows/WSL 2. No native Rust event collection, GUI or independent recovery yet.

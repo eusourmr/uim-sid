@@ -15,3 +15,17 @@ Ativos: autoridade local, disponibilidade, privacidade, integridade, auditoria e
 | Indisponibilidade crítica | Alvos essenciais/externos recusados. | Mapear dependências reais, reversão e piloto isolado. |
 
 Sem intervenção de produção, listener ODP público, retaliação ou comandos externos. Autenticidade, qualidade de evidência, autoridade e recuperação são propriedades independentes. Avanço condicionado a resultados medidos e revisão independente.
+
+## Ampliação de fronteiras — 17/12/2026 (planejada)
+
+| Ameaça adicional | Gate obrigatório antes de ativar o perfil |
+|---|---|
+| Perfil Genome contaminado | Identidade declarada separada da observação; validação, trilha e reversão. |
+| Atualização Vaccine maliciosa, antiga ou congelada | Assinaturas e chaves separadas, expiração, versionamento, verificação independente, quarentena. |
+| Aprendizagem contaminada | Sombra, corpus separado, limites, avaliação adversarial e promoção local explícita. |
+| Mediação Web/SDK burlada ou divergente | Autorização de negócio preservada, cobertura dos pontos críticos, testes de concorrência e consistência; negar ou degradar conforme política do recurso. |
+| Autoimunidade e indisponibilidade | Orçamento, dependências essenciais, limites de latência, reversão e sondas independentes. |
+| Federação e isolamento entre tenants | Escopo por identidade/domínio, ausência de confiança transitiva automática, revogação e quotas. |
+| Agente de IA com autoridade excessiva | Ferramentas e recursos explicitamente autorizados, escopo, orçamento, revisão e auditoria. |
+
+Nenhuma dessas frentes é declarada implementada. [Roadmap vigente](ROADMAP.md).

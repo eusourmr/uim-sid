@@ -21,5 +21,17 @@
     "cyan": "#00b2cc",
     "white": "#ffffff",
     "accessible_cyan_text": "#00758a"
+  },
+  "legacy_shield_status": "historical_only_not_primary_brand",
+  "brand_policy": {
+    "primary_asset": "assets/logo.webp",
+    "redesign": false,
+    "substitute_generic_shield": false
+  },
+  "strategy": {
+    "en": "Preventive, adaptive, cooperative digital immunity architecture",
+    "pt_BR": "Arquitetura preventiva, adaptativa e cooperativa de imunidade digital",
+    "date": "2026-12-17",
+    "status": "research_direction_not_qualified_capability"
   }
 }

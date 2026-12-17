@@ -50,4 +50,12 @@ Referências de arquitetura, não certificações nem prova de novidade.
 ## 10. Participação
 Contribuições, críticas, modelos de ameaças e resultados reproduzíveis podem ser propostos em https://github.com/eusourmr/uim-sid/issues. Não publicar credenciais, dados pessoais nem evidências sensíveis.
 
-**Status:** proposta pública; sem binário operacional ou eficácia demonstrada.
+**Status histórico (0.1.0):** proposta inicial, anterior aos protótipos. Consulte o roadmap e o histórico para evidências posteriores.
+
+## 11. Revisão estratégica — 17/12/2026
+
+A hipótese passa a abranger uma camada preventiva, adaptativa, cooperativa e frugal. O núcleo determinístico Rust é o destino operacional; Python permanece referência e agente até paridade. Os contratos DEE (evidência), DAL (autorização limitada) e DRR (recuperação verificada) unem as responsabilidades, sem transferir autoridade para fontes externas. Os nomes Sentinel, Genome, Anticipation, Memory, Aegis, Shield, Homeostasis, Recovery, Synapse, Vaccine, Integrity e Mirage designam funções planejadas e não doze processos obrigatórios.
+
+Perfis Native, Server, Web, SDK, Cloud, Gateway, Embedded e Agent serão qualificados separadamente. Primeiro protótipo Web em aplicação própria de laboratório, modo sombra e pontos de autorização explícitos; não substituir a autorização de negócio. Hospedagem compartilhada não pressupõe processo permanente, acesso root/SSH ou cobertura integral. Atualizações de conhecimento são dados, não código arbitrário, e dependem de validação de procedência, expiração, quarentena e proteção contra rollback. A aprendizagem nunca redefine permissões sem validação local.
+
+O roadmap atual substitui a sequência histórica da seção 8. Código licenciado sob Apache 2.0; sem eficácia produtiva demonstrada ou garantia de imunidade. [Roadmap vigente](ROADMAP.md) · [Posicionamento](POSITIONING.md).

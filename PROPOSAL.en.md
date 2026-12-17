@@ -50,4 +50,12 @@ Architectural references, not certifications or proof of novelty.
 ## 10. Participation
 Contributions, critiques, threat models and reproducible results can be proposed at https://github.com/eusourmr/uim-sid/issues. Do not publish credentials, personal data or sensitive evidence.
 
-**Status:** public proposal; no operational binary or demonstrated effectiveness.
+**Historical status (0.1.0):** initial proposal predating prototypes. See roadmap and changelog for subsequent evidence.
+
+## 11. Strategic revision — 2026-12-17
+
+The hypothesis now includes a preventive, adaptive, cooperative and frugal layer. Deterministic Rust is the operational target; Python remains reference and agent until parity. DEE (evidence), DAL (bounded authorization) and DRR (verified recovery) connect responsibilities without transferring authority to external sources. Sentinel, Genome, Anticipation, Memory, Aegis, Shield, Homeostasis, Recovery, Synapse, Vaccine, Integrity and Mirage are planned responsibilities, not twelve mandatory processes.
+
+Native, Server, Web, SDK, Cloud, Gateway, Embedded and Agent profiles will be qualified separately. First Web prototype in an owned lab application, shadow mode and explicit authorization points; do not replace business authorization. Shared hosting implies neither a persistent process, root/SSH access nor full coverage. Knowledge updates are data, not arbitrary code, and require provenance validation, expiry, quarantine and rollback protection. Learning never redefines permissions without local validation.
+
+The current roadmap supersedes the historical sequence in section 8. Code licensed Apache 2.0; no demonstrated production efficacy or immunity guarantee. [Current roadmap](ROADMAP.en.md) · [Positioning](POSITIONING.en.md).

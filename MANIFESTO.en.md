@@ -7,7 +7,7 @@
 
 Digital security should not be a privilege reserved for recent devices, large organizations or systems with abundant computing resources. We propose a fundamental unit of defense that complements existing controls across platforms while respecting their technical limitations.
 
-The shield represents protection. The byte 00111111 represents the ASCII question mark. Verify before trusting.
+The official mark, two interlocked zeros and six connected ones, represents cooperation and byte 00111111, the ASCII question mark. Verify before trusting. The earlier shield is historical only.
 
 ## Commitments
 
@@ -24,6 +24,19 @@ The shield represents protection. The byte 00111111 represents the ASCII questio
 
 We do not promise invulnerability. Our mission is to reduce opportunities for intrusion, limit damage and support recovery. The module does not replace updates, authentication, segmentation or backups.
 
-**Status:** founding manifesto, not a security product release. Final licensing remains to be determined.
+**Status:** founding manifesto expanded on 2026-12-17; experimental Apache 2.0 project, not a qualified protection product.
 
 Ricardo Rocha · UIM/SID
+
+## Founding extension — 2026-12-17
+
+We do not intend to build merely another detection tool. We propose investigating an embeddable immunity layer for computers, servers, websites, applications, networks, devices and digital agents. Universality means verifiable contracts and profiles, never assumed coverage.
+
+11. Anticipate exposure and evaluate operations before their effects where an authorized control point exists.
+12. Govern learning: declared, observed and validated identity are not equivalent; no learning automatically changes authority.
+13. Update knowledge authentically, within bounds and reversibly, without mandatory network dependence.
+14. Preserve legitimate operation; treat wrongful blocking as a security failure.
+15. Verify recovery independently of the command issued; distinguish failure and uncertainty.
+16. Purpose guides implementation: revise architecture when evidence requires, without erasing history, limitations or results.
+
+[Roadmap and proof criteria](ROADMAP.en.md). No claim of proven novelty or invulnerability.
