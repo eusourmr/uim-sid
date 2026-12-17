@@ -108,10 +108,14 @@ def envelope(raw,local,now):
 
 class Store:
     """Separate trust database; legacy HMAC cannot downgrade it."""
-    def __init__(self,path,local):
+    def __init__(self,path,local,peer_limit=LIMIT,report_limit=LIMIT):
         require()
         if not isinstance(local,str) or not FP.fullmatch(local):
             raise ValueError("invalid local identity / identidade local invalida")
+        if type(peer_limit) is not int or type(report_limit) is not int or not 1<=peer_limit<=LIMIT or not 1<=report_limit<=LIMIT:
+            raise ValueError("invalid trust limits")
+        self.peer_limit=peer_limit
+        self.report_limit=report_limit
         self.local=local
         self.db=sqlite3.connect(str(path),timeout=3)
         try:
@@ -152,7 +156,7 @@ class Store:
                 if row!=(public,0):
                     raise ValueError("revoked or inconsistent peer / par revogado ou inconsistente")
                 return "already_trusted"
-            if self.db.execute("SELECT count(*) FROM signed_peers").fetchone()[0]>=LIMIT:
+            if self.db.execute("SELECT count(*) FROM signed_peers").fetchone()[0]>=self.peer_limit:
                 raise ValueError("trust capacity / capacidade de confianca")
             self.db.execute("INSERT INTO signed_peers VALUES(?,?,0)",(fp,public))
         return "trusted"
@@ -187,7 +191,8 @@ class Store:
                 raise ValueError("invalid signature / assinatura invalida") from exc
             if self.db.execute("SELECT 1 FROM signed_reports WHERE sender=? AND id=?",(p["sender"],p["id"])).fetchone():
                 return "duplicate"
-            if self.db.execute("SELECT count(*) FROM signed_reports").fetchone()[0]>=LIMIT:
+            if (self.db.execute("SELECT count(*) FROM signed_reports").fetchone()[0]>=LIMIT or
+                    self.db.execute("SELECT count(*) FROM signed_reports WHERE sender=?",(p["sender"],)).fetchone()[0]>=self.report_limit):
                 return "capacity_rejected"
             self.db.execute("INSERT INTO signed_reports VALUES(?,?,?,?)",(p["sender"],p["id"],p["kind"],p["expires"]))
         return "accepted"
