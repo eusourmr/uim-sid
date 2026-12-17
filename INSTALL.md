@@ -1,4 +1,4 @@
-# UIM/SID 0.7.3 — Consolidação operacional
+# UIM/SID 0.7.4 — Consolidação operacional
 
 [English](INSTALL.en.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.7.3 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.7.4 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -42,7 +42,7 @@ Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementa
 
 ## 5. Cooperação offline
 
-Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.3. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
+Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.4. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
 
 ## 6. Correlação operacional
 
@@ -75,3 +75,5 @@ Console nativo: recompile com `cargo build --release --locked --offline --manife
 [Especificação de laboratório ODP](PROTOCOL.md): opção 3 do console ou `--protocol-conformance`; recompile o executável primeiro.
 
 [Métricas nativas e WSL 2](PORTABILITY.md). Doctor nativo: `cargo run --locked --offline --manifest-path rust/Cargo.toml -- --doctor`.
+
+[Comportamento e confiança](BEHAVIOR.md): `--behavior-conformance`, `--baseline 30`; recompile após atualizar.

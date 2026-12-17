@@ -54,3 +54,6 @@ Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat mod
 
 ## 0.7.3 delivery status
 0.7.2 locally qualified on Windows: 205 Python, 24 Rust, 40 vectors, console operational. Read-only native metrics published; WSL 2 first Linux qualification environment, physical and cross-platform qualification still pending. [Portability](PORTABILITY.en.md).
+
+## 0.7.4 delivery status
+0.7.3 Linux WSL 2 x64 passed 38 tests; native Windows sensor still pending. Behavior and cooperative occupancy limits published in Rust; real network baseline on Linux; event source adapters, authenticated admission and rate limits remain pending. [Behavior](BEHAVIOR.en.md), [competitive proof gates](POSITIONING.en.md). Carry these security gates through OpenWrt and pilot; do not treat stage labels as qualification.

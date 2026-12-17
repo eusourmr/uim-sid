@@ -1,0 +1,18 @@
+# domain	case	expected
+behavior	quiet	0
+behavior	persistent	1
+behavior	distributed	2
+behavior	burst	4
+behavior	correlated	9
+behavior	saturated	16
+behavior	gap	32
+behavior	clock	32
+behavior	expired	0
+peer	accepted	review_only
+peer	unknown	unknown_peer
+peer	duplicate	duplicate
+peer	revoked	revoked
+peer	peer_limit	peer_limit
+peer	global_limit	global_limit
+peer	expired	invalid
+peer	clock	clock_fault

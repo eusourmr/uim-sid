@@ -4,6 +4,8 @@
 //! Eligibility for local review is not authorization or enforcement.
 
 pub mod protocol;
+pub mod behavior;
+pub mod peer_limits;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const MAX_TTL: u16 = 30;

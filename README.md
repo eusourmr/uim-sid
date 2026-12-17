@@ -10,13 +10,13 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.7.3 — Native Portability** | **205 testes Python e 24 Rust aprovados na 0.7.2**
+**0.7.4 — Behavior & Trust** | **205 testes Python e 24 Rust aprovados na 0.7.2**
 
 </div>
 
 Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
 
-> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: métricas nativas, 38 testes Rust previstos; homologação pendente. Rust inicia a migração do núcleo, não substitui o agente Python.
+> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: 38 Rust aprovados em Linux WSL 2. 0.7.4: 65 Rust previstos, 57 vetores; homologação pendente. Rust inicia a migração do núcleo, não substitui o agente Python.
 
 ## Arquitetura
 
@@ -68,6 +68,8 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - [Especificação ODP](PROTOCOL.md)
 - [Modelo de ameaças](THREAT-MODEL.md)
 - [Portabilidade nativa e WSL 2](PORTABILITY.md)
+- [Comportamento e confiança](BEHAVIOR.md)
+- [Posicionamento estratégico](POSITIONING.md)
 - [Roadmap estratégico](ROADMAP.md)
 - [Histórico de versões](CHANGELOG.md)
 - [Política de idiomas](LANGUAGES.md)
@@ -85,8 +87,8 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - **0.7.0:** Defesa seletiva de aplicação em laboratório loopback · testes locais aprovados
 - **0.7.1:** Fundamentos de governança nativa Rust · testes locais aprovados
 - **0.7.2:** Open Defensive Protocol · perfil de laboratório homologado localmente
-- **0.7.3:** Native Portability · métricas somente leitura, homologação WSL 2 pendente
-- **0.7.4:** Behavior & Trust
+- **0.7.3:** Native Portability · métricas Linux WSL 2 homologadas; Windows a validar
+- **0.7.4:** Behavior & Trust · comportamento e limites de pares, a validar
 - **0.7.5:** Edge Immunity
 - **0.7.6:** Interoperability
 - **0.7.7:** Cooperative Pilot

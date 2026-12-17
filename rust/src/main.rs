@@ -1,5 +1,6 @@
 #![deny(unsafe_code)]
 mod sensor;
+mod behavior_cli;
 use uim_core::{evaluate, Origin, Request, Target, VERSION};
 
 const VECTORS: &str = include_str!("../../conformance/governance.tsv");
@@ -64,7 +65,7 @@ fn show_protocol()->Result<(), &'static str>{
 }
 
 fn status() -> String {
-    format!("UIM / SID {VERSION}\nNative Portability / Portabilidade nativa\nRust governance + DAL/DEE/DRR (lab) + read-only metrics\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
+    format!("UIM / SID {VERSION}\nBehavior & Trust / Comportamento e confianca\nRust governance + ODP lab + read-only behavior\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
 }
 fn show_vectors() -> Result<(), &'static str> {
     let rows = conformance()?;
@@ -80,7 +81,7 @@ fn console() -> Result<(), &'static str> {
     }
     // Fixed local menu; no arbitrary commands or actions.
     loop {
-        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n4 - Native doctor / Diagnostico nativo\n5 - Observe 10 samples / Observar 10 amostras\n0 - Exit / Sair");
+        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n4 - Native doctor / Diagnostico nativo\n5 - Observe 10 samples / Observar 10 amostras\n6 - Behavior lab / Laboratorio comportamental\n7 - Network baseline 12 samples / Linha de base de rede\n0 - Exit / Sair");
         print!("> ");
         io::stdout().flush().map_err(|_| "console output / saida do console")?;
         let mut choice = String::new();
@@ -93,14 +94,20 @@ fn console() -> Result<(), &'static str> {
             "3" => show_protocol()?,
             "4" => native_doctor()?,
             "5" => sensor::observe(10)?,
+            "6" => show_behavior()?,
+            "7" => behavior_cli::live_baseline(12)?,
             "0" | "" => return Ok(()),
             _ => println!("Invalid option / Opcao invalida"),
         }
     }
 }
+fn show_behavior()->Result<(), &'static str>{
+    let rows=behavior_cli::vectors()?;for r in &rows{println!("{r}");}
+    println!("Behavior & Trust: {}/{}; review only / somente revisao",rows.len(),rows.len());Ok(())
+}
 fn native_doctor()->Result<(), &'static str>{
-    let g=conformance()?.len();let p=protocol_vectors()?.len();
-    println!("{{\"schema\":\"uim.native.doctor.v1\",\"governance_vectors\":{g},\"protocol_vectors\":{p},\"sample\":{}}}",sensor::sample().json(0));Ok(())
+    let g=conformance()?.len();let p=protocol_vectors()?.len();let b=behavior_cli::vectors()?.len();
+    println!("{{\"schema\":\"uim.native.doctor.v1\",\"governance_vectors\":{g},\"protocol_vectors\":{p},\"behavior_vectors\":{b},\"sample\":{}}}",sensor::sample().json(0));Ok(())
 }
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -109,9 +116,12 @@ fn main() {
         [a] if a == "--version" => { println!("{VERSION}"); Ok(()) },
         [a] if a == "--status" => { println!("{}", status()); Ok(()) },
         [a] if a == "--help" || a == "-h" => {
-            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --help]");
+            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --help]");
             Ok(())
         },
+        [a] if a == "--behavior-conformance" => behavior_cli::vectors().map(|rows|{for r in rows{println!("{r}");}}),
+        [a] if a == "--behavior-replay" => behavior_cli::stdin_replay(),
+        [a,n] if a == "--baseline" => behavior_cli::baseline_count(n).and_then(behavior_cli::live_baseline),
         [a] if a == "--doctor" => native_doctor(),
         [a] if a == "--sample" => { println!("{}",sensor::sample().json(0)); Ok(()) },
         [a,n] if a == "--observe" => sensor::count_arg(n).and_then(sensor::observe),
@@ -119,7 +129,7 @@ fn main() {
         [a] if a == "--conformance" => conformance().map(|rows| {
             for r in rows { println!("{r}"); }
         }),
-        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --help]"),
+        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --help]"),
     };
     if let Err(e) = result {
         eprintln!("{e}");

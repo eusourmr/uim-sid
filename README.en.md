@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.3 — Native Portability** | **205 Python and 24 Rust tests passed in 0.7.2**
+**0.7.4 — Behavior & Trust** | **205 Python and 24 Rust tests passed in 0.7.2**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: native metrics, 38 Rust tests expected; qualification pending. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust expected, 57 vectors; qualification pending. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
@@ -68,6 +68,8 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [ODP specification](PROTOCOL.en.md)
 - [Threat model](THREAT-MODEL.en.md)
 - [Native portability and WSL 2](PORTABILITY.en.md)
+- [Behavior & Trust](BEHAVIOR.en.md)
+- [Strategic positioning](POSITIONING.en.md)
 - [Strategic roadmap](ROADMAP.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
@@ -85,8 +87,8 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.7.0:** Selective application defense in loopback lab · local tests passed
 - **0.7.1:** Rust native governance foundations · local tests passed
 - **0.7.2:** Open Defensive Protocol · lab profile locally qualified
-- **0.7.3:** Native Portability · read-only metrics, WSL 2 qualification pending
-- **0.7.4:** Behavior & Trust
+- **0.7.3:** Native Portability · Linux WSL 2 metrics qualified; Windows pending
+- **0.7.4:** Behavior & Trust · bounded behavior and peer limits, pending qualification
 - **0.7.5:** Edge Immunity
 - **0.7.6:** Interoperability
 - **0.7.7:** Cooperative Pilot

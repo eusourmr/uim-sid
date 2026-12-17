@@ -26,6 +26,8 @@ jobs:
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --protocol-conformance
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --doctor
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --observe 2
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --behavior-conformance
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --baseline 2
   cross-check:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -29,3 +29,6 @@ Recompile após atualizar e execute `./rust/target/release/uim-native.exe` ou `w
 
 ## 0.7.3 — Native Portability
 38 testes Rust previstos; 0.7.2 aprovada em 24 Rust, 205 Python e 40 vetores no Windows local. Métricas nativas e WSL 2: [guia de portabilidade](PORTABILITY.md). Nova build a homologar.
+
+## 0.7.4 — Behavior & Trust
+65 testes Rust previstos, 57 vetores totais. 0.7.3 aprovada em 38 testes e 40 vetores localmente Linux WSL 2. Veja [guia comportamental](BEHAVIOR.md). Sensor nativo Windows a homologar. Nova build não homologada.

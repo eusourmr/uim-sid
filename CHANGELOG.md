@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.4 — Behavior & Trust / Comportamento e confiança
+
+English: bounded no_std local behavior and peer occupancy limits, offline normalized replay, real Linux TCP baseline, 17 new vectors, 65 Rust tests expected; 205 Python preserved. 0.7.3 passed in WSL 2. No native event collection, peer authentication or OS enforcement in new engines. Bilingual competitive proof gates.
+
+Português: comportamento local no_std limitado, quotas de ocupação cooperativa, replay normalizado offline, linha de base TCP real Linux, 17 novos vetores, 65 testes Rust previstos; 205 Python preservados. 0.7.3 aprovada em WSL 2. Sem coleta nativa de eventos, autenticação de pares ou intervenção no SO nos novos motores. Gates bilíngues de comprovação competitiva.
+
 ## 0.7.3 — Native Portability / Portabilidade nativa
 
 English: read-only native process metrics on Windows, bounded Linux procfs metrics, WSL hint, JSONL sample and observation, native doctor, cross-target CI checks. 38 Rust tests expected, 205 Python preserved. 0.7.2 passed locally. No event-log detection or OS enforcement.

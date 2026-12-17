@@ -29,3 +29,6 @@ Rebuild after updating, then run `./rust/target/release/uim-native.exe` or `wind
 
 ## 0.7.3 — Native Portability
 38 Rust tests expected; 0.7.2 passed 24 Rust, 205 Python and all 40 vectors locally on Windows. Native metrics and WSL 2: [portability guide](PORTABILITY.en.md). New build unqualified.
+
+## 0.7.4 — Behavior & Trust
+65 Rust tests expected, 57 total vectors. 0.7.3 passed 38 tests and 40 vectors locally in Linux WSL 2. See [behavior guide](BEHAVIOR.en.md). Windows native sensor qualification pending. New build not qualified.
