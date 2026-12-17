@@ -1,4 +1,4 @@
-# UIM/SID 0.7.6 — Consolidação operacional
+# UIM/SID 0.7.7 — Consolidação operacional
 
 [English](INSTALL.en.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.7.6 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.7.7 e 228 testes previstos; a ausência de criptografia opcional implica testes ignorados. Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -42,7 +42,7 @@ Veja [EMERGENCY.md](EMERGENCY.md). Nenhuma ação emergencial real é implementa
 
 ## 5. Cooperação offline
 
-Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.6. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
+Execute `py -3 -B core/cooperative.py demo` para demonstrar autenticação, memória SQLite temporária e rejeição de repetição. O encerramento do Broker agora confirma cada lote e negocia a parada autenticada; ambos os processos precisam estar na 0.7.7. Veja [COOPERATIVE.md](COOPERATIVE.md). A troca real requer configuração explícita de pares, fora do repositório, em diretório privado. Nenhum serviço remoto, comando de bloqueio ou notificação externa é executado.
 
 ## 6. Correlação operacional
 
@@ -81,3 +81,6 @@ Console nativo: recompile com `cargo build --release --locked --offline --manife
 [Perfil de borda](EDGE.md): `--edge`, `--edge-benchmark`; recompile após atualizar. Sem instalação em roteador ainda.
 
 [Interoperabilidade](INTEROP.md): `--evidence-lab` e `python -B core/interop.py demo`; recompile antes de executar a ponte.
+
+## Início guiado
+`windows/welcome.cmd` em terminal comum. [Guia do piloto](PILOT.md). 228 testes Python previstos, não homologados.

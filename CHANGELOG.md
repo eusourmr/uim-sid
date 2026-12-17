@@ -1,5 +1,9 @@
 # Changelog / Histórico de versões
 
+## 0.7.7 — Cooperative Pilot (candidate / candidata)
+
+Guided startup, explicit pilot provisioning, per-peer active report cap, existing pinned TLS and persistent queue; 228 Python tests expected, physical pilot pending. 0.7.6 locally qualified: 219 Python, 98/94 Rust, 60 vectors. / Início guiado, provisionamento explícito, limite de relatos por par, TLS fixado e fila existente; 228 testes Python previstos, piloto físico pendente.
+
 ## 0.7.6 — Interoperability / Interoperabilidade
 
 English: bounded aggregate evidence with independent change counter, Python Event Log/journal bridge to Rust, restricted offline Wazuh/CrowdSec alert imports, unsigned canonical ODP serialization. 98/94 Rust tests and 219 Python expected; 60 existing vectors retained. 0.7.5 locally qualified Windows/WSL 2. No native Rust event collection, GUI or independent recovery yet.

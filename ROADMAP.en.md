@@ -63,3 +63,6 @@ Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat mod
 
 ## 0.7.6 — Interoperability
 0.7.5 locally qualified (82 Windows, 78 WSL 2; 60 vectors each). Adds bounded aggregate evidence, Python-to-Rust event bridge, restricted Wazuh/CrowdSec imports and unsigned ODP serialization. 98/94 Rust tests and 219 Python expected; 60 vectors retained. [Guide](INTEROP.en.md). Native Rust security event collection, independent recovery, native GUI, standardized mappings, authenticated transport and physical edge validation remain gates. No market superiority established.
+
+## 0.7.7 — Cooperative Pilot (candidate)
+0.7.6 locally qualified: 98 Rust Windows, 94 WSL 2, 219 Python, 60 vectors. Guided entry and bounded Python pilot using existing transport. 228 Python tests expected; Rust 98/94 retained as regression targets. Physical pilot, regression and human usability tests pending. [Guide](PILOT.en.md).

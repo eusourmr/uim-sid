@@ -1,4 +1,4 @@
-"""UIM/SID 0.7.6 local observer / observador local."""
+"""UIM/SID 0.7.7 local observer / observador local."""
 import argparse
 from collections import deque
 import hashlib
