@@ -63,3 +63,6 @@ Perfil de laboratório e modelo Rust limitado publicados: [ODP](PROTOCOL.md), [m
 
 ## 0.7.6 — Interoperability
 0.7.5 homologada localmente (82 Windows, 78 WSL 2; 60 vetores cada). Agregação limitada de evidências, ponte Python→Rust, importação restrita Wazuh/CrowdSec e serialização ODP sem assinatura. 98/94 testes Rust e 219 Python previstos; 60 vetores preservados. [Guia](INTEROP.md). Coleta de segurança integralmente Rust, recuperação independente, GUI nativa, mapeamentos padronizados, transporte autenticado e validação física de borda continuam gates. Superioridade de mercado não comprovada.
+
+## 0.7.7 — Cooperative Pilot (candidata)
+0.7.6 homologada localmente: 98 Rust Windows, 94 WSL 2, 219 Python, 60 vetores. Entrada guiada e piloto Python limitado com transporte existente. 228 testes Python previstos; Rust 98/94 preservados como meta de regressão. Piloto físico, regressão e testes humanos de usabilidade pendentes. [Guia](PILOT.md).

@@ -10,13 +10,13 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.7.6 — Interoperability** | **205 testes Python e 24 Rust aprovados na 0.7.2**
+**0.7.7 — Cooperative Pilot (candidate)** | **0.7.6: 219 Python · 98/94 Rust**
 
 </div>
 
 Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
 
-> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: 38 Rust aprovados em Linux WSL 2. 0.7.4: 65 Rust e 57 vetores aprovados em cada Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vetores cada, aprovados. 0.7.6: 98/94 Rust e 219 Python previstos; a validar. Rust inicia a migração do núcleo, não substitui o agente Python.
+> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: 38 Rust aprovados em Linux WSL 2. 0.7.4: 65 Rust e 57 vetores aprovados em cada Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vetores cada, aprovados. 0.7.6: 98/94 Rust e 219 Python aprovados localmente. 0.7.7 candidata; piloto físico e regressão pendentes. Rust inicia a migração do núcleo, não substitui o agente Python.
 
 ## Arquitetura
 
@@ -92,7 +92,7 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - **0.7.3:** Native Portability · métricas Linux WSL 2 homologadas; Windows a validar
 - **0.7.4:** Behavior & Trust · comportamento e limites de pares homologados localmente
 - **0.7.5:** Edge Immunity · perfil de borda homologado localmente Windows/WSL 2
-- **0.7.6:** Interoperability · ponte de eventos e agregação, a validar
+- **0.7.6:** Interoperability · homologada localmente
 - **0.7.7:** Cooperative Pilot
 - **0.7.8:** Adversarial Qualification
 - **0.8.0:** Native Aegis
@@ -110,3 +110,6 @@ As etapas futuras dependem de qualificação técnica. Não há certificação o
 00111111 representa o ponto de interrogação em ASCII: decimal 63, hexadecimal 3F. Questionar antes de confiar é a essência do projeto. A imunidade é coletiva. A decisão é local. Autenticidade não é veracidade. Evidências remotas nunca autorizam intervenção automática.
 
 Ricardo Rocha · 2026 · Apache 2.0
+
+## Início guiado 0.7.7
+Abra `windows/welcome.cmd` ou `python3 -B core/welcome.py`. [Guia do piloto e limites](PILOT.md). Candidata experimental, sem instalador assinado.

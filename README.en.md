@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.6 — Interoperability** | **205 Python and 24 Rust tests passed in 0.7.2**
+**0.7.7 — Cooperative Pilot (candidate)** | **0.7.6: 219 Python · 98/94 Rust**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vectors each, passed. 0.7.6: 98/94 Rust and 219 Python expected; pending qualification. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vectors each, passed. 0.7.6: 98/94 Rust and 219 Python passed locally. 0.7.7 candidate; physical pilot and regression pending. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
@@ -110,3 +110,6 @@ Future stages depend on technical qualification. No certification or universal i
 00111111 is the ASCII question mark: decimal 63, hexadecimal 3F. Questioning before trusting is the essence of the project. Immunity is collective. Decisions are local. Authenticity is not truth. Remote evidence never authorizes automatic enforcement.
 
 Ricardo Rocha · 2026 · Apache 2.0
+
+## Guided start 0.7.7
+Open `windows/welcome.cmd --lang en` or `python3 -B core/welcome.py --lang en`. [Pilot and limits](PILOT.en.md). Experimental candidate, no signed installer.
