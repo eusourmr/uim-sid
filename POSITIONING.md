@@ -24,3 +24,6 @@ Comparar cargas idênticas, não amostradores parciais com agentes completos. Pu
 
 ## Atualização 0.7.5
 0.7.4 aprovada em 65 testes e 57 vetores em cada ambiente Windows e WSL 2. [Perfil de borda](EDGE.md) acrescenta quotas de admissão por janela fixa em memória e benchmark sintético limitado; não é limitação autenticada de taxa ou validação física de roteador. Linha de base Windows recebe TCP quando disponível. Superioridade de mercado não comprovada.
+
+## 0.7.6 — Interoperability
+0.7.5 homologada localmente (82 Windows, 78 WSL 2; 60 vetores cada). Agregação limitada de evidências, ponte Python→Rust, importação restrita Wazuh/CrowdSec e serialização ODP sem assinatura. 98/94 testes Rust e 219 Python previstos; 60 vetores preservados. [Guia](INTEROP.md). Coleta de segurança integralmente Rust, recuperação independente, GUI nativa, mapeamentos padronizados, transporte autenticado e validação física de borda continuam gates. Superioridade de mercado não comprovada.

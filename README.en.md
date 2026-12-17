@@ -10,13 +10,13 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.5 — Edge Immunity** | **205 Python and 24 Rust tests passed in 0.7.2**
+**0.7.6 — Interoperability** | **205 Python and 24 Rust tests passed in 0.7.2**
 
 </div>
 
 A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 78/82 tests expected and 60 vectors; pending qualification. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vectors each, passed. 0.7.6: 98/94 Rust and 219 Python expected; pending qualification. Rust begins core migration, not replacement of the Python agent.
 
 ## Architecture
 
@@ -71,6 +71,7 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - [Behavior & Trust](BEHAVIOR.en.md)
 - [Strategic positioning](POSITIONING.en.md)
 - [Edge profile](EDGE.en.md)
+- [Interoperability](INTEROP.en.md)
 - [Strategic roadmap](ROADMAP.en.md)
 - [Changelog](CHANGELOG.md)
 - [Language policy](LANGUAGES.md)
@@ -90,8 +91,8 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.7.2:** Open Defensive Protocol · lab profile locally qualified
 - **0.7.3:** Native Portability · Linux WSL 2 metrics qualified; Windows pending
 - **0.7.4:** Behavior & Trust · bounded behavior and peer limits locally qualified
-- **0.7.5:** Edge Immunity · read-only edge profile, pending qualification
-- **0.7.6:** Interoperability
+- **0.7.5:** Edge Immunity · edge profile locally qualified Windows/WSL 2
+- **0.7.6:** Interoperability · event bridge and aggregate evidence, pending qualification
 - **0.7.7:** Cooperative Pilot
 - **0.7.8:** Adversarial Qualification
 - **0.8.0:** Native Aegis

@@ -24,3 +24,6 @@ Compare identical workloads, not partial samplers against full agents. Report fa
 
 ## 0.7.5 update
 0.7.4 passed 65 tests and 57 vectors in each of Windows and WSL 2. [Edge profile](EDGE.en.md) adds in-memory fixed-window admission rate quotas and a bounded synthetic benchmark; not authenticated rate limiting or physical router validation. Windows baseline now has TCP input when available. No market superiority established.
+
+## 0.7.6 — Interoperability
+0.7.5 locally qualified (82 Windows, 78 WSL 2; 60 vectors each). Adds bounded aggregate evidence, Python-to-Rust event bridge, restricted Wazuh/CrowdSec imports and unsigned ODP serialization. 98/94 Rust tests and 219 Python expected; 60 vectors retained. [Guide](INTEROP.en.md). Native Rust security event collection, independent recovery, native GUI, standardized mappings, authenticated transport and physical edge validation remain gates. No market superiority established.

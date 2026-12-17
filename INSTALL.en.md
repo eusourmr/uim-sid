@@ -1,4 +1,4 @@
-# UIM/SID 0.7.5 — Operational Hardening
+# UIM/SID 0.7.6 — Operational Hardening
 
 [Português (Brasil)](INSTALL.md)
 
@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.7.5 and 205 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.7.6 and 205 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -42,7 +42,7 @@ See [EMERGENCY.en.md](EMERGENCY.en.md). No real emergency enforcement is impleme
 
 ## 5. Offline cooperation
 
-Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.7.5. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
+Run `py -3 -B core/cooperative.py demo` to demonstrate authentication, temporary SQLite memory and replay rejection. Broker closure now acknowledges each batch and negotiates authenticated shutdown; both processes must be 0.7.6. See [COOPERATIVE.en.md](COOPERATIVE.en.md). Real exchange requires explicit pair provisioning outside the repository in a private directory. No remote service, blocking command or external notification is executed.
 
 ## 6. Operational correlation
 
@@ -79,3 +79,5 @@ Native console: rebuild with `cargo build --release --locked --offline --manifes
 [Behavior & Trust](BEHAVIOR.en.md): `--behavior-conformance`, `--baseline 30`; rebuild after update.
 
 [Edge profile](EDGE.en.md): `--edge`, `--edge-benchmark`; rebuild after update. No router installation yet.
+
+[Interoperability](INTEROP.en.md): `--evidence-lab` and `python -B core/interop.py demo`; rebuild before running bridge.

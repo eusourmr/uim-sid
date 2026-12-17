@@ -35,3 +35,6 @@ Recompile após atualizar e execute `./rust/target/release/uim-native.exe` ou `w
 
 ## 0.7.5 — Edge Immunity
 0.7.4 homologada localmente Windows e Linux WSL 2 (65 testes e 57 vetores em cada). 0.7.5 acrescenta perfil de borda somente leitura, TCP Windows, limites de taxa cooperativos e carga sintética; 78 testes previstos Linux/macOS, 82 Windows, 60 vetores. [Guia de borda](EDGE.md). Build atual e homologação física OpenWrt pendentes. Admissão autenticada, eventos de segurança nativos e recuperação independente continuam gates.
+
+## 0.7.6 — Interoperability
+0.7.5 homologada localmente (82 Windows, 78 WSL 2; 60 vetores cada). Agregação limitada de evidências, ponte Python→Rust, importação restrita Wazuh/CrowdSec e serialização ODP sem assinatura. 98/94 testes Rust e 219 Python previstos; 60 vetores preservados. [Guia](INTEROP.md). Coleta de segurança integralmente Rust, recuperação independente, GUI nativa, mapeamentos padronizados, transporte autenticado e validação física de borda continuam gates. Superioridade de mercado não comprovada.

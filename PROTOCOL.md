@@ -52,3 +52,6 @@ cargo run --locked --offline --manifest-path rust/Cargo.toml -- --protocol-confo
 ```
 
 22 vetores ODP em [protocol.tsv](conformance/protocol.tsv), além de 18 vetores de governança. 24 testes Rust previstos no total (9 anteriores + 14 novos do núcleo + 1 dos vetores), 205 Python preservados. Homologação pendente. Veja [modelo de ameaças](THREAT-MODEL.md).
+
+## Codificação canônica sem assinatura 0.7.6
+Serialização DEE/DAL/DRR explícita com tamanho fixo; sem decoder, assinatura ou transporte. [Layout dos campos](INTEROP.md#codificação-odp). Homologação laboratorial anterior não autentica os bytes.

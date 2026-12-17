@@ -189,3 +189,61 @@ mod tests{
     #[test]fn new_sequence(){let(mut l,e)=fixture();let d=activate(&mut l,e).unwrap();l.rollback(102);l.receipt(d,true,Probe::Restored).unwrap();let n=l.propose(SAMPLE,e,103).unwrap();assert_ne!(d.sequence,n.sequence);assert_eq!(l.approve(d,true,SAMPLE,104),Err(Error::Mismatch));}
     #[test]fn budget(){assert_eq!(scenario("budget"),Err(Error::Budget));}
 }
+
+// Canonical unsigned laboratory encodings, not authenticated network credentials.
+// Explicit tags and big-endian integer fields; no implicit struct layout.
+pub const DEE_WIRE_LEN:usize=118;
+pub const DAL_WIRE_LEN:usize=191;
+pub const DRR_WIRE_LEN:usize=81;
+fn append(out:&mut [u8],pos:&mut usize,bytes:&[u8]){
+    out[*pos..*pos+bytes.len()].copy_from_slice(bytes);
+    *pos+=bytes.len();
+}
+impl Dee{
+    pub fn canonical_bytes(self)->[u8;DEE_WIRE_LEN]{
+        let mut out=[0;DEE_WIRE_LEN];let mut pos=0;
+        for field in [&b"UIMD\x01"[..],&self.id[..],&self.issuer[..],&self.recipient[..],&self.resource[..],&self.digest[..]]{append(&mut out,&mut pos,field);}
+        append(&mut out,&mut pos,&[match self.source{Source::LocalLab=>1,Source::LegacyPeer=>2}]);
+        append(&mut out,&mut pos,&self.issued.to_be_bytes());append(&mut out,&mut pos,&self.expires.to_be_bytes());out
+    }
+}
+impl Dal{
+    pub fn canonical_bytes(self)->[u8;DAL_WIRE_LEN]{
+        let mut out=[0;DAL_WIRE_LEN];let mut pos=0;
+        append(&mut out,&mut pos,b"UIML\x01");append(&mut out,&mut pos,&self.session);
+        append(&mut out,&mut pos,&self.sequence.to_be_bytes());
+        for field in [&self.authority[..],&self.resource[..],&self.evidence_id[..],&self.evidence_digest[..],&self.policy[..],&self.plan[..]]{append(&mut out,&mut pos,field);}
+        append(&mut out,&mut pos,&self.duration.to_be_bytes());append(&mut out,&mut pos,&self.proposed_at.to_be_bytes());append(&mut out,&mut pos,&self.approval_expires.to_be_bytes());out
+    }
+}
+impl Drr{
+    pub fn canonical_bytes(self)->[u8;DRR_WIRE_LEN]{
+        let mut out=[0;DRR_WIRE_LEN];let mut pos=0;
+        append(&mut out,&mut pos,b"UIMR\x01");append(&mut out,&mut pos,&self.session);
+        append(&mut out,&mut pos,&self.sequence.to_be_bytes());append(&mut out,&mut pos,&self.resource);append(&mut out,&mut pos,&self.plan);
+        append(&mut out,&mut pos,&[
+            match self.reason{Reason::Manual=>1,Reason::Expired=>2,Reason::Revoked=>3,Reason::ClockFault=>4},
+            u8::from(self.rollback_reported),
+            match self.probe{Probe::Restored=>1,Probe::NotRestored=>2,Probe::Unknown=>3},
+            match self.result{Recovery::Restored=>1,Recovery::Failed=>2,Recovery::Unknown=>3}
+        ]);out
+    }
+}
+#[cfg(test)]
+mod wire_tests{
+    use super::*;
+    #[test]fn dee_layout(){
+        let d=Dee{id:[1;16],issuer:[2;16],recipient:[3;16],resource:[4;16],digest:[5;32],source:Source::LegacyPeer,issued:1,expires:257};
+        let b=d.canonical_bytes();assert_eq!(&b[..5],b"UIMD\x01");assert_eq!(&b[5..21],&[1;16]);assert_eq!(b[101],2);assert_eq!(&b[110..],&257u64.to_be_bytes());
+        assert_ne!(b,Dee{source:Source::LocalLab,..d}.canonical_bytes());
+    }
+    #[test]fn dal_layout(){
+        let d=Dal{session:[1;16],sequence:7,authority:[2;16],resource:[3;16],evidence_id:[4;16],evidence_digest:[5;32],policy:[6;32],plan:[7;32],duration:30,proposed_at:1,approval_expires:10};
+        let b=d.canonical_bytes();assert_eq!(&b[..5],b"UIML\x01");assert_eq!(&b[21..29],&7u64.to_be_bytes());assert_eq!(&b[173..175],&30u16.to_be_bytes());assert_eq!(&b[183..],&10u64.to_be_bytes());
+        assert_ne!(b,Dal{duration:29,..d}.canonical_bytes());
+    }
+    #[test]fn drr_layout(){
+        let d=Drr{session:[1;16],sequence:7,resource:[2;16],plan:[3;32],reason:Reason::Expired,rollback_reported:true,probe:Probe::Unknown,result:Recovery::Unknown};
+        let b=d.canonical_bytes();assert_eq!(&b[..5],b"UIMR\x01");assert_eq!(&b[77..],&[2,1,3,3]);assert_ne!(b,Drr{rollback_reported:false,..d}.canonical_bytes());
+    }
+}

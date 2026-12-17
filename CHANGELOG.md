@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.6 — Interoperability / Interoperabilidade
+
+English: bounded aggregate evidence with independent change counter, Python Event Log/journal bridge to Rust, restricted offline Wazuh/CrowdSec alert imports, unsigned canonical ODP serialization. 98/94 Rust tests and 219 Python expected; 60 existing vectors retained. 0.7.5 locally qualified Windows/WSL 2. No native Rust event collection, GUI or independent recovery yet.
+
+Português: agregação limitada com contador independente de mudanças, ponte Python Event Log/journal para Rust, importação offline restrita de alertas Wazuh/CrowdSec, serialização canônica ODP sem assinatura. 98/94 testes Rust e 219 Python previstos; 60 vetores existentes preservados. 0.7.5 homologada localmente Windows/WSL 2. Sem coleta integralmente Rust, GUI ou recuperação independente ainda.
+
 ## 0.7.5 — Edge Immunity / Imunidade de borda
 
 English: bounded read-only Linux edge counters and OpenWrt hint, Windows TCP state counts, fixed-window cooperative quotas, synthetic 20,000-operation benchmark, conditional procfs compilation fix, ARM64 musl check. 78 Rust tests expected Linux/macOS, 82 Windows, 60 vectors. Prior 0.7.4 passed 65 tests on each Windows/WSL 2. No physical router or OS enforcement qualified.

@@ -2,6 +2,7 @@
 mod sensor;
 mod behavior_cli;
 mod edge;
+mod evidence_cli;
 use uim_core::{evaluate, Origin, Request, Target, VERSION};
 
 const VECTORS: &str = include_str!("../../conformance/governance.tsv");
@@ -66,7 +67,7 @@ fn show_protocol()->Result<(), &'static str>{
 }
 
 fn status() -> String {
-    format!("UIM / SID {VERSION}\nEdge Immunity / Imunidade de borda\nRust governance + ODP lab + read-only edge and behavior\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
+    format!("UIM / SID {VERSION}\nInteroperability / Interoperabilidade\nRust governance + ODP lab + read-only evidence aggregation\nMode / Modo: review-only / somente revisao\nOS enforcement / Bloqueio do SO: disabled / desativado\nPython agent / Agente Python: separate / separado\nGUI: not included / nao incluida\nQuestion. Verify. Protect. / Questionar. Verificar. Proteger.")
 }
 fn show_vectors() -> Result<(), &'static str> {
     let rows = conformance()?;
@@ -82,7 +83,7 @@ fn console() -> Result<(), &'static str> {
     }
     // Fixed local menu; no arbitrary commands or actions.
     loop {
-        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n4 - Native doctor / Diagnostico nativo\n5 - Observe 10 samples / Observar 10 amostras\n6 - Behavior lab / Laboratorio comportamental\n7 - Network baseline 12 samples / Linha de base de rede\n8 - Edge profile / Perfil de borda\n9 - Synthetic load / Carga sintetica\n0 - Exit / Sair");
+        println!("\n1 - Status / Estado\n2 - Conformance / Conformidade\n3 - Protocol lab / Laboratorio ODP\n4 - Native doctor / Diagnostico nativo\n5 - Observe 10 samples / Observar 10 amostras\n6 - Behavior lab / Laboratorio comportamental\n7 - Network baseline 12 samples / Linha de base de rede\n8 - Edge profile / Perfil de borda\n9 - Synthetic load / Carga sintetica\n10 - Evidence lab / Laboratorio de evidencias\n0 - Exit / Sair");
         print!("> ");
         io::stdout().flush().map_err(|_| "console output / saida do console")?;
         let mut choice = String::new();
@@ -99,6 +100,7 @@ fn console() -> Result<(), &'static str> {
             "7" => behavior_cli::live_baseline(12)?,
             "8" => println!("{}",edge::snapshot()),
             "9" => edge::benchmark()?,
+            "10" => evidence_cli::lab()?,
             "0" | "" => return Ok(()),
             _ => println!("Invalid option / Opcao invalida"),
         }
@@ -119,7 +121,7 @@ fn main() {
         [a] if a == "--version" => { println!("{VERSION}"); Ok(()) },
         [a] if a == "--status" => { println!("{}", status()); Ok(()) },
         [a] if a == "--help" || a == "-h" => {
-            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --edge | --edge-benchmark | --help]");
+            println!("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --edge | --edge-benchmark | --evidence-replay | --evidence-lab | --help]");
             Ok(())
         },
         [a] if a == "--behavior-conformance" => behavior_cli::vectors().map(|rows|{for r in rows{println!("{r}");}}),
@@ -127,6 +129,8 @@ fn main() {
         [a,n] if a == "--baseline" => behavior_cli::baseline_count(n).and_then(behavior_cli::live_baseline),
         [a] if a == "--edge" => {println!("{}",edge::snapshot());Ok(())},
         [a] if a == "--edge-benchmark" => edge::benchmark(),
+        [a] if a == "--evidence-replay" => evidence_cli::run(),
+        [a] if a == "--evidence-lab" => evidence_cli::lab(),
         [a] if a == "--doctor" => native_doctor(),
         [a] if a == "--sample" => { println!("{}",sensor::sample().json(0)); Ok(()) },
         [a,n] if a == "--observe" => sensor::count_arg(n).and_then(sensor::observe),
@@ -134,7 +138,7 @@ fn main() {
         [a] if a == "--conformance" => conformance().map(|rows| {
             for r in rows { println!("{r}"); }
         }),
-        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --edge | --edge-benchmark | --help]"),
+        _ => Err("Usage / Uso: uim-native [--version | --status | --conformance | --protocol-conformance | --doctor | --sample | --observe N | --behavior-conformance | --behavior-replay | --baseline N | --edge | --edge-benchmark | --evidence-replay | --evidence-lab | --help]"),
     };
     if let Err(e) = result {
         eprintln!("{e}");

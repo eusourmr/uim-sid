@@ -30,6 +30,8 @@ jobs:
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --baseline 2
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --edge
       - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --edge-benchmark
+      - run: cargo run --locked --offline --manifest-path rust/Cargo.toml -- --evidence-lab
+      - run: python -B core/interop.py demo
   cross-check:
     runs-on: ubuntu-latest
     timeout-minutes: 15

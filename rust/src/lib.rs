@@ -6,6 +6,7 @@
 pub mod protocol;
 pub mod behavior;
 pub mod peer_limits;
+pub mod evidence;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const MAX_TTL: u16 = 30;

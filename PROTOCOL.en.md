@@ -52,3 +52,6 @@ cargo run --locked --offline --manifest-path rust/Cargo.toml -- --protocol-confo
 ```
 
 22 ODP vectors in [protocol.tsv](conformance/protocol.tsv), plus 18 governance vectors. 24 Rust tests expected total (9 prior + 14 core + 1 vector test), 205 Python preserved. Qualification pending. See [threat model](THREAT-MODEL.en.md).
+
+## 0.7.6 unsigned canonical encoding
+Explicit fixed-length DEE/DAL/DRR serialization; no decoder, signature or transport. [Field layout](INTEROP.en.md#odp-encoding). Existing laboratory qualification does not authenticate bytes.
