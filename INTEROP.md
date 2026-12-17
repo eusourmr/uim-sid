@@ -53,3 +53,6 @@ DEE source LocalLab=1 LegacyPeer=2; DRR reason Manual=1 Expired=2 Revoked=3 Cloc
 
 ## Qualificação
 0.7.5 homologada localmente Windows (82 testes) e Ubuntu WSL 2 (78), 60 vetores cada; pico 4186112/2568192 bytes, respectivamente, em baseline 30. Ensaio legado descartou 9872/10000 eventos; motivou agregação. 0.7.6 prevê 98 testes Rust Windows, 94 Linux/macOS, 219 Python (14 novos); 60 vetores anteriores preservados, mais testes unitários de evidência e layout. CI inclui demo ponte→Rust. Sem homologação atual confirmada. Sem implementação de coletor nativo Rust, recuperação independente ou GUI nesta etapa. Próximo: Cooperative Pilot, autenticação e avaliação real.
+
+## Atualização de qualificação — 17/12/2026
+0.7.6: regressão local aprovada, 219 Python, 98 Rust Windows, 94 Rust WSL 2. 0.7.7: 228 Python, 98 Rust Windows, 94 Rust WSL 2; TLS em loopback com dados sintéticos. Não implica cobertura integral, piloto físico ou intervenção no SO.

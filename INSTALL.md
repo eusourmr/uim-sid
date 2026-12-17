@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Esperado: 0.7.6 e 205 testes (53 ignorados sem criptografia opcional). Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
+Esperado: 0.7.6 e 219 testes no ambiente homologado com criptografia opcional instalada. Sem essa dependência, haverá testes ignorados; confira o resultado real. Doctor verifica integridade Git local, canais, DPAPI, TCP e laboratório. Security negado em terminal comum é esperado. Nenhuma assinatura autenticada.
 
 ## 2. Sessão integrada
 No terminal comum:
@@ -81,3 +81,8 @@ Console nativo: recompile com `cargo build --release --locked --offline --manife
 [Perfil de borda](EDGE.md): `--edge`, `--edge-benchmark`; recompile após atualizar. Sem instalação em roteador ainda.
 
 [Interoperabilidade](INTEROP.md): `--evidence-lab` e `python -B core/interop.py demo`; recompile antes de executar a ponte.
+
+## Candidata 0.7.7
+A main permanece em 0.7.6. Para testar a candidata em ambiente autorizado, consulte o guia abaixo. Regressão local aprovada; piloto físico e avaliação humana pendentes. Não use como proteção de produção.
+
+[Guia da candidata](https://github.com/eusourmr/uim-sid/blob/release/0.7.7-cooperative-pilot/PILOT.md)

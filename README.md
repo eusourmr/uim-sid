@@ -10,7 +10,7 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.7.6 — Interoperability** | **0.7.7 — Cooperative Pilot (candidate)**
+**0.7.6 — Interoperability (main)** | [**0.7.7 — Cooperative Pilot (candidata)**](https://github.com/eusourmr/uim-sid/pull/1)
 
 </div>
 
@@ -54,6 +54,8 @@ py -3 -B core/doctor.py --self-test --require-trust
 ```
 
 Python, Git e PowerShell comum. Para homologação completa, instale a dependência opcional conforme o guia. Não eleve código sem verificar sua procedência. * 27,17 MiB em uma amostra do observador 0.6.5; não é garantia de consumo máximo.
+
+A candidata 0.7.7 tem menu guiado. [Guia de teste da candidata](https://github.com/eusourmr/uim-sid/blob/release/0.7.7-cooperative-pilot/PILOT.md). Não confundir com a versão disponível na main.
 
 ## Documentação
 

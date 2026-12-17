@@ -53,3 +53,6 @@ DEE source LocalLab=1 LegacyPeer=2; DRR reason Manual=1 Expired=2 Revoked=3 Cloc
 
 ## Qualification
 0.7.5 locally qualified Windows (82 tests) and Ubuntu WSL 2 (78), 60 vectors each; peaks 4186112/2568192 bytes respectively, baseline 30. Legacy test dropped 9872/10000 events; motivates aggregation. 0.7.6 expects 98 Rust tests Windows, 94 Linux/macOS, 219 Python (14 new); 60 prior vectors preserved, additional evidence and layout unit tests. CI includes bridge→Rust demo. No current confirmed qualification. No native Rust security event collector, independent recovery or GUI in this stage. Next: Cooperative Pilot, authentication and actual evaluation.
+
+## Qualification update — 2026-12-17
+0.7.6: local regression passed, 219 Python, 98 Rust Windows, 94 Rust WSL 2. 0.7.7: 228 Python, 98 Rust Windows, 94 Rust WSL 2; loopback TLS with synthetic data. Does not establish full coverage, physical pilot or OS enforcement.

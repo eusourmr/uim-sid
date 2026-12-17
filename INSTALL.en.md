@@ -11,7 +11,7 @@ git pull --ff-only origin main
 py -3 -B core/uim.py --version
 .\windows\start.cmd
 ```
-Expected: 0.7.6 and 205 tests (53 skipped without optional crypto). Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
+Expected: 0.7.6 and 219 tests in the qualified environment with optional cryptography installed. Without it, some tests will be skipped; check actual results. Doctor checks local Git integrity, channels, DPAPI, TCP and lab. Security denial in an ordinary terminal is expected. No authenticated signature.
 
 ## 2. Integrated session
 In ordinary terminal:
@@ -81,3 +81,8 @@ Native console: rebuild with `cargo build --release --locked --offline --manifes
 [Edge profile](EDGE.en.md): `--edge`, `--edge-benchmark`; rebuild after update. No router installation yet.
 
 [Interoperability](INTEROP.en.md): `--evidence-lab` and `python -B core/interop.py demo`; rebuild before running bridge.
+
+## Candidate 0.7.7
+Main remains at 0.7.6. To test the candidate in an authorized environment, consult the guide below. Local regression passed; physical pilot and human evaluation pending. Do not use as production protection.
+
+[Candidate guide](https://github.com/eusourmr/uim-sid/blob/release/0.7.7-cooperative-pilot/PILOT.en.md)
