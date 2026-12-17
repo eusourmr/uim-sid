@@ -16,3 +16,6 @@ peer	peer_limit	peer_limit
 peer	global_limit	global_limit
 peer	expired	invalid
 peer	clock	clock_fault
+peer	peer_rate	peer_rate
+peer	global_rate	global_rate
+peer	rate_reset	review_only

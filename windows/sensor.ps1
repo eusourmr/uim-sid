@@ -1,4 +1,4 @@
-# UIM/SID 0.7.4 - Windows event reader / Leitor de eventos Windows
+# UIM/SID 0.7.5 - Windows event reader / Leitor de eventos Windows
 # Read-only, no configuration changes / Somente leitura, sem alterar configuracoes.
 param(
     [ValidateRange(2,60)][int]$PollSeconds = 5,

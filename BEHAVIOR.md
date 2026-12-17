@@ -38,3 +38,6 @@ cargo build --release --locked --offline --manifest-path rust/Cargo.toml
 printf '1\t1\t1\tfailure\n2\t2\t1\tfailure\n3\t3\t1\tfailure\n4\t4\t1\tfailure\n5\t5\t1\tfailure\n' | ./rust/target/release/uim-native --behavior-replay
 ```
 Próxima etapa: OpenWrt experimental, preservando gates de autenticação e avaliação adversarial. [Posicionamento](POSITIONING.md).
+
+## Atualização 0.7.5
+0.7.4 aprovada em 65 testes e 57 vetores em cada ambiente Windows e WSL 2. [Perfil de borda](EDGE.md) acrescenta quotas de admissão por janela fixa em memória e benchmark sintético limitado; não é limitação autenticada de taxa ou validação física de roteador. Linha de base Windows recebe TCP quando disponível. Superioridade de mercado não comprovada.

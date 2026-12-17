@@ -1,5 +1,11 @@
 # Changelog / Histórico de versões
 
+## 0.7.5 — Edge Immunity / Imunidade de borda
+
+English: bounded read-only Linux edge counters and OpenWrt hint, Windows TCP state counts, fixed-window cooperative quotas, synthetic 20,000-operation benchmark, conditional procfs compilation fix, ARM64 musl check. 78 Rust tests expected Linux/macOS, 82 Windows, 60 vectors. Prior 0.7.4 passed 65 tests on each Windows/WSL 2. No physical router or OS enforcement qualified.
+
+Português: contadores Linux de borda limitados e indício OpenWrt, TCP Windows por estado, quotas cooperativas por janela fixa, benchmark sintético de 20 mil operações, correção de compilação condicional procfs, check ARM64 musl. 78 testes Rust previstos Linux/macOS, 82 Windows, 60 vetores. 0.7.4 aprovada em 65 testes em cada Windows/WSL 2. Sem roteador físico ou intervenção no SO homologados.
+
 ## 0.7.4 — Behavior & Trust / Comportamento e confiança
 
 English: bounded no_std local behavior and peer occupancy limits, offline normalized replay, real Linux TCP baseline, 17 new vectors, 65 Rust tests expected; 205 Python preserved. 0.7.3 passed in WSL 2. No native event collection, peer authentication or OS enforcement in new engines. Bilingual competitive proof gates.

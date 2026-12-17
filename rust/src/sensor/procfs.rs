@@ -1,8 +1,13 @@
 //! Bounded procfs reads; no raw data retained or emitted.
+#[cfg(target_os="linux")]
 use super::Metrics;
+#[cfg(target_os="linux")]
 use std::{fs::File,io::{self,Read}};
+#[cfg(target_os="linux")]
 const SMALL:usize=32*1024;
+#[cfg(target_os="linux")]
 const TCP:usize=256*1024;
+#[cfg(target_os="linux")]
 fn bounded(path:&str,limit:usize)->io::Result<String>{
     let mut data=Vec::new();File::open(path)?.take((limit+1) as u64).read_to_end(&mut data)?;
     if data.len()>limit{return Err(io::Error::new(io::ErrorKind::InvalidData,"limit"));}
@@ -32,6 +37,7 @@ fn tcp(s:&str)->Option<u64>{
     }Some(n)
 }
 fn wsl(s:&str)->bool{s.to_ascii_lowercase().contains("microsoft")}
+#[cfg(target_os="linux")]
 pub fn sample()->Metrics{
     let status=bounded("/proc/self/status",SMALL).ok();
     let stat=bounded("/proc/self/stat",SMALL).ok();

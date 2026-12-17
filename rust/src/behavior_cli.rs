@@ -13,7 +13,7 @@ pub fn vectors()->Result<Vec<String>,&'static str>{
         if actual!=expected{return Err("behavior mismatch / divergencia comportamental");}
         out.push(format!("{domain}\t{name}\t{actual}"));
     }
-    if out.len()!=17{return Err("incomplete behavior vectors");}Ok(out)
+    if out.len()!=20{return Err("incomplete behavior vectors");}Ok(out)
 }
 // Offline replay of operator-provided pseudonymous records, never proof of provenance.
 fn integer(s:&str)->Result<u64,&'static str>{
@@ -55,7 +55,7 @@ pub fn baseline_count(s:&str)->Result<u16,&'static str>{
 #[cfg(test)]
 mod tests{
     use super::*;
-    #[test]fn shared(){assert_eq!(vectors().unwrap().len(),17);}
+    #[test]fn shared(){assert_eq!(vectors().unwrap().len(),20);}
     #[test]fn replay_review(){let raw=(1..=12).map(|i|format!("{i}\t{i}\t{i}\tfailure\n")).collect::<Vec<_>>().join("");assert!(replay(&raw).unwrap().contains("\"signals\":2"));}
     #[test]fn replay_reject(){for raw in ["","1\t1\t0\tfailure","1\t1\t1\tpeer","1\t1\t1\tfailure\tx","1\t1\t1\tfailure\n1\t2\t2\tfailure"]{assert!(replay(raw).is_err());}}
     #[test]fn baseline_bound(){assert_eq!(baseline_count("120"),Ok(120));assert!(baseline_count("121").is_err());assert!(baseline_count("01").is_err());}

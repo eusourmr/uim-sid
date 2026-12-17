@@ -57,3 +57,6 @@ Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat mod
 
 ## 0.7.4 delivery status
 0.7.3 Linux WSL 2 x64 passed 38 tests; native Windows sensor still pending. Behavior and cooperative occupancy limits published in Rust; real network baseline on Linux; event source adapters, authenticated admission and rate limits remain pending. [Behavior](BEHAVIOR.en.md), [competitive proof gates](POSITIONING.en.md). Carry these security gates through OpenWrt and pilot; do not treat stage labels as qualification.
+
+## 0.7.5 — Edge Immunity
+0.7.4 qualified locally in Windows and Linux WSL 2 (65 tests each, 57 vectors each). 0.7.5 adds read-only edge profile, Windows TCP, cooperative rate limits and synthetic load; 78 tests expected on Linux/macOS, 82 Windows, 60 vectors. [Edge guide](EDGE.en.md). Current build and physical OpenWrt qualification pending. Authenticated admission, native security events and independent recovery remain gates.

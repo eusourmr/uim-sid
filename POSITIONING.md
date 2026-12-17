@@ -21,3 +21,6 @@ Comparar cargas idênticas, não amostradores parciais com agentes completos. Pu
 - CrowdSec: https://docs.crowdsec.net/docs/log_processor/scenarios/intro/
 - CrowdSec: https://docs.crowdsec.net/docs/concepts/
 - OASIS CACAO: https://www.oasis-open.org/tc-cacao/
+
+## Atualização 0.7.5
+0.7.4 aprovada em 65 testes e 57 vetores em cada ambiente Windows e WSL 2. [Perfil de borda](EDGE.md) acrescenta quotas de admissão por janela fixa em memória e benchmark sintético limitado; não é limitação autenticada de taxa ou validação física de roteador. Linha de base Windows recebe TCP quando disponível. Superioridade de mercado não comprovada.

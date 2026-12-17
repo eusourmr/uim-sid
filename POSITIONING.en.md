@@ -21,3 +21,6 @@ Compare identical workloads, not partial samplers against full agents. Report fa
 - CrowdSec: https://docs.crowdsec.net/docs/log_processor/scenarios/intro/
 - CrowdSec: https://docs.crowdsec.net/docs/concepts/
 - OASIS CACAO: https://www.oasis-open.org/tc-cacao/
+
+## 0.7.5 update
+0.7.4 passed 65 tests and 57 vectors in each of Windows and WSL 2. [Edge profile](EDGE.en.md) adds in-memory fixed-window admission rate quotas and a bounded synthetic benchmark; not authenticated rate limiting or physical router validation. Windows baseline now has TCP input when available. No market superiority established.

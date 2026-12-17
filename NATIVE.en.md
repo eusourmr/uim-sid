@@ -32,3 +32,6 @@ Rebuild after updating, then run `./rust/target/release/uim-native.exe` or `wind
 
 ## 0.7.4 — Behavior & Trust
 65 Rust tests expected, 57 total vectors. 0.7.3 passed 38 tests and 40 vectors locally in Linux WSL 2. See [behavior guide](BEHAVIOR.en.md). Windows native sensor qualification pending. New build not qualified.
+
+## 0.7.5 — Edge Immunity
+0.7.4 qualified locally in Windows and Linux WSL 2 (65 tests each, 57 vectors each). 0.7.5 adds read-only edge profile, Windows TCP, cooperative rate limits and synthetic load; 78 tests expected on Linux/macOS, 82 Windows, 60 vectors. [Edge guide](EDGE.en.md). Current build and physical OpenWrt qualification pending. Authenticated admission, native security events and independent recovery remain gates.

@@ -38,3 +38,6 @@ cargo build --release --locked --offline --manifest-path rust/Cargo.toml
 printf '1\t1\t1\tfailure\n2\t2\t1\tfailure\n3\t3\t1\tfailure\n4\t4\t1\tfailure\n5\t5\t1\tfailure\n' | ./rust/target/release/uim-native --behavior-replay
 ```
 Next: experimental OpenWrt, preserving authentication and adversarial evaluation gates. [Positioning](POSITIONING.en.md).
+
+## 0.7.5 update
+0.7.4 passed 65 tests and 57 vectors in each of Windows and WSL 2. [Edge profile](EDGE.en.md) adds in-memory fixed-window admission rate quotas and a bounded synthetic benchmark; not authenticated rate limiting or physical router validation. Windows baseline now has TCP input when available. No market superiority established.

@@ -27,7 +27,7 @@ impl Metrics{
           "\"action\":\"none\",\"applied\":false,\"os_enforcement\":false}}"),
           uim_core::VERSION,std::env::consts::OS,std::env::consts::ARCH,elapsed,self.coverage(),
           self.wsl_hint.map_or("null",|v|if v{"true"}else{"false"}),
-          if cfg!(target_os="linux"){"network_namespace"}else{"not_implemented"},
+          if cfg!(target_os="linux"){"network_namespace"}else if cfg!(windows){"windows_tcp_table"}else{"not_implemented"},
           opt(self.resident),opt(self.peak),opt(self.cpu_ms),opt(self.cpu_ticks),opt(self.total_memory),
           opt(self.available_memory),opt(self.tcp4),opt(self.tcp6),opt(self.tcp_total()))
     }

@@ -57,3 +57,6 @@ Perfil de laboratório e modelo Rust limitado publicados: [ODP](PROTOCOL.md), [m
 
 ## Estado da entrega 0.7.4
 0.7.3 Linux WSL 2 x64 aprovada em 38 testes; sensor Windows ainda pendente. Comportamento e limites cooperativos de ocupação publicados em Rust; linha de base real Linux; adaptadores de eventos, admissão autenticada e limites de taxa pendentes. [Comportamento](BEHAVIOR.md), [gates de comprovação competitiva](POSITIONING.md). Manter os gates de segurança nas etapas OpenWrt e piloto; versão não equivale à homologação.
+
+## 0.7.5 — Edge Immunity
+0.7.4 homologada localmente Windows e Linux WSL 2 (65 testes e 57 vetores em cada). 0.7.5 acrescenta perfil de borda somente leitura, TCP Windows, limites de taxa cooperativos e carga sintética; 78 testes previstos Linux/macOS, 82 Windows, 60 vetores. [Guia de borda](EDGE.md). Build atual e homologação física OpenWrt pendentes. Admissão autenticada, eventos de segurança nativos e recuperação independente continuam gates.
