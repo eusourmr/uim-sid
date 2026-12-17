@@ -22,13 +22,22 @@ Nomes propostos, não padrões reconhecidos. Especificações independentes da l
 | 0.7.4 | Behavior & Trust | Detecção comportamental distribuída, cadência, persistência, mudanças após recusa, limites por participante, saturação e envenenamento. |
 | 0.7.5 | Edge Immunity | OpenWrt experimental ARM64; avaliar MIPS e RISC-V, memória e compatibilidade de firmware; nenhum suporte presumido. |
 | 0.7.6 | Interoperability | Adaptadores Wazuh e CrowdSec; mapeamentos Sigma, OCSF, STIX/TAXII e CACAO. Console e interface nativa separada. |
-| 0.7.7 | Cooperative Pilot | Piloto autorizado entre equipamentos físicos de pequena comunidade, privacidade, revogação e continuidade. |
-| 0.7.8 | Adversarial Qualification | Testes diferenciais, falhas de relógio e processo, recuperação independente, inventário extra, origens falsas, DoS, replay, limites e benchmarks. |
-| 0.8.0 | Native Aegis | Núcleo Aegis em Rust; escalonamento proporcional, políticas locais, continuidade de serviços críticos. |
-| 0.8.5 | Independent Review | Revisão externa, correções, procedência assinada e distribuição protegida; publicar limitações. |
-| 0.9.0 | Governed Autonomy | Autonomia restrita por concessões verificáveis, orçamento e recuperação independente; intervenção de SO somente em ambiente autorizado após gates. |
-| 0.9.5 | Embedded Profiles | Perfis Gateway e Embedded específicos de arquitetura; teste físico, limites e integração com fabricante. |
-| 1.0.0 | Universal Immunity | Especificação aberta estável e implementação Rust qualificada para perfis comprovados; não promessa de invulnerabilidade. |
+| 0.7.7 | Cooperative Pilot | Regressão local aprovada; piloto físico pendente. |
+| 0.7.8 | Adversarial Qualification | Falhas, saturação, origem falsa, replay, integridade fechada, recuperação e navegação. |
+| 0.7.9 | Immunity Profile | Genome: identidade declarada, observada e validada; inventário e ativos essenciais. |
+| 0.8.0 | Native Aegis | Decisão Rust, autoridade local autenticada e contratos defensivos. |
+| 0.8.1 | Anticipation | Exposição e vulnerabilidades aplicáveis ao inventário local; recomendações verificáveis. |
+| 0.8.2 | Web Immunity | Adaptador PHP/API em laboratório próprio, modo sombra e autorização antes de operação sensível. |
+| 0.8.3 | Universal SDK | Pontos de decisão/execução e vetores de conformidade entre linguagens. |
+| 0.8.4 | Vaccine & Memory | Conhecimento assinado, validade, quarentena, aprendizagem validada e reversão. |
+| 0.8.5 | Independent Review | Revisão externa, distribuição assinada e evidências públicas. |
+| 0.8.6 | Homeostasis | Limites de intervenção e verificação independente da continuidade e recuperação. |
+| 0.8.7 | Synapse Federation | Cooperação opt-in, revogação e resistência a envenenamento entre domínios. |
+| 0.8.8 | Server & Cloud | Linux físico, servidores, containers e microsserviços. |
+| 0.8.9 | Accessible Immunity | Instalação verificável, interface essencial/profissional e testes humanos. |
+| 0.9.0 | Governed Autonomy | Autonomia local restrita, reversível e mensurável, por perfil qualificado. |
+| 0.9.5 | Embedded Profiles | Gateway e Embedded com validação física por arquitetura. |
+| 1.0.0 | Universal Immunity | Especificação e SDK estáveis; somente perfis qualificados. |
 
 ## Frentes transversais
 
@@ -62,4 +71,47 @@ Perfil de laboratório e modelo Rust limitado publicados: [ODP](PROTOCOL.md), [m
 0.7.4 homologada localmente Windows e Linux WSL 2 (65 testes e 57 vetores em cada). 0.7.5 acrescenta perfil de borda somente leitura, TCP Windows, limites de taxa cooperativos e carga sintética; 78 testes previstos Linux/macOS, 82 Windows, 60 vetores. [Guia de borda](EDGE.md). Build atual e homologação física OpenWrt pendentes. Admissão autenticada, eventos de segurança nativos e recuperação independente continuam gates.
 
 ## 0.7.6 — Interoperability
-0.7.5 homologada localmente (82 Windows, 78 WSL 2; 60 vetores cada). Agregação limitada de evidências, ponte Python→Rust, importação restrita Wazuh/CrowdSec e serialização ODP sem assinatura. 98/94 testes Rust e 219 Python previstos; 60 vetores preservados. [Guia](INTEROP.md). Coleta de segurança integralmente Rust, recuperação independente, GUI nativa, mapeamentos padronizados, transporte autenticado e validação física de borda continuam gates. Superioridade de mercado não comprovada.
+0.7.5 homologada localmente (82 Windows, 78 WSL 2; 60 vetores cada). Agregação limitada de evidências, ponte Python→Rust, importação restrita Wazuh/CrowdSec e serialização ODP sem assinatura. 98/94 testes Rust e 219 Python aprovados localmente; 60 vetores preservados. [Guia](INTEROP.md). Coleta de segurança integralmente Rust, recuperação independente, GUI nativa, mapeamentos padronizados, transporte autenticado e validação física de borda continuam gates. Superioridade de mercado não comprovada.
+
+## Diretriz de universalização
+**Diretriz aprovada em 17/12/2026:** universalidade por contratos, prevenção por pontos de controle e adaptação sob governança. O UIM/SID é uma camada complementar incorporável, não outro antivírus, WAF ou EDR. A finalidade governa a implementação: substituir componentes quando necessário, preservando evidências, contratos, identidade visual e histórico. Não reivindicar superioridade ou ineditismo sem comprovação.
+
+A prevenção começa antes da exploração pela identificação de exposição, e antes do efeito de uma operação pela mediação em ponto de controle autorizado. Anomalia, risco estimado e relato remoto não concedem autoridade. DEE/DAL/DRR vinculam evidência, autorização, intervenção limitada e recuperação independente. Aprender em sombra, separar identidade declarada/observada/validada, impedir promoção automática de comportamento não verificado. Atualizações de conhecimento são dados e políticas assinados, versionados, limitados, expiráveis, com quarentena, prevenção de rollback e congelamento; não executam código arbitrário. Operação local continua sem rede, com cobertura degradada explícita. Não substituir autenticação, backups, correções ou controles existentes.
+
+Rust permanece destino do núcleo; Python permanece referência até paridade. Sem dependência obrigatória de nuvem ou LLM. Logomarca oficial assets/logo.webp, sem redesenho. Nomes funcionais propostos não implicam implementação.
+
+### Doze responsabilidades funcionais
+| Função | Responsabilidade |
+|---|---|
+| Sentinel | Observação e cobertura explícita. |
+| Genome | Identidade, inventário, dependências e comportamento legítimo. |
+| Anticipation | Exposição e avaliação preventiva. |
+| Memory | Conhecimento limitado, validado e reversível. |
+| Aegis | Decisão contextual e autoridade local. |
+| Shield | Execução autorizada, limitada e reversível. |
+| Homeostasis | Continuidade e prevenção de respostas excessivas. |
+| Recovery | Restauração verificada independentemente. |
+| Synapse | Cooperação sem autoridade remota. |
+| Vaccine | Atualizações autenticadas de conhecimento. |
+| Integrity | Procedência, integridade e privilégio mínimo. |
+| Mirage | Pesquisa defensiva em laboratório próprio isolado. |
+
+### Perfis planejados
+| Perfil | Escopo |
+|---|---|
+| Native | Computadores pessoais; adaptadores Windows/Linux/macOS. |
+| Server | Serviços, autenticação, integridade e dependências. |
+| Web | Sites, APIs e middleware; PHP sem root ou SSH quando aplicável. |
+| SDK | Operações sensíveis integradas pelo desenvolvedor. |
+| Cloud | Containers, workloads e microsserviços. |
+| Gateway | Controles e tráfego observáveis da rede. |
+| Embedded | Integração autorizada pelo fabricante e limitada por recursos. |
+| Agent | Governança de ferramentas e operações de agentes de IA. |
+
+Cada perfil requer autorização, adaptação, cobertura e qualificação próprias. Gateway não implica visibilidade de conteúdo criptografado; Web em hospedagem compartilhada não monitora todo o servidor; Embedded não implica firmware universal.
+
+### Gates de comprovação
+Medir prevenção antes do efeito, falsos positivos/negativos com denominadores, latência p50/p95/p99, CPU, RSS/pico, perdas, disponibilidade e recuperação observada independentemente. Medir contaminação da aprendizagem, expiração e rollback de atualizações. Testes humanos de instalação, diagnóstico, alertas, cooperação e revogação; registrar tempo, conclusão, erros e ajuda. Comparar soluções com mesma carga, hardware, configuração e cobertura. Avanço por evidência, não por número de versão. 0.7.8 prioriza falhas adversariais, menu persistente e adaptado à plataforma, marca oficial e gate físico pendente da 0.7.7.
+
+### Evidência local 0.7.7
+0.7.7, commit 4eec8df7266d0cdc9e723fed05b7d895e8e5623b7e823fe6aaa4116514485c5c: logs locais de 17/12/2026 registram 228/228 Python Windows sem skips, 98/98 Rust Windows e 94/94 Rust WSL 2 (420 execuções, não 420 testes distintos). TLS mútuo real em loopback com relato sintético aceito; menu inicial aberto nos dois ambientes, entrada Linux inválida rejeitada. Build Windows release 2,11 s. Piloto físico independente, teste visual da GUI, avaliação humana de usabilidade, assinatura oficial e eficácia de produção pendentes.

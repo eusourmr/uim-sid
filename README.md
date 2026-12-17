@@ -10,13 +10,19 @@
 
 [Site oficial](https://eusourmr.github.io/uim-sid/) · [English](README.en.md) · [Instalação](INSTALL.md) · [Apache 2.0](LICENSE)
 
-**0.7.6 — Interoperability** | **205 testes Python e 24 Rust aprovados na 0.7.2**
+**0.7.6 — Interoperability** | **0.7.7 — Cooperative Pilot (candidate)**
 
 </div>
 
-Um sistema imunológico digital concebido para perceber, verificar e cooperar — frugal nos recursos, local por padrão, independente nas decisões.
+Uma arquitetura aberta de imunidade digital, concebida para antecipar riscos, preservar operações legítimas, adaptar conhecimento e cooperar — frugal, local por padrão e independente nas decisões.
 
-> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: 38 Rust aprovados em Linux WSL 2. 0.7.4: 65 Rust e 57 vetores aprovados em cada Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vetores cada, aprovados. 0.7.6: 98/94 Rust e 219 Python previstos; a validar. Rust inicia a migração do núcleo, não substitui o agente Python.
+> Projeto experimental. Defesa de aplicação em laboratório próprio; sem bloqueio do sistema operacional. 0.7.1 original: 205 testes Python, 8 Rust e 18 cenários equivalentes aprovados localmente. 0.7.2: 205 Python, 24 Rust e 40 vetores aprovados no Windows local. 0.7.3: 38 Rust aprovados em Linux WSL 2. 0.7.4: 65 Rust e 57 vetores aprovados em cada Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vetores cada, aprovados. 0.7.6: 98/94 Rust e 219 Python aprovados localmente. 0.7.7 candidata: 228 Python, 98 Rust Windows e 94 Rust WSL 2 aprovados localmente; piloto físico pendente. Rust inicia a migração do núcleo, não substitui o agente Python.
+
+## Visão estratégica
+
+**Não apenas detectar ameaças: reduzir as condições que permitem causar danos.** A arquitetura pretende integrar prevenção, aprendizagem governada, cooperação e recuperação, sem substituir controles existentes.
+
+Perfis planejados: Native, Server, Web, SDK, Cloud, Gateway, Embedded, Agent. Veja responsabilidades, limites e gates no [roadmap](ROADMAP.md).
 
 ## Arquitetura
 
@@ -92,14 +98,23 @@ Python, Git e PowerShell comum. Para homologação completa, instale a dependên
 - **0.7.3:** Native Portability · métricas Linux WSL 2 homologadas; Windows a validar
 - **0.7.4:** Behavior & Trust · comportamento e limites de pares homologados localmente
 - **0.7.5:** Edge Immunity · perfil de borda homologado localmente Windows/WSL 2
-- **0.7.6:** Interoperability · ponte de eventos e agregação, a validar
-- **0.7.7:** Cooperative Pilot
-- **0.7.8:** Adversarial Qualification
-- **0.8.0:** Native Aegis
-- **0.8.5:** Independent Review
-- **0.9.0:** Governed Autonomy
-- **0.9.5:** Embedded Profiles
-- **1.0.0:** Universal Immunity
+- **0.7.6:** Interoperability · homologada localmente
+- **0.7.7:** Cooperative Pilot — Regressão local aprovada; piloto físico pendente.
+- **0.7.8:** Adversarial Qualification — Falhas, saturação, origem falsa, replay, integridade fechada, recuperação e navegação.
+- **0.7.9:** Immunity Profile — Genome: identidade declarada, observada e validada; inventário e ativos essenciais.
+- **0.8.0:** Native Aegis — Decisão Rust, autoridade local autenticada e contratos defensivos.
+- **0.8.1:** Anticipation — Exposição e vulnerabilidades aplicáveis ao inventário local; recomendações verificáveis.
+- **0.8.2:** Web Immunity — Adaptador PHP/API em laboratório próprio, modo sombra e autorização antes de operação sensível.
+- **0.8.3:** Universal SDK — Pontos de decisão/execução e vetores de conformidade entre linguagens.
+- **0.8.4:** Vaccine & Memory — Conhecimento assinado, validade, quarentena, aprendizagem validada e reversão.
+- **0.8.5:** Independent Review — Revisão externa, distribuição assinada e evidências públicas.
+- **0.8.6:** Homeostasis — Limites de intervenção e verificação independente da continuidade e recuperação.
+- **0.8.7:** Synapse Federation — Cooperação opt-in, revogação e resistência a envenenamento entre domínios.
+- **0.8.8:** Server & Cloud — Linux físico, servidores, containers e microsserviços.
+- **0.8.9:** Accessible Immunity — Instalação verificável, interface essencial/profissional e testes humanos.
+- **0.9.0:** Governed Autonomy — Autonomia local restrita, reversível e mensurável, por perfil qualificado.
+- **0.9.5:** Embedded Profiles — Gateway e Embedded com validação física por arquitetura.
+- **1.0.0:** Universal Immunity — Especificação e SDK estáveis; somente perfis qualificados.
 
 [Roadmap estratégico detalhado e critérios de avanço](ROADMAP.md).
 

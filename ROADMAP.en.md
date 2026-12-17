@@ -22,13 +22,22 @@ Proposed names, not recognized standards. Language-independent interoperable spe
 | 0.7.4 | Behavior & Trust | Distributed behavioral detection, cadence, persistence, changes after refusal, per-peer limits, saturation and poisoning. |
 | 0.7.5 | Edge Immunity | Experimental ARM64 OpenWrt; evaluate MIPS and RISC-V, memory and firmware compatibility; no assumed support. |
 | 0.7.6 | Interoperability | Wazuh and CrowdSec adapters; Sigma, OCSF, STIX/TAXII and CACAO mappings. Console and separate native UI. |
-| 0.7.7 | Cooperative Pilot | Authorized pilot among physical devices in a small community, privacy, revocation and continuity. |
-| 0.7.8 | Adversarial Qualification | Differential tests, clock and process faults, independent recovery, extra inventory, spoofed origins, DoS, replay, limits and benchmarks. |
-| 0.8.0 | Native Aegis | Rust Aegis core; proportionate escalation, local policies, critical service continuity. |
-| 0.8.5 | Independent Review | External review, fixes, signed provenance and protected distribution; publish limitations. |
-| 0.9.0 | Governed Autonomy | Autonomy constrained by verifiable leases, budget and independent recovery; OS intervention only in authorized environments after gates. |
-| 0.9.5 | Embedded Profiles | Architecture-specific Gateway and Embedded profiles; physical testing, bounds and manufacturer integration. |
-| 1.0.0 | Universal Immunity | Stable open specification and qualified Rust implementation for proven profiles; no invulnerability promise. |
+| 0.7.7 | Cooperative Pilot | Local regression passed; physical pilot pending. |
+| 0.7.8 | Adversarial Qualification | Faults, saturation, false origins, replay, closed inventory, recovery and navigation. |
+| 0.7.9 | Immunity Profile | Genome: declared, observed and validated identity; inventory and essential assets. |
+| 0.8.0 | Native Aegis | Rust decisions, authenticated local authority and defensive contracts. |
+| 0.8.1 | Anticipation | Exposure and vulnerabilities matched to local inventory; verifiable recommendations. |
+| 0.8.2 | Web Immunity | PHP/API adapter in owned lab, shadow mode and authorization before sensitive operations. |
+| 0.8.3 | Universal SDK | Decision/enforcement points and cross-language conformance vectors. |
+| 0.8.4 | Vaccine & Memory | Signed knowledge, expiry, quarantine, validated learning and rollback. |
+| 0.8.5 | Independent Review | Independent review, signed distribution and public evidence. |
+| 0.8.6 | Homeostasis | Intervention bounds and independent continuity and recovery verification. |
+| 0.8.7 | Synapse Federation | Opt-in cooperation, revocation and cross-domain poisoning resistance. |
+| 0.8.8 | Server & Cloud | Physical Linux, servers, containers and microservices. |
+| 0.8.9 | Accessible Immunity | Verifiable installation, essential/professional UI and human testing. |
+| 0.9.0 | Governed Autonomy | Bounded, reversible, measurable local autonomy per qualified profile. |
+| 0.9.5 | Embedded Profiles | Physically validated Gateway and Embedded profiles by architecture. |
+| 1.0.0 | Universal Immunity | Stable specification and SDK; qualified profiles only. |
 
 ## Cross-cutting work
 
@@ -62,4 +71,47 @@ Lab profile and bounded Rust model published: [ODP](PROTOCOL.en.md), [threat mod
 0.7.4 qualified locally in Windows and Linux WSL 2 (65 tests each, 57 vectors each). 0.7.5 adds read-only edge profile, Windows TCP, cooperative rate limits and synthetic load; 78 tests expected on Linux/macOS, 82 Windows, 60 vectors. [Edge guide](EDGE.en.md). Current build and physical OpenWrt qualification pending. Authenticated admission, native security events and independent recovery remain gates.
 
 ## 0.7.6 — Interoperability
-0.7.5 locally qualified (82 Windows, 78 WSL 2; 60 vectors each). Adds bounded aggregate evidence, Python-to-Rust event bridge, restricted Wazuh/CrowdSec imports and unsigned ODP serialization. 98/94 Rust tests and 219 Python expected; 60 vectors retained. [Guide](INTEROP.en.md). Native Rust security event collection, independent recovery, native GUI, standardized mappings, authenticated transport and physical edge validation remain gates. No market superiority established.
+0.7.5 locally qualified (82 Windows, 78 WSL 2; 60 vectors each). Adds bounded aggregate evidence, Python-to-Rust event bridge, restricted Wazuh/CrowdSec imports and unsigned ODP serialization. 98/94 Rust tests and 219 Python passed locally; 60 vectors retained. [Guide](INTEROP.en.md). Native Rust security event collection, independent recovery, native GUI, standardized mappings, authenticated transport and physical edge validation remain gates. No market superiority established.
+
+## Universal immunity direction
+**Strategic direction approved on 2026-12-17:** universality through contracts, prevention through control points and governed adaptation. UIM/SID is an embeddable complementary layer, not another antivirus, WAF or EDR. Purpose governs implementation: replace components when necessary while preserving evidence, contracts, brand and history. No superiority or novelty claims without proof.
+
+Prevention starts before exploitation through exposure identification and before an operation takes effect through authorized mediation. Anomalies, estimated risk and remote reports confer no authority. DEE/DAL/DRR bind evidence, authorization, bounded intervention and independent recovery. Learn in shadow mode, distinguish declared/observed/validated identity, and forbid automatic promotion of unverified behavior. Knowledge updates are signed, versioned, bounded, expiring data and policies with quarantine, rollback/freeze protection; no arbitrary code execution. Local operation continues offline with explicit degraded coverage. Do not replace authentication, backups, patches or existing controls.
+
+Rust remains the core target; Python remains reference until parity. No mandatory cloud or LLM. Official logo assets/logo.webp, no redesign. Proposed functional names do not imply implementation.
+
+### Twelve functional responsibilities
+| Function | Responsibility |
+|---|---|
+| Sentinel | Observation and explicit coverage. |
+| Genome | Identity, inventory, dependencies and legitimate behavior. |
+| Anticipation | Exposure and preventive assessment. |
+| Memory | Bounded, validated, reversible knowledge. |
+| Aegis | Contextual decisions and local authority. |
+| Shield | Authorized, bounded and reversible execution. |
+| Homeostasis | Continuity and prevention of excessive responses. |
+| Recovery | Independently verified restoration. |
+| Synapse | Cooperation without remote authority. |
+| Vaccine | Authenticated knowledge updates. |
+| Integrity | Provenance, integrity and least privilege. |
+| Mirage | Defensive research in owned isolated labs. |
+
+### Planned profiles
+| Profile | Scope |
+|---|---|
+| Native | Personal computers; Windows/Linux/macOS adapters. |
+| Server | Services, authentication, integrity and dependencies. |
+| Web | Websites, APIs and middleware; PHP without root or SSH where applicable. |
+| SDK | Sensitive operations integrated by the developer. |
+| Cloud | Containers, workloads and microservices. |
+| Gateway | Observable network traffic and controls. |
+| Embedded | Manufacturer-authorized, resource-bounded integration. |
+| Agent | Governance of AI agent tools and operations. |
+
+Each profile requires its own authorization, adaptation, coverage and qualification. Gateway does not imply visibility into encrypted content; shared-hosting Web does not monitor the whole server; Embedded does not imply universal firmware.
+
+### Proof gates
+Measure prevention before effect, false positives/negatives with denominators, p50/p95/p99 latency, CPU, peak RSS, event loss, availability and independently observed recovery. Measure learning contamination, expiry and update rollback. Human tasks for installation, diagnostics, alerts, cooperation and revocation; record time, completion, errors and help. Compare solutions using equivalent workloads, hardware, configuration and coverage. Advance by evidence, not version numbers. 0.7.8 prioritizes adversarial faults, a persistent platform-aware menu, official brand and outstanding 0.7.7 physical gate.
+
+### 0.7.7 local evidence
+0.7.7, commit 4eec8df7266d0cdc9e723fed05b7d895e8e5623b7e823fe6aaa4116514485c5c: local logs dated 2026-12-17 record 228/228 Python Windows without skips, 98/98 Rust Windows and 94/94 Rust WSL 2 (420 test executions, not 420 distinct tests). Real mutual TLS on loopback with accepted synthetic report; startup menu displayed on both environments, invalid Linux input rejected. Windows release build 2.11 s. Independent physical pilot, visual GUI test, human usability evaluation, official signing and production efficacy remain pending.

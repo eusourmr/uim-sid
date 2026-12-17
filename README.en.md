@@ -10,13 +10,19 @@
 
 [Website](https://eusourmr.github.io/uim-sid/en.html) · [Português](README.md) · [Installation](INSTALL.en.md) · [Apache 2.0](LICENSE)
 
-**0.7.6 — Interoperability** | **205 Python and 24 Rust tests passed in 0.7.2**
+**0.7.6 — Interoperability** | **0.7.7 — Cooperative Pilot (candidate)**
 
 </div>
 
-A digital immune system designed to perceive, verify and cooperate — frugal in resources, local by default, independent in decisions.
+An open digital immunity architecture designed to anticipate risk, preserve legitimate operations, adapt knowledge and cooperate — frugal, local by default and independent in decisions.
 
-> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vectors each, passed. 0.7.6: 98/94 Rust and 219 Python expected; pending qualification. Rust begins core migration, not replacement of the Python agent.
+> Experimental project. Application defense in self-owned lab; no OS enforcement. Original 0.7.1: 205 Python tests, 8 Rust tests and 18 matching cases passed locally. 0.7.2: 205 Python, 24 Rust and 40 vectors passed on local Windows. 0.7.3: 38 Rust passed on Linux WSL 2. 0.7.4: 65 Rust and 57 vectors passed on each Windows/WSL 2. 0.7.5: 82 Rust Windows, 78 WSL 2, 60 vectors each, passed. 0.7.6: 98/94 Rust and 219 Python passed locally. 0.7.7 candidate: 228 Python, 98 Rust Windows and 94 Rust WSL 2 passed locally; physical pilot pending. Rust begins core migration, not replacement of the Python agent.
+
+## Strategic vision
+
+**Beyond threat detection: reduce the conditions that enable harm.** The architecture aims to integrate prevention, governed learning, cooperation and recovery without replacing existing controls.
+
+Planned profiles: Native, Server, Web, SDK, Cloud, Gateway, Embedded, Agent. See responsibilities, boundaries and gates in the [roadmap](ROADMAP.en.md).
 
 ## Architecture
 
@@ -92,14 +98,23 @@ Python, Git and ordinary PowerShell. For full qualification install the optional
 - **0.7.3:** Native Portability · Linux WSL 2 metrics qualified; Windows pending
 - **0.7.4:** Behavior & Trust · bounded behavior and peer limits locally qualified
 - **0.7.5:** Edge Immunity · edge profile locally qualified Windows/WSL 2
-- **0.7.6:** Interoperability · event bridge and aggregate evidence, pending qualification
-- **0.7.7:** Cooperative Pilot
-- **0.7.8:** Adversarial Qualification
-- **0.8.0:** Native Aegis
-- **0.8.5:** Independent Review
-- **0.9.0:** Governed Autonomy
-- **0.9.5:** Embedded Profiles
-- **1.0.0:** Universal Immunity
+- **0.7.6:** Interoperability · locally qualified
+- **0.7.7:** Cooperative Pilot — Local regression passed; physical pilot pending.
+- **0.7.8:** Adversarial Qualification — Faults, saturation, false origins, replay, closed inventory, recovery and navigation.
+- **0.7.9:** Immunity Profile — Genome: declared, observed and validated identity; inventory and essential assets.
+- **0.8.0:** Native Aegis — Rust decisions, authenticated local authority and defensive contracts.
+- **0.8.1:** Anticipation — Exposure and vulnerabilities matched to local inventory; verifiable recommendations.
+- **0.8.2:** Web Immunity — PHP/API adapter in owned lab, shadow mode and authorization before sensitive operations.
+- **0.8.3:** Universal SDK — Decision/enforcement points and cross-language conformance vectors.
+- **0.8.4:** Vaccine & Memory — Signed knowledge, expiry, quarantine, validated learning and rollback.
+- **0.8.5:** Independent Review — Independent review, signed distribution and public evidence.
+- **0.8.6:** Homeostasis — Intervention bounds and independent continuity and recovery verification.
+- **0.8.7:** Synapse Federation — Opt-in cooperation, revocation and cross-domain poisoning resistance.
+- **0.8.8:** Server & Cloud — Physical Linux, servers, containers and microservices.
+- **0.8.9:** Accessible Immunity — Verifiable installation, essential/professional UI and human testing.
+- **0.9.0:** Governed Autonomy — Bounded, reversible, measurable local autonomy per qualified profile.
+- **0.9.5:** Embedded Profiles — Physically validated Gateway and Embedded profiles by architecture.
+- **1.0.0:** Universal Immunity — Stable specification and SDK; qualified profiles only.
 
 [Detailed strategic roadmap and release gates](ROADMAP.en.md).
 

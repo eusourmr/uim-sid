@@ -27,3 +27,16 @@ Compare identical workloads, not partial samplers against full agents. Report fa
 
 ## 0.7.6 — Interoperability
 0.7.5 locally qualified (82 Windows, 78 WSL 2; 60 vectors each). Adds bounded aggregate evidence, Python-to-Rust event bridge, restricted Wazuh/CrowdSec imports and unsigned ODP serialization. 98/94 Rust tests and 219 Python expected; 60 vectors retained. [Guide](INTEROP.en.md). Native Rust security event collection, independent recovery, native GUI, standardized mappings, authenticated transport and physical edge validation remain gates. No market superiority established.
+
+## Strategic pivot — 2026-12-17
+**Strategic direction approved on 2026-12-17:** universality through contracts, prevention through control points and governed adaptation. UIM/SID is an embeddable complementary layer, not another antivirus, WAF or EDR. Purpose governs implementation: replace components when necessary while preserving evidence, contracts, brand and history. No superiority or novelty claims without proof.
+
+Prevention starts before exploitation through exposure identification and before an operation takes effect through authorized mediation. Anomalies, estimated risk and remote reports confer no authority. DEE/DAL/DRR bind evidence, authorization, bounded intervention and independent recovery. Learn in shadow mode, distinguish declared/observed/validated identity, and forbid automatic promotion of unverified behavior. Knowledge updates are signed, versioned, bounded, expiring data and policies with quarantine, rollback/freeze protection; no arbitrary code execution. Local operation continues offline with explicit degraded coverage. Do not replace authentication, backups, patches or existing controls.
+
+Rust remains the core target; Python remains reference until parity. No mandatory cloud or LLM. Official logo assets/logo.webp, no redesign. Proposed functional names do not imply implementation.
+
+Compare the combined hypothesis (local profile + prevention + authority + recovery + governed updates) against existing solutions, without claiming universal absence of competitors. Integrate Wazuh/CrowdSec, OCSF/Sigma, STIX/TAXII and CACAO; assess OPA/SPIFFE for policy/identity, OSV/CISA KEV/FIRST EPSS for exposure and TUF for updates. Do not assume compliance or permanently free access.
+
+0.7.7, commit 4eec8df7266d0cdc9e723fed05b7d895e8e5623b7e823fe6aaa4116514485c5c: local logs dated 2026-12-17 record 228/228 Python Windows without skips, 98/98 Rust Windows and 94/94 Rust WSL 2 (420 test executions, not 420 distinct tests). Real mutual TLS on loopback with accepted synthetic report; startup menu displayed on both environments, invalid Linux input rejected. Windows release build 2.11 s. Independent physical pilot, visual GUI test, human usability evaluation, official signing and production efficacy remain pending.
+
+[Detailed roadmap](ROADMAP.en.md).
